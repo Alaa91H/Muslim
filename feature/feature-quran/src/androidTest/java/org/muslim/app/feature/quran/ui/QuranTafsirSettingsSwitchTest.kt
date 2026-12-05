@@ -1,8 +1,11 @@
 package org.muslim.app.feature.quran.ui
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -13,14 +16,16 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.muslim.app.core.ui.theme.LiquidGlassSwitch
 import org.muslim.app.core.ui.theme.MuslimGlassTheme
+import org.muslim.app.feature.quran.domain.Ayah
 
 class QuranTafsirSettingsSwitchTest {
     @get:Rule
     val composeRule = createComposeRule()
 
     @Test
-    fun `installed tafsir switch toggles without opening the source sheet`() {
+    fun installedTafsirSwitchTogglesWithoutOpeningSourceSheet() {
         var enabled by mutableStateOf(true)
         var opened = false
         composeRule.setContent {
@@ -44,7 +49,7 @@ class QuranTafsirSettingsSwitchTest {
     }
 
     @Test
-    fun `tafsir row opens the source sheet before installation`() {
+    fun tafsirRowOpensSourceSheetBeforeInstallation() {
         var opened = false
         composeRule.setContent {
             MuslimGlassTheme {
@@ -62,7 +67,7 @@ class QuranTafsirSettingsSwitchTest {
     }
 
     @Test
-    fun `tafsir switch is disabled while its download is active`() {
+    fun tafsirSwitchIsDisabledWhileDownloadIsActive() {
         composeRule.setContent {
             MuslimGlassTheme {
                 ReaderSettingsSheet(
@@ -74,6 +79,42 @@ class QuranTafsirSettingsSwitchTest {
 
         composeRule.onNodeWithTag("quran-tafsir-visibility-switch")
             .assertIsNotEnabled()
+    }
+
+    @Test
+    fun installedTafsirPanelHidesWhenSwitchTurnsOff() {
+        var enabled by mutableStateOf(true)
+        composeRule.setContent {
+            MuslimGlassTheme {
+                Column {
+                    LiquidGlassSwitch(
+                        checked = enabled,
+                        onCheckedChange = { enabled = it },
+                        modifier = Modifier.testTag("tafsir-panel-test-switch"),
+                    )
+                    SupplementPanel(
+                        supplements = QuranReaderSupplementUi(),
+                        currentAyah = Ayah(
+                            globalNumber = 1,
+                            surahNumber = 1,
+                            numberInSurah = 1,
+                            juz = 1,
+                            page = 1,
+                            text = "بسم الله الرحمن الرحيم",
+                        ),
+                        enabled = enabled,
+                        tafsir = QuranTafsirUiState(installed = true, enabled = enabled),
+                        onDownload = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithTag("quran-supplement-panel").assertExists()
+        composeRule.onNodeWithTag("tafsir-panel-test-switch").performClick()
+
+        assertFalse(enabled)
+        composeRule.onNodeWithTag("quran-supplement-panel").assertDoesNotExist()
     }
 
     private fun settingsState(

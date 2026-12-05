@@ -1076,7 +1076,7 @@ fun QuranReaderScreen(
 }
 
 @Composable
-private fun SupplementPanel(
+internal fun SupplementPanel(
     supplements: QuranReaderSupplementUi,
     currentAyah: Ayah?,
     enabled: Boolean,
@@ -1092,6 +1092,7 @@ private fun SupplementPanel(
     IslamicCard(
         modifier = Modifier
             .fillMaxWidth()
+            .testTag("quran-supplement-panel")
             .padding(horizontal = IslamicSpacing.Compact, vertical = IslamicSpacing.XSmall),
         contentPadding = PaddingValues(IslamicSpacing.Compact),
     ) {

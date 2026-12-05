@@ -14,11 +14,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -44,11 +39,6 @@ internal fun QuranTafsirSheet(
     onEnabledChanged: (Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var startedDownload by remember { mutableStateOf(false) }
-    LaunchedEffect(state.downloading) {
-        if (state.downloading) startedDownload = true
-    }
-
     MuslimBottomSheet(
         onDismiss = onDismiss,
         title = stringResource(R.string.quran_tafsir_muyassar),
@@ -58,7 +48,7 @@ internal fun QuranTafsirSheet(
         if (state.installed) {
             TafsirInstalledSection(
                 state = state,
-                showReveal = startedDownload,
+                showReveal = state.completedSurahs >= 114,
                 onEnabledChanged = onEnabledChanged,
                 onDismiss = onDismiss,
             )
