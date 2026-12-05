@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">Pour finir</string>
     <string name="quran_range_whole_surah">Sourate entière</string>
     <string name="quran_range_whole_surah_short">Sourate</string>
-    <string name="quran_reader_theme">Thème de lecture</string>
     <string name="quran_recitation_notif_pause">Pause</string>
     <string name="quran_recitation_notif_paused">En pause</string>
     <string name="quran_recitation_notif_play">Jouer</string>

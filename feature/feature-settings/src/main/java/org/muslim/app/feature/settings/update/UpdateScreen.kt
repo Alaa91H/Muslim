@@ -26,6 +26,8 @@ import androidx.compose.material3.MaterialTheme
 import org.muslim.app.core.designsystem.IslamicIconSize
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
 import org.muslim.app.core.ui.theme.IslamicPrimaryButton
 import org.muslim.app.core.ui.theme.IslamicSecondaryButton
 import org.muslim.app.core.ui.theme.MuslimErrorState
@@ -129,12 +131,12 @@ fun UpdateScreen(
                     if (downloadState is UpdateDownloadState.ReadyToInstall) {
                         IslamicCard(
                             modifier = Modifier.fillMaxWidth(),
-                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            containerColor = glassSelectedSurface(),
                         ) {
                             Text(
                                 text = stringResource(R.string.update_ready_offline),
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                color = glassSelectedContent(),
                             )
                         }
                         IslamicPrimaryButton(
@@ -155,14 +157,14 @@ fun UpdateScreen(
                 is UpdateUiState.Available -> {
                     IslamicCard(
                         modifier = Modifier.fillMaxWidth(),
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        containerColor = glassSelectedSurface(),
                     ) {
                         Column {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
                                     Icons.Filled.SystemUpdate,
                                     contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    tint = glassSelectedContent(),
                                     modifier = Modifier.size(IslamicIconSize.Prominent),
                                 )
                                 Spacer(Modifier.width(IslamicSpacing.Compact))
@@ -170,21 +172,21 @@ fun UpdateScreen(
                                     text = stringResource(R.string.update_new_version, state.release.version),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    color = glassSelectedContent(),
                                 )
                             }
                             Spacer(Modifier.height(IslamicSpacing.Small))
                             Text(
                                 text = stringResource(R.string.update_current_version, state.installedVersion),
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                color = glassSelectedContent(),
                             )
                             if (state.release.isPrerelease) {
                                 Spacer(Modifier.height(IslamicSpacing.Small))
                                 Text(
                                     text = stringResource(R.string.update_beta_release),
                                     style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    color = glassSelectedContent(),
                                 )
                             }
                             if (state.release.hasVerifiedMetadata) {
@@ -192,7 +194,7 @@ fun UpdateScreen(
                                 Text(
                                     text = stringResource(R.string.update_integrity_metadata_available),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    color = glassSelectedContent(),
                                 )
                             }
                         }
@@ -320,12 +322,12 @@ fun UpdateScreen(
                         is UpdateDownloadState.ReadyToInstall -> {
                             IslamicCard(
                                 modifier = Modifier.fillMaxWidth(),
-                                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                containerColor = glassSelectedSurface(),
                             ) {
                                 Text(
                                     text = stringResource(R.string.update_ready_to_install),
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    color = glassSelectedContent(),
                                 )
                             }
                             IslamicPrimaryButton(

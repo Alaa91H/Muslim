@@ -1,8 +1,5 @@
 package org.muslim.app.core.common.wear
 
-import org.muslim.app.core.common.appearance.AppOrnamentStyle
-import org.muslim.app.core.common.appearance.OrnamentIntensity
-
 /**
  * Versioned, minimal payload contract shared by the phone and paired Wear OS
  * app. The contract contains no location, prayer-calculation settings, audio,
@@ -26,9 +23,13 @@ object WearSyncContract {
     const val KEY_TASBIH_COUNT = "tasbih_count"
     const val KEY_TASBIH_TARGET = "tasbih_target"
     const val KEY_SYNCED_AT = "synced_at"
-    const val KEY_ORNAMENT_STYLE = "ornament_style"
-    const val KEY_ORNAMENT_INTENSITY = "ornament_intensity"
     const val KEY_LANGUAGE_TAG = "language_tag"
+
+    /** Optional appearance keys: absent on older phones and safely defaulted. */
+    const val KEY_THEME_MODE = "theme_mode"
+    const val KEY_GLASS_TINT = "glass_tint"
+    const val KEY_ACCENT_COLOR = "accent_color"
+    const val KEY_HIGH_CONTRAST = "high_contrast"
 
     fun isSupportedIncrementPath(path: String): Boolean = path == TASBIH_INCREMENT_PATH
 
@@ -45,10 +46,16 @@ data class WearPrayerSnapshot(
     val tasbihCount: Int,
     val tasbihTarget: Int,
     val syncedAtEpochMillis: Long,
-    val ornamentStyle: AppOrnamentStyle = AppOrnamentStyle.Geometry,
-    val ornamentIntensity: OrnamentIntensity = OrnamentIntensity.Balanced,
     /** Effective BCP-47 UI language resolved from the phone app setting. */
     val languageTag: String? = null,
+    /** Brightness mode storage key; null means the watch uses the dark default. */
+    val themeMode: String? = null,
+    /** Curated glass tint storage key; null means neutral. */
+    val glassTint: String? = null,
+    /** Curated accent storage key; null means mint. */
+    val accentColor: String? = null,
+    /** Mirrors the phone's accessibility high-contrast setting. */
+    val highContrast: Boolean = false,
 ) {
     fun isValid(): Boolean =
         tasbihPhrase.isNotBlank() &&

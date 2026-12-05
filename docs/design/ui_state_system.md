@@ -1,3 +1,5 @@
+> **Historical / superseded.** The app now ships one Liquid Glass language with three brightness modes (Dark, Light, AMOLED) and curated glass/accent palettes. Any obsolete theme, ornament, aurora or reader-theme behaviour described below is retired. See [liquid_glass_rollout.md](liquid_glass_rollout.md) and [glass-migration.md](../glass-migration.md).
+
 # Shared UI state system
 
 Date: 2026-09-24

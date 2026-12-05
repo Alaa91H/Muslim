@@ -7,7 +7,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
-import org.muslim.app.core.ui.theme.AppTheme
+import org.muslim.app.core.ui.theme.MuslimGlassTheme
 import org.muslim.app.feature.prayertimes.R
 import org.muslim.app.core.common.prayer.Prayer
 import org.muslim.app.core.datastore.prayer.PrayerSettings
@@ -58,7 +58,7 @@ class HomeScreenTest {
             ),
         )
         composeRule.setContent {
-            AppTheme(dynamicColor = false) {
+            MuslimGlassTheme {
                 HomeScreen(onSelectLocation = {}, onOpenMonthly = {}, viewModel = viewModel)
             }
         }
@@ -88,7 +88,7 @@ class HomeScreenTest {
         val viewModel = buildViewModel(PrayerSettings(location = null))
 
         composeRule.setContent {
-            AppTheme(dynamicColor = false) {
+            MuslimGlassTheme {
                 HomeScreen(onSelectLocation = {}, onOpenMonthly = {}, viewModel = viewModel)
             }
         }

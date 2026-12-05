@@ -1,28 +1,17 @@
 package org.muslim.app.core.datastore
 
-import org.muslim.app.core.common.appearance.AppColorPalette
-import org.muslim.app.core.common.appearance.CardCornerStyle
-import org.muslim.app.core.common.appearance.AppOrnamentStyle
-import org.muslim.app.core.common.appearance.OrnamentIntensity
+import org.muslim.app.core.common.design.GlassTintOption
+import org.muslim.app.core.common.design.MuslimAccentOption
+import org.muslim.app.core.common.design.MuslimThemeConfig
+import org.muslim.app.core.common.design.MuslimThemeMode
 
 /**
- * App-wide (non-prayer) user preferences, persisted in DataStore
- * (PROJECT_PROMPT.md §4.1 + §5: theme mode, dynamic color, UI language).
+ * App-wide (non-prayer) user preferences, persisted in DataStore.
+ * The app has one Liquid Glass design with three brightness modes and a
+ * curated glass/accent palette; functional reading, language, motion and
+ * product preferences remain alongside it.
  */
 data class AppPreferences(
-    val themeMode: AppThemeMode = AppThemeMode.System,
-    /** Dynamic wallpaper color is opt-in so the calm Islamic token palette remains the default identity. */
-    val dynamicColor: Boolean = false,
-    /** Uses true-black surfaces while dark mode is active, optimized for OLED/AMOLED displays. */
-    val amoledBlack: Boolean = false,
-    /** Curated palette family used when dynamic colour is disabled. */
-    val colorPalette: AppColorPalette = AppColorPalette.Classic,
-    /** Global corner softness for cards, sheets, and controls. */
-    val cardCornerStyle: CardCornerStyle = CardCornerStyle.Soft,
-    /** Decorative background motif used by the app-wide Islamic decoration engine. */
-    val ornamentStyle: AppOrnamentStyle = AppOrnamentStyle.Geometry,
-    /** Visual prominence of the selected ornament. */
-    val ornamentIntensity: OrnamentIntensity = OrnamentIntensity.Balanced,
     /** BCP-47 language tag; "system" = follow the device language. */
     val languageCode: String = SYSTEM_LANGUAGE,
     /** Respect the system "remove animations" accessibility setting. */
@@ -37,6 +26,12 @@ data class AppPreferences(
     val informationDensity: AppInformationDensity = AppInformationDensity.Comfortable,
     /** Uses the high-contrast application colour scheme instead of dynamic wallpaper colours. */
     val accessibilityHighContrast: Boolean = false,
+    /** Dark, light or true-black AMOLED rendering of the same Liquid Glass language. */
+    val themeMode: MuslimThemeMode = MuslimThemeMode.Default,
+    /** Curated tint applied to glass fill, border, divider and selected state. */
+    val glassTint: GlassTintOption = GlassTintOption.Default,
+    /** Curated accent used by primary actions, selection and semantic highlights. */
+    val accentColor: MuslimAccentOption = MuslimAccentOption.Default,
     /** Exposes the explicit, user-triggered microphone button for one-shot navigation commands. */
     val voiceNavigationEnabled: Boolean = false,
     /** Publishes only the opted-in prayer/tasbih snapshot to a paired Wear OS app. */
@@ -107,8 +102,13 @@ data class AppPreferences(
     /** Expected release versionCode, 0 for legacy releases without metadata. */
     val updateDownloadVersionCode: Long = 0L,
 ) {
+    /** The three appearance choices as one value for theme and preview consumers. */
+    val themeConfig: MuslimThemeConfig
+        get() = MuslimThemeConfig(themeMode, glassTint, accentColor)
+
     companion object {
         const val SYSTEM_LANGUAGE = "system"
+
         const val START_TAB_HOME = "home"
         const val DEFAULT_NEARBY_MOSQUE_RADIUS_KM = 5
         /** Supported search radii for nearby mosques, shared by persistence and the Qibla feature. */
@@ -160,11 +160,4 @@ data class AppPreferences(
 enum class AppInformationDensity {
     Comfortable,
     Compact,
-}
-
-/** Theme selection (PROJECT_PROMPT.md §4.1: فاتح / داكن / حسب النظام). */
-enum class AppThemeMode {
-    System,
-    Light,
-    Dark,
 }

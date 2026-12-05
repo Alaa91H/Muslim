@@ -22,13 +22,13 @@ CRITICAL_SCREENS = (
 )
 REQUIRED_VARIANTS = (
     "Arabic RTL / English LTR",
-    "Light / Dark",
+    "Three Liquid Glass brightness modes: dark default, light, AMOLED",
     "normal font / large font / 200% font",
     "compact phone / expanded device",
 )
 OPEN_GATES = (
     "visual comparison remain open",
-    "configured CI capture covers Prayer Home in Arabic and English with light and dark themes",
+    "configured CI capture covers Prayer Home in Arabic and English in the default dark Liquid Glass mode",
     "200% system-font screenshot sweep has been captured",
     "Frame-time, recomposition, and scrolling measurements have not been captured",
 )
@@ -74,12 +74,13 @@ def main() -> None:
             '"prayer-home"', '"prayer-monthly"', '"quran-home"', '"quran-reader"',
             '"qibla"', '"more"', '"hadith"', '"settings"',
             'listOf("ar", "en")', 'listOf(1f, 1.5f, 2f)', 'listOf(false, true)',
-            'AppThemeMode.Light, AppThemeMode.Dark',
         ))
+        and "AppThemeMode" not in matrix
         and all(value in exporter for value in (
             "gradle_pid=$!", "kill -0", "adb pull", "wait", "*.png",
         ))
         and "89504e470d0a1a0a" in validator
+        and "Validated all 96" in validator
         and "bash scripts/capture_uiux_v2_artifacts.sh" in workflow
         and "python3 scripts/validate_uiux_v2_screenshots.py artifacts/uiux-v2" in workflow
         and "path: artifacts/uiux-v2/*.png" in workflow
@@ -90,8 +91,8 @@ def main() -> None:
     )
     if not screenshot_contract:
         raise SystemExit(
-            "UI/UX V2 screenshot contract requires Arabic/light and English/dark Activity captures, CI file export/upload, "
-            "and explicit distinction between capture and visual comparison"
+            "UI/UX V2 screenshot contract requires Arabic/English Activity captures in the default dark Liquid Glass "
+            "reference mode, CI file export/upload, and explicit distinction between capture and visual comparison"
         )
     if invalid_resources:
         raise SystemExit("Invalid Android XML resources:\n- " + "\n- ".join(invalid_resources))

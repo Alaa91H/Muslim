@@ -153,9 +153,9 @@ def main() -> None:
     require("GLOBAL_MWL_REFERENCE_CASES" in calculator_test and "Berlin late summer" in calculator_test, "Isha requires cross-region reference coverage")
 
     require("setCustomBigContentView(expanded)" in notifications, "next prayer notification must expose the five-prayer expanded custom surface")
-    require("R.color.notification_primary" in notifications, "upcoming prayer must use the app primary notification colour")
-    require("R.color.notification_gold" in notifications, "upcoming prayer highlight must retain the app gold accent")
-    require("R.color.notification_error" in notifications, "elapsed prayer status must use the app semantic error colour")
+    require("appearance.accentArgb" in notifications, "upcoming prayer must use the resolved accent")
+    require("R.color.notification_gold" not in notifications, "retired gold notification accent must stay removed")
+    require("appearance.errorArgb" in notifications, "elapsed prayer status must use the resolved error colour")
     require("setChronometerCountDown" in notifications, "remaining and elapsed prayer status must use live system chronometers")
     require("missedAdhanColor" not in service, "service must not pass a user-selected duration colour")
     require("START_NOT_STICKY" in service and "catch (_: Throwable)" in service, "countdown-service startup failures must not crash the app process")

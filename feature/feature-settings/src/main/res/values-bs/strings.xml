@@ -99,8 +99,6 @@
     <string name="settings_about">O Muslimanu</string>
     <string name="settings_about_desc">Verzija, licenca i principi</string>
     <string name="settings_back">Nazad</string>
-    <string name="settings_dynamic_color">Dinamična boja</string>
-    <string name="settings_dynamic_color_desc">Koristite svoje boje pozadine (Material You) na Androidu 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">engleski</string>
     <string name="settings_language_system">Sistemski zadani</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Smanjite animacije</string>
     <string name="settings_reduce_animations_desc">Onemogućite nebitno kretanje radi pristupačnosti</string>
     <string name="settings_section_about">O</string>
-    <string name="settings_section_appearance">Izgled</string>
     <string name="settings_section_data">Podaci i privatnost</string>
     <string name="settings_section_language">Jezik</string>
     <string name="settings_section_prayer">Namaz i ezan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Više</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Kur\'an</string>
-    <string name="settings_theme_dark">Dark</string>
-    <string name="settings_theme_light">Light</string>
-    <string name="settings_theme_mode">Tema</string>
-    <string name="settings_theme_system">Sistem</string>
     <string name="settings_title">Postavke</string>
     <string name="settings_section_time_format">Format vremena</string>
     <string name="settings_time_12">12 sati (prijepodne/podneva)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Otvorite stranicu izdanja u pretraživaču</string>
     <string name="settings_section_managers">Menadžeri i dozvole</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Isključeno</string>
     <string name="settings_search_clear">Obriši pretragu</string>
     <string name="settings_updates_last_successful">Zadnja provjera: %1$s</string>
 </resources>

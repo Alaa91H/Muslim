@@ -1,11 +1,23 @@
 package org.muslim.app.ui
 
 import android.content.Context
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.LibraryBooks
@@ -27,24 +39,39 @@ import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import org.muslim.app.R
 import org.muslim.app.core.datastore.AppPreferences
+import org.muslim.app.core.designsystem.IslamicRadius
 import org.muslim.app.core.designsystem.IslamicSpacing
+import org.muslim.app.core.ui.theme.IslamicCard
 import org.muslim.app.core.ui.theme.MuslimEmptyState
-import org.muslim.app.core.ui.theme.MuslimExpandableSection
+import org.muslim.app.core.ui.theme.MuslimGlassTopBar
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimSearchBar
-import org.muslim.app.core.ui.theme.MuslimSettingsItem
-import org.muslim.app.core.ui.theme.MuslimTopBar
+import org.muslim.app.core.ui.theme.MuslimSectionHeader
+import org.muslim.app.core.ui.theme.glassContent
+import org.muslim.app.core.ui.theme.glassMutedContent
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
 
 private data class MoreEntry(
     val titleRes: Int,
@@ -176,10 +203,13 @@ fun MoreScreen(
 
 @Composable
 private fun MoreTopBar(onOpenMoreOrder: () -> Unit) {
-    MuslimTopBar(
+    MuslimGlassTopBar(
         title = stringResource(R.string.tab_more),
         actions = {
-            IconButton(onClick = onOpenMoreOrder) {
+            IconButton(
+                onClick = onOpenMoreOrder,
+                modifier = Modifier.size(44.dp),
+            ) {
                 Icon(
                     imageVector = Icons.Filled.Tune,
                     contentDescription = stringResource(R.string.more_customize),
@@ -197,27 +227,34 @@ private fun MoreHubContent(
 ) {
     val context = LocalContext.current
     var searchQuery by rememberSaveable { mutableStateOf("") }
-    var expandedSections by rememberSaveable {
-        mutableStateOf(setOf(AppPreferences.MORE_SECTION_WORSHIP))
+    val orderedSections = remember(sectionOrder, hiddenSections, sectionsById) {
+        sectionOrder
+            .filter { it !in hiddenSections }
+            .mapNotNull(sectionsById::get)
     }
-    val orderedSections = sectionOrder
-        .filter { it !in hiddenSections }
-        .mapNotNull(sectionsById::get)
-    val filteredSections = filterMoreSections(
-        context = context,
-        sections = orderedSections,
-        query = searchQuery,
-    )
+    val filteredSections = remember(context, orderedSections, searchQuery) {
+        filterMoreSections(
+            context = context,
+            sections = orderedSections,
+            query = searchQuery,
+        )
+    }
 
-    LazyColumn(
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(2),
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
             horizontal = IslamicSpacing.PageHorizontal,
             vertical = IslamicSpacing.Compact,
         ),
+        horizontalArrangement = Arrangement.spacedBy(IslamicSpacing.Small),
         verticalArrangement = Arrangement.spacedBy(IslamicSpacing.Small),
     ) {
-        item(key = "search") {
+        item(
+            key = "search",
+            span = { GridItemSpan(maxLineSpan) },
+            contentType = "search",
+        ) {
             MuslimSearchBar(
                 query = searchQuery,
                 onQueryChange = { searchQuery = it },
@@ -227,7 +264,11 @@ private fun MoreHubContent(
         }
 
         if (filteredSections.isEmpty()) {
-            item(key = "empty") {
+            item(
+                key = "empty",
+                span = { GridItemSpan(maxLineSpan) },
+                contentType = "empty",
+            ) {
                 MuslimEmptyState(
                     title = stringResource(R.string.more_search_empty),
                     icon = Icons.Filled.Search,
@@ -236,22 +277,22 @@ private fun MoreHubContent(
             }
         } else {
             filteredSections.forEach { section ->
-                item(key = "section_${section.id}") {
-                    val searchActive = searchQuery.isNotBlank()
-                    val expanded = searchActive || section.id in expandedSections
-                    MoreExpandableSection(
-                        section = section,
-                        expanded = expanded,
-                        onExpandedChange = { next ->
-                            if (!searchActive) {
-                                expandedSections = if (next) {
-                                    expandedSections + section.id
-                                } else {
-                                    expandedSections - section.id
-                                }
-                            }
-                        },
+                item(
+                    key = "section_${section.id}",
+                    span = { GridItemSpan(maxLineSpan) },
+                    contentType = "header",
+                ) {
+                    MuslimSectionHeader(
+                        title = stringResource(section.titleRes),
+                        modifier = Modifier.padding(top = IslamicSpacing.Small),
                     )
+                }
+                items(
+                    items = section.entries,
+                    key = { entry -> "${section.id}_${entry.titleRes}" },
+                    contentType = { "entry" },
+                ) { entry ->
+                    MoreEntryCard(entry)
                 }
             }
         }
@@ -259,19 +300,64 @@ private fun MoreHubContent(
 }
 
 @Composable
-private fun MoreExpandableSection(
-    section: MoreSection,
-    expanded: Boolean,
-    onExpandedChange: (Boolean) -> Unit,
-) {
-    MuslimExpandableSection(
-        title = stringResource(section.titleRes),
-        expanded = expanded,
-        onExpandedChange = onExpandedChange,
+private fun MoreEntryCard(entry: MoreEntry) {
+    val title = stringResource(entry.titleRes)
+    val subtitle = entry.subtitleText ?: stringResource(entry.subtitleRes)
+    val openLabel = stringResource(R.string.more_open_item)
+
+    IslamicCard(
+        onClick = entry.onClick,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 132.dp)
+            .semantics {
+                contentDescription = "$title. $subtitle. $openLabel"
+            },
+        contentPadding = PaddingValues(IslamicSpacing.Medium),
     ) {
-        section.entries.forEach { entry ->
-            MoreItem(entry)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Top,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(IslamicRadius.Small))
+                    .background(glassSelectedSurface()),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = entry.icon,
+                    contentDescription = null,
+                    tint = glassSelectedContent(),
+                    modifier = Modifier.size(22.dp),
+                )
+            }
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = glassMutedContent(),
+                modifier = Modifier.size(18.dp),
+            )
         }
+        Spacer(Modifier.height(IslamicSpacing.Small))
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = glassContent(),
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Spacer(Modifier.height(IslamicSpacing.XXSmall))
+        Text(
+            text = subtitle,
+            style = MaterialTheme.typography.bodySmall,
+            color = glassMutedContent(),
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -379,21 +465,4 @@ private fun entryMatches(
     val subtitle = entry.subtitleText ?: context.getString(entry.subtitleRes)
     return title.contains(needle, ignoreCase = true) ||
         subtitle.contains(needle, ignoreCase = true)
-}
-
-@Composable
-private fun MoreItem(entry: MoreEntry) {
-    MuslimSettingsItem(
-        title = stringResource(entry.titleRes),
-        supportingText = entry.subtitleText ?: stringResource(entry.subtitleRes),
-        icon = entry.icon,
-        iconContentDescription = stringResource(entry.titleRes),
-        onClick = entry.onClick,
-        trailing = {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                contentDescription = stringResource(R.string.more_open_item),
-            )
-        },
-    )
 }

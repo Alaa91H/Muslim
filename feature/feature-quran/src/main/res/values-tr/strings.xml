@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">Bitirmek</string>
     <string name="quran_range_whole_surah">Bütün sure</string>
     <string name="quran_range_whole_surah_short">Sure</string>
-    <string name="quran_reader_theme">Okuma teması</string>
     <string name="quran_recitation_notif_pause">Duraklat</string>
     <string name="quran_recitation_notif_paused">Duraklatıldı</string>
     <string name="quran_recitation_notif_play">Oynat</string>

@@ -99,8 +99,6 @@
     <string name="settings_about">မွတ်စလင်အကြောင်း</string>
     <string name="settings_about_desc">ဗားရှင်း၊ လိုင်စင်နှင့် စာမူများ</string>
     <string name="settings_back">ကျော</string>
-    <string name="settings_dynamic_color">ပြောင်းလဲနေသောအရောင်</string>
-    <string name="settings_dynamic_color_desc">Android 12+ တွင် သင့်နောက်ခံအရောင်များ (Material You) ကိုသုံးပါ။</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">အင်္ဂလိပ်စာ</string>
     <string name="settings_language_system">စနစ် ပုံသေ</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">ကာတွန်းများကို လျှော့ချပါ။</string>
     <string name="settings_reduce_animations_desc">ဝင်ရောက်နိုင်မှု အတွက် မလိုအပ်သော လှုပ်ရှားမှုကို ပိတ်ပါ။</string>
     <string name="settings_section_about">အကြောင်း</string>
-    <string name="settings_section_appearance">အသွင်အပြင်</string>
     <string name="settings_section_data">ဒေတာနှင့် ကိုယ်ရေးကိုယ်တာ</string>
     <string name="settings_section_language">ဘာသာစကား</string>
     <string name="settings_section_prayer">ဆုတောင်း &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">ပို</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">ကုရ်အာန်</string>
-    <string name="settings_theme_dark">အမှောင်</string>
-    <string name="settings_theme_light">အလင်း</string>
-    <string name="settings_theme_mode">အပြင်အဆင်</string>
-    <string name="settings_theme_system">စနစ်</string>
     <string name="settings_title">ဆက်တင်များ</string>
     <string name="settings_section_time_format">အချိန်ပုံစံ</string>
     <string name="settings_time_12">12 နာရီ (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">ဘရောက်ဆာတွင် ထုတ်ဝေမှုများ စာမျက်နှာကို ဖွင့်ပါ။</string>
     <string name="settings_section_managers">မန်နေဂျာများနှင့် ခွင့်ပြုချက်များ</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">ပိတ်သည်။</string>
     <string name="settings_search_clear">ရှာဖွေမှုကို ရှင်းလင်းပါ။</string>
     <string name="settings_updates_last_successful">နောက်ဆုံးစစ်ဆေးမှု- %1$s</string>
 </resources>

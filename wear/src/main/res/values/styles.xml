@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MuslimWear" parent="android:style/Theme.DeviceDefault" />
+    <style name="Theme.MuslimWear" parent="android:style/Theme.DeviceDefault">
+        <item name="android:windowBackground">#14122F</item>
+        <item name="android:statusBarColor">#14122F</item>
+        <item name="android:navigationBarColor">#14122F</item>
+        <item name="android:colorAccent">#28CD96</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
 </resources>

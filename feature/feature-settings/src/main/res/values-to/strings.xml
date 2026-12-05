@@ -99,8 +99,6 @@
     <string name="settings_about">Fekau\'aki mo e Mosilemi</string>
     <string name="settings_about_desc">Fakakaukau, laiseni mo e ngaahi tefito\'i mo\'oni</string>
     <string name="settings_back">Foki</string>
-    <string name="settings_dynamic_color">Lanu malohi</string>
-    <string name="settings_dynamic_color_desc">Faka\'aonga\'i ho\'o ngaahi lanu \'o e pepa faka\'ata (Naunau Koe) \'i he Android 12+ .</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Faka-Pilitānia</string>
     <string name="settings_language_system">Ko e tu\'unga fakalukufua \'o e sisitemi</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Fakasi\'isi\'i \'a e ngaahi faka\'ali\'ali</string>
     <string name="settings_reduce_animations_desc">Fakata\'e\'aonga\'i \'a e ngaue \'oku \'ikai mahu\'inga ki he accessibility</string>
     <string name="settings_section_about">Fekauʻaki mo e</string>
-    <string name="settings_section_appearance">Fōtunga</string>
     <string name="settings_section_data">Fakamatala &amp; fakapulipuli</string>
     <string name="settings_section_language">Lea</string>
     <string name="settings_section_prayer">Lotu &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Lahi ange</string>
     <string name="settings_start_qibla">Qipula</string>
     <string name="settings_start_quran">Quran</string>
-    <string name="settings_theme_dark">Fakapoʻuli</string>
-    <string name="settings_theme_light">Maama</string>
-    <string name="settings_theme_mode">Kaveinga</string>
-    <string name="settings_theme_system">Sisitemi</string>
     <string name="settings_title">Ngaahi fokotuʻutuʻu</string>
     <string name="settings_section_time_format">Founga taimi</string>
     <string name="settings_time_12">Houa ʻe 12 (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Fakaava \'a e peesi \'o e ngaahi tukuange \'i he browser .</string>
     <string name="settings_section_managers">Kau Pule &amp; Ngaahi Fakangofua</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Mate</string>
     <string name="settings_search_clear">Fakamaʻa ʻa e fekumi</string>
     <string name="settings_updates_last_successful">Siaki fakamuimuitaha: %1$s.</string>
 </resources>

@@ -99,8 +99,6 @@
     <string name="settings_about">Мусулман жөнүндө</string>
     <string name="settings_about_desc">Версия, лицензия жана принциптер</string>
     <string name="settings_back">Артка</string>
-    <string name="settings_dynamic_color">Динамикалык түс</string>
-    <string name="settings_dynamic_color_desc">Android 12+ түзмөгүндө обои түстөрүңүздү (Material You) колдонуңуз</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Англисче</string>
     <string name="settings_language_system">Системанын демейки</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Анимацияларды азайтыңыз</string>
     <string name="settings_reduce_animations_desc">Жеткиликтүүлүк үчүн маанилүү эмес кыймылды өчүрүү</string>
     <string name="settings_section_about">Жөнүндө</string>
-    <string name="settings_section_appearance">Көрүнүш</string>
     <string name="settings_section_data">Маалыматтар жана купуялуулук</string>
     <string name="settings_section_language">Тил</string>
     <string name="settings_section_prayer">Намаз жана Азан</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Дагы</string>
     <string name="settings_start_qibla">Кыбыла</string>
     <string name="settings_start_quran">Куран</string>
-    <string name="settings_theme_dark">Караңгы</string>
-    <string name="settings_theme_light">Жарык</string>
-    <string name="settings_theme_mode">Тема</string>
-    <string name="settings_theme_system">Система</string>
     <string name="settings_title">Орнотуулар</string>
     <string name="settings_section_time_format">Убакыт форматы</string>
     <string name="settings_time_12">12 саат (саат/саат)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Браузерде релиздер барагын ачыңыз</string>
     <string name="settings_section_managers">Менеджерлер жана уруксаттар</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Өчүк</string>
     <string name="settings_search_clear">Издөөнү тазалоо</string>
     <string name="settings_updates_last_successful">Акыркы текшерүү: %1$s</string>
 </resources>

@@ -17,7 +17,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.muslim.app.R
-import org.muslim.app.core.ui.theme.AppTheme
+import org.muslim.app.core.ui.theme.MuslimGlassTheme
 
 /**
  * Temporary scaffold screen. It exists only so the multi-module skeleton
@@ -55,7 +55,7 @@ fun PlaceholderScreen(modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 private fun PlaceholderScreenPreview() {
-    AppTheme {
+    MuslimGlassTheme {
         PlaceholderScreen()
     }
 }

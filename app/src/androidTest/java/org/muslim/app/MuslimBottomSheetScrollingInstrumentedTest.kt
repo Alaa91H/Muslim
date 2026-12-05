@@ -12,7 +12,7 @@ import androidx.compose.ui.test.performScrollTo
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import org.muslim.app.core.ui.theme.AppTheme
+import org.muslim.app.core.ui.theme.MuslimGlassTheme
 import org.muslim.app.core.ui.theme.MuslimBottomSheet
 import org.muslim.app.core.ui.theme.MuslimSettingsItem
 
@@ -25,7 +25,7 @@ class MuslimBottomSheetScrollingInstrumentedTest {
         var activated = false
         composeRule.setContent {
             CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 2f)) {
-                AppTheme(dynamicColor = false) {
+                MuslimGlassTheme {
                     MuslimBottomSheet(onDismiss = {}, title = "Settings", scrollable = true) {
                         repeat(30) { index ->
                             MuslimSettingsItem(title = "Option $index", onClick = {})

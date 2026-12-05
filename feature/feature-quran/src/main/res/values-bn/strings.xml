@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">শেষ করতে</string>
     <string name="quran_range_whole_surah">পুরো সূরা</string>
     <string name="quran_range_whole_surah_short">সূরা</string>
-    <string name="quran_reader_theme">থিম পড়া</string>
     <string name="quran_recitation_notif_pause">বিরতি</string>
     <string name="quran_recitation_notif_paused">বিরতি দেওয়া হয়েছে</string>
     <string name="quran_recitation_notif_play">খেলা</string>

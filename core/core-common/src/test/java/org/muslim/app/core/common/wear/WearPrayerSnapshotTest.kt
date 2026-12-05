@@ -2,8 +2,6 @@ package org.muslim.app.core.common.wear
 
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
-import org.muslim.app.core.common.appearance.AppOrnamentStyle
-import org.muslim.app.core.common.appearance.OrnamentIntensity
 
 class WearPrayerSnapshotTest {
 
@@ -36,7 +34,7 @@ class WearPrayerSnapshotTest {
     }
 
     @Test
-    fun `appearance defaults keep old snapshots compatible`() {
+    fun `optional defaults keep old snapshots compatible`() {
         val snapshot = WearPrayerSnapshot(
             nextPrayerName = "الفجر",
             nextPrayerAtEpochMillis = null,
@@ -46,28 +44,34 @@ class WearPrayerSnapshotTest {
             syncedAtEpochMillis = 1L,
         )
 
-        assertThat(snapshot.ornamentStyle).isEqualTo(AppOrnamentStyle.Geometry)
-        assertThat(snapshot.ornamentIntensity).isEqualTo(OrnamentIntensity.Balanced)
         assertThat(snapshot.nextPrayerId).isNull()
         assertThat(snapshot.languageTag).isNull()
+        assertThat(snapshot.themeMode).isNull()
+        assertThat(snapshot.glassTint).isNull()
+        assertThat(snapshot.accentColor).isNull()
+        assertThat(snapshot.highContrast).isFalse()
     }
 
     @Test
-    fun `snapshot carries selected ornament appearance`() {
+    fun `appearance fields travel with an otherwise valid snapshot`() {
         val snapshot = WearPrayerSnapshot(
-            nextPrayerName = "العشاء",
-            nextPrayerAtEpochMillis = null,
-            tasbihPhrase = "الله أكبر",
-            tasbihCount = 3,
+            nextPrayerName = "Fajr",
+            nextPrayerAtEpochMillis = 1_700_000_000_000L,
+            tasbihPhrase = "Subhan Allah",
+            tasbihCount = 1,
             tasbihTarget = 33,
-            syncedAtEpochMillis = 2L,
-            ornamentStyle = AppOrnamentStyle.Ottoman,
-            ornamentIntensity = OrnamentIntensity.Rich,
+            syncedAtEpochMillis = 1_699_999_000_000L,
+            themeMode = "amoled",
+            glassTint = "sapphire",
+            accentColor = "coral",
+            highContrast = true,
         )
 
-        assertThat(snapshot.ornamentStyle).isEqualTo(AppOrnamentStyle.Ottoman)
-        assertThat(snapshot.ornamentIntensity).isEqualTo(OrnamentIntensity.Rich)
         assertThat(snapshot.isValid()).isTrue()
+        assertThat(snapshot.themeMode).isEqualTo("amoled")
+        assertThat(snapshot.glassTint).isEqualTo("sapphire")
+        assertThat(snapshot.accentColor).isEqualTo("coral")
+        assertThat(snapshot.highContrast).isTrue()
     }
 
     @Test

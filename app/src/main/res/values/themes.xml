@@ -1,17 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Compose owns the actual theming (AppTheme). This style only provides
-         the platform base so the window has a sane background. -->
-    <style name="Theme.Muslim" parent="Theme.AppCompat.Light.NoActionBar">
+    <!-- Platform window base for the default dark Liquid Glass mode. Compose owns
+         the live component theme; this only keeps launch, system bars and
+         MediaRouter dialogs on a safe opaque palette. -->
+    <style name="Theme.Muslim" parent="Theme.AppCompat.NoActionBar">
         <!-- MediaRouter reads the AppCompat colorPrimary attribute from the
              activity context when it creates its chooser/controller dialogs. -->
-        <item name="colorPrimary">#FF176B45</item>
-        <item name="colorPrimaryDark">#FF0F4B31</item>
-        <item name="colorAccent">#FF176B45</item>
-        <item name="android:colorPrimary">#FF176B45</item>
-        <item name="android:colorPrimaryDark">#FF0F4B31</item>
-        <item name="android:colorAccent">#FF176B45</item>
-        <item name="android:colorBackground">#FFFFFFFF</item>
-        <item name="android:windowBackground">#FFFFFFFF</item>
+        <item name="colorPrimary">#FF28CD96</item>
+        <item name="colorPrimaryDark">#FF14122F</item>
+        <item name="colorAccent">#FF28CD96</item>
+        <item name="android:colorPrimary">#FF28CD96</item>
+        <item name="android:colorPrimaryDark">#FF14122F</item>
+        <item name="android:colorAccent">#FF28CD96</item>
+        <item name="android:colorBackground">#FF14122F</item>
+        <item name="android:windowBackground">#FF14122F</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Applied at runtime when the user chose the light brightness mode, so
+         platform-owned windows (including MediaRouter) follow it too. -->
+    <style name="Theme.Muslim.Light" parent="Theme.Muslim">
+        <item name="colorPrimary">#FF056243</item>
+        <item name="colorPrimaryDark">#FFF7F4FB</item>
+        <item name="colorAccent">#FF056243</item>
+        <item name="android:colorPrimary">#FF056243</item>
+        <item name="android:colorPrimaryDark">#FFF7F4FB</item>
+        <item name="android:colorAccent">#FF056243</item>
+        <item name="android:colorBackground">#FFF7F4FB</item>
+        <item name="android:windowBackground">#FFF7F4FB</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

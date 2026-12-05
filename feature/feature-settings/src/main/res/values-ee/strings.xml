@@ -99,8 +99,6 @@
     <string name="settings_about">Le Moslemtɔwo ŋu</string>
     <string name="settings_about_desc">Version, mɔɖegbalẽ kple gɔmeɖosewo</string>
     <string name="settings_back">Trɔ yi megbe</string>
-    <string name="settings_dynamic_color">Amadede si me ŋusẽ le</string>
-    <string name="settings_dynamic_color_desc">Zã wò wallpaper ƒe amadedewo (Material You) le Android 12+ dzi</string>
     <string name="settings_language_arabic">العربية ƒe nya</string>
     <string name="settings_language_english">Eŋlisigbe me</string>
     <string name="settings_language_system">System ƒe gɔmedzedze</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Ðe nɔnɔmetata siwo me agbe le dzi kpɔtɔ</string>
     <string name="settings_reduce_animations_desc">Trɔ asi le ʋuʋu si mehiã o ŋu be woate ŋu akpɔe</string>
     <string name="settings_section_about">Ku ɖe</string>
-    <string name="settings_section_appearance">Dzedzeme</string>
     <string name="settings_section_data">Data &amp; ame ŋutɔ ƒe nyawo</string>
     <string name="settings_section_language">Gbegbɔgblɔ</string>
     <string name="settings_section_prayer">Gbedodoɖa &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Nu geɖe wu</string>
     <string name="settings_start_qibla">Qibla ƒe ŋkɔ</string>
     <string name="settings_start_quran">Quran</string>
-    <string name="settings_theme_dark">Viviti do viviti</string>
-    <string name="settings_theme_light">Kekeli</string>
-    <string name="settings_theme_mode">Tanya</string>
-    <string name="settings_theme_system">Nuɖoanyi</string>
     <string name="settings_title">Ðoɖowo</string>
     <string name="settings_section_time_format">Ɣeyiɣi ƒe ɖoɖo</string>
     <string name="settings_time_12">Gaƒoƒo 12 (AM/PM) .</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Ʋu axa si nye releases le browser la me</string>
     <string name="settings_section_managers">Dɔdzikpɔlawo &amp; Mɔɖeɖewo</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Tsi</string>
     <string name="settings_search_clear">Didi si me kɔ nyuie</string>
     <string name="settings_updates_last_successful">Dzeside mamlɛtɔ: %1$s</string>
 </resources>

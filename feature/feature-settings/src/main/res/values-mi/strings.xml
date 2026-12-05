@@ -99,8 +99,6 @@
     <string name="settings_about">Mo Mahometa</string>
     <string name="settings_about_desc">Putanga, raihana me nga maataapono</string>
     <string name="settings_back">Whakamuri</string>
-    <string name="settings_dynamic_color">Tae hihiko</string>
-    <string name="settings_dynamic_color_desc">Whakamahia o tae pepapātū (Material You) i runga i te Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Ingarihi</string>
     <string name="settings_language_system">Pūnaha taunoa</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Whakaitihia nga pakiwaituhi</string>
     <string name="settings_reduce_animations_desc">Monokia nga nekehanga kore-tino mo te uru</string>
     <string name="settings_section_about">Mō</string>
-    <string name="settings_section_appearance">Te ahua</string>
     <string name="settings_section_data">Raraunga me te tūmataiti</string>
     <string name="settings_section_language">Reo</string>
     <string name="settings_section_prayer">Karakia &amp; Ahana</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Ētahi atu</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Quran</string>
-    <string name="settings_theme_dark">pouri</string>
-    <string name="settings_theme_light">Maama</string>
-    <string name="settings_theme_mode">Kaupapa</string>
-    <string name="settings_theme_system">Pūnaha</string>
     <string name="settings_title">Tautuhinga</string>
     <string name="settings_section_time_format">Hōputu wā</string>
     <string name="settings_time_12">12-haora (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Whakatuwheratia te wharangi whakaputanga i roto i te tirotiro</string>
     <string name="settings_section_managers">Kaiwhakahaere &amp; Whakaaetanga</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Wehe</string>
     <string name="settings_search_clear">Maama te rapu</string>
     <string name="settings_updates_last_successful">Tirohanga whakamutunga: %1$s</string>
 </resources>

@@ -11,6 +11,7 @@ import android.view.WindowManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -74,8 +75,11 @@ import org.muslim.app.core.location.MagneticDeclination
 import org.muslim.app.core.permissions.AppPermission
 import org.muslim.app.core.permissions.PermissionEntryPoint
 import org.muslim.app.core.ui.theme.IslamicCard
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
-import org.muslim.app.core.ui.theme.IslamicDecorationMedallion
+import org.muslim.app.core.ui.theme.glassContent
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.liquidGlassSurfaceFill
+import org.muslim.app.core.ui.theme.LocalMuslimMotionPreferences
 import org.muslim.app.core.ui.theme.MuslimExpandableSection
 import org.muslim.app.core.ui.theme.MuslimGroup
 import org.muslim.app.core.ui.theme.MuslimStateSurface
@@ -355,10 +359,6 @@ internal fun QiblaCompassContent(
             )
 
             Spacer(Modifier.height(if (compact) 2.dp else 4.dp))
-            IslamicDecorationDivider(
-                tint = MaterialTheme.colorScheme.tertiary,
-                modifier = Modifier.fillMaxWidth().widthIn(max = 320.dp),
-            )
             Spacer(Modifier.height(if (compact) 2.dp else 4.dp))
 
             BoxWithConstraints(
@@ -378,10 +378,6 @@ internal fun QiblaCompassContent(
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center,
                     ) {
-                        IslamicDecorationMedallion(
-                            tint = MaterialTheme.colorScheme.tertiary,
-                            modifier = Modifier.fillMaxSize(),
-                        )
                         CompassRose(
                             trueHeading = presentation.trueHeading,
                             bearing = presentation.bearing,
@@ -560,9 +556,9 @@ private fun QiblaPrimaryStatusCard(
             vertical = if (compact) IslamicSpacing.Small else IslamicSpacing.Compact,
         ),
         containerColor = if (presentation.facingQibla) {
-            MaterialTheme.colorScheme.secondaryContainer
+            glassSelectedSurface()
         } else {
-            MaterialTheme.colorScheme.surfaceContainerLow
+            liquidGlassSurfaceFill()
         },
     ) {
         Row(
@@ -596,9 +592,9 @@ private fun QiblaPrimaryStatusCard(
                     },
                     fontWeight = FontWeight.SemiBold,
                     color = if (presentation.facingQibla) {
-                        MaterialTheme.colorScheme.onSecondaryContainer
+                        glassSelectedContent()
                     } else {
-                        MaterialTheme.colorScheme.onSurface
+                        glassContent()
                     },
                 )
             }
@@ -686,9 +682,10 @@ private fun CompassRose(
     val rimColor = MaterialTheme.colorScheme.outline
     val qiblaColor = if (aligned) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary
 
+    val reduceMotion = LocalMuslimMotionPreferences.current.reduceMotion
     val animatedHeading by animateFloatAsState(
         targetValue = trueHeading,
-        animationSpec = tween(durationMillis = 180),
+        animationSpec = if (reduceMotion) snap() else tween(durationMillis = 180),
         label = "qiblaHeading",
     )
 

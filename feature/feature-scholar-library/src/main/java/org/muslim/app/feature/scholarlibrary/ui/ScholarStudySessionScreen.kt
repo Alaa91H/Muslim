@@ -8,13 +8,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -30,7 +26,12 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.core.designsystem.IslamicSpacing
+import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.IslamicPrimaryButton
+import org.muslim.app.core.ui.theme.IslamicSecondaryButton
 import org.muslim.app.core.ui.theme.MuslimScreen
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.liquidGlassSurfaceFill
 import org.muslim.app.core.ui.theme.MuslimTopBar
 import org.muslim.app.feature.scholarlibrary.R
 import org.muslim.app.feature.scholarlibrary.domain.ScholarPassage
@@ -144,9 +145,10 @@ private fun StudySessionContent(
         }
         if (session.status == ScholarStudySessionStatus.Completed) {
             item {
-                Card(
+                IslamicCard(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                    contentPadding = PaddingValues(0.dp),
+                    containerColor = glassSelectedSurface(),
                 ) {
                     Column(
                         modifier = Modifier.padding(16.dp),
@@ -157,7 +159,7 @@ private fun StudySessionContent(
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                         )
-                        Button(onClick = onStartNextSession) {
+                        IslamicPrimaryButton(onClick = onStartNextSession) {
                             Text(stringResource(R.string.scholar_library_start_next_session))
                         }
                     }
@@ -172,9 +174,10 @@ private fun SessionHeader(
     session: ScholarStudySession,
     bookTitle: String,
 ) {
-    Card(
+    IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+        contentPadding = PaddingValues(0.dp),
+        containerColor = glassSelectedSurface(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
@@ -207,15 +210,10 @@ private fun SessionPassageCard(
     onComplete: () -> Unit,
     onCreateReviewCard: () -> Unit,
 ) {
-    Card(
+    IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = if (completed) {
-                MaterialTheme.colorScheme.surfaceVariant
-            } else {
-                MaterialTheme.colorScheme.surface
-            },
-        ),
+        contentPadding = PaddingValues(0.dp),
+        containerColor = if (completed) glassSelectedSurface() else liquidGlassSurfaceFill(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(passage.chapter, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
@@ -229,7 +227,7 @@ private fun SessionPassageCard(
                 )
             }
             Text(passage.text, style = MaterialTheme.typography.bodyLarge)
-            OutlinedButton(onClick = onCreateReviewCard) {
+            IslamicSecondaryButton(onClick = onCreateReviewCard) {
                 Text(stringResource(R.string.scholar_library_create_review_card))
             }
             when {
@@ -238,7 +236,7 @@ private fun SessionPassageCard(
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )
-                isNext -> Button(onClick = onComplete) {
+                isNext -> IslamicPrimaryButton(onClick = onComplete) {
                     Text(stringResource(R.string.scholar_library_complete_session_passage))
                 }
                 else -> Text(

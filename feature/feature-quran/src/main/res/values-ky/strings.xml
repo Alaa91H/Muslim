@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">бүтүрүү үчүн</string>
     <string name="quran_range_whole_surah">Бүтүндөй сүрө</string>
     <string name="quran_range_whole_surah_short">Сура</string>
-    <string name="quran_reader_theme">Окуу темасы</string>
     <string name="quran_recitation_notif_pause">Тыныгуу</string>
     <string name="quran_recitation_notif_paused">Тындырылды</string>
     <string name="quran_recitation_notif_play">Play</string>

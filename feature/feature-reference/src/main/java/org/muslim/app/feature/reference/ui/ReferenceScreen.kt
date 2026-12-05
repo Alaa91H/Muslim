@@ -58,8 +58,11 @@ import androidx.compose.ui.unit.sp
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.feature.reference.R
 import org.muslim.app.core.ui.theme.IslamicCard
-import org.muslim.app.core.ui.theme.IslamicDecorationBand
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
+import org.muslim.app.core.ui.theme.glassBorder
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.liquidGlassSurfaceFill
+import org.muslim.app.core.ui.theme.LocalMuslimMotionPreferences
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimSearchBar
 import org.muslim.app.core.ui.theme.MuslimTopBar
@@ -408,11 +411,6 @@ private fun LazyListScope.defaultHubItems(
     onOpenTopic: (ReferenceBook, RefTopic) -> Unit,
 ) {
     item(key = "reference-decoration") {
-        IslamicDecorationBand(
-            tint = MaterialTheme.colorScheme.tertiary,
-            compact = true,
-            modifier = Modifier.padding(horizontal = 16.dp),
-        )
     }
     lastReadTarget?.let { (lastBook, lastTopic) ->
         item(key = "continue-reading") {
@@ -460,25 +458,25 @@ private fun ContinueReadingCard(
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
             .clickable { onOpenTopic(book, topic) },
-        containerColor = MaterialTheme.colorScheme.primaryContainer,
+        containerColor = glassSelectedSurface(),
     ) {
         Column {
             Text(
                 text = if (lang == RefLang.Arabic) "متابعة القراءة" else "Continue reading",
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = glassSelectedContent(),
             )
             Spacer(Modifier.height(4.dp))
             Text(
                 text = topic.title(lang),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = glassSelectedContent(),
             )
             Text(
                 text = book.title(lang),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = glassSelectedContent(),
             )
         }
     }
@@ -524,7 +522,7 @@ private fun LazyListScope.searchResultItems(
                 .fillMaxWidth()
                 .clickable { onOpenTopic(result.book, result.topic) },
         )
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+        HorizontalDivider(color = glassBorder())
     }
 }
 
@@ -539,17 +537,17 @@ private fun ReferenceBookCard(
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
             .clickable { onOpenBook(book) },
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = liquidGlassSurfaceFill(),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Surface(
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.primaryContainer,
+                color = glassSelectedSurface(),
             ) {
                 Icon(
                     imageVector = bookIcons[book.id] ?: Icons.AutoMirrored.Filled.MenuBook,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    tint = glassSelectedContent(),
                     modifier = Modifier.padding(10.dp).size(24.dp),
                 )
             }
@@ -591,10 +589,6 @@ private fun BookContent(
     val results = repository.search(book, query, lang)
     Column(modifier = modifier.fillMaxSize()) {
         BookSearchField(query = query, onQueryChanged = onQueryChanged)
-        IslamicDecorationDivider(
-            tint = MaterialTheme.colorScheme.tertiary,
-            modifier = Modifier.padding(horizontal = 24.dp),
-        )
         if (results.isEmpty()) {
             MuslimStateSurface(
                 title = stringResource(R.string.reference_no_results),
@@ -735,7 +729,7 @@ private fun TopicListItem(
             .fillMaxWidth()
             .clickable { onOpenTopic(topic) },
     )
-    HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+    HorizontalDivider(color = glassBorder())
 }
 
 @Composable
@@ -754,6 +748,7 @@ private fun TopicContent(
             .coerceAtMost(topic.sections.size + topic.relatedTopicIds.size + 8)
     }
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = safeInitialIndex)
+    val reduceMotion = LocalMuslimMotionPreferences.current.reduceMotion
     val scope = rememberCoroutineScope()
     val related = remember(repository, book.id, topic.id) {
         resolveRelatedTopics(repository, book, topic)
@@ -792,6 +787,7 @@ private fun TopicContent(
             readerState = readerState,
             listState = listState,
             scope = scope,
+            reduceMotion = reduceMotion,
             onOpenTopic = onOpenTopic,
         )
     }
@@ -802,6 +798,7 @@ private fun LazyListScope.topicReaderItems(
     readerState: ReferenceReaderUiState,
     listState: androidx.compose.foundation.lazy.LazyListState,
     scope: kotlinx.coroutines.CoroutineScope,
+    reduceMotion: Boolean,
     onOpenTopic: (ReferenceBook, RefTopic) -> Unit,
 ) {
     item(key = "reader-controls") {
@@ -830,7 +827,10 @@ private fun LazyListScope.topicReaderItems(
             topic = data.topic,
             lang = data.lang,
             onJumpToSection = { sectionIndex ->
-                scope.launch { listState.animateScrollToItem(3 + sectionIndex) }
+                scope.launch {
+                    val target = 3 + sectionIndex
+                    if (reduceMotion) listState.scrollToItem(target) else listState.animateScrollToItem(target)
+                }
             },
         )
     }
@@ -890,7 +890,7 @@ private fun LazyListScope.relatedTopicItems(
                 .fillMaxWidth()
                 .clickable { onOpenTopic(relatedBook, relatedTopic) },
         )
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+        HorizontalDivider(color = glassBorder())
     }
 }
 
@@ -907,7 +907,7 @@ private fun ReaderControls(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = liquidGlassSurfaceFill(),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -963,7 +963,7 @@ private fun TopicTableOfContents(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 6.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = liquidGlassSurfaceFill(),
     ) {
         Column {
             Text(
@@ -1077,7 +1077,7 @@ private fun ParagraphCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 5.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = liquidGlassSurfaceFill(),
     ) {
         Column {
             Text(
@@ -1122,7 +1122,7 @@ private fun TopicSources(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 4.dp),
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            containerColor = liquidGlassSurfaceFill(),
         ) {
             Column {
                 Text(

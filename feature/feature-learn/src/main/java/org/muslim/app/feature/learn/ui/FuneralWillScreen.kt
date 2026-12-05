@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Notes
@@ -42,15 +43,10 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.WaterDrop
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -77,11 +73,16 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.core.common.lang.AppLanguage
 import org.muslim.app.core.designsystem.IslamicLayout
 import org.muslim.app.core.designsystem.IslamicSpacing
-import org.muslim.app.core.ui.theme.IslamicDecorationBand
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
+import org.muslim.app.core.ui.theme.GlassAlertDialog
+import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.IslamicPrimaryButton
+import org.muslim.app.core.ui.theme.IslamicSecondaryButton
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimSegmentedControl
 import org.muslim.app.core.ui.theme.MuslimTopBar
+import org.muslim.app.core.ui.theme.glassAccent
+import org.muslim.app.core.ui.theme.glassOnAccent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
 import org.muslim.app.feature.learn.R
 import org.muslim.app.feature.learn.data.FuneralWillIntroVisibility
 import org.muslim.app.feature.learn.data.printWillDraft
@@ -369,17 +370,17 @@ private fun ConfirmationDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = { Text(text) },
         confirmButton = {
-            Button(onClick = onConfirm) {
+            IslamicPrimaryButton(onClick = onConfirm) {
                 Text(confirmText)
             }
         },
         dismissButton = {
-            OutlinedButton(onClick = onDismiss) {
+            IslamicSecondaryButton(onClick = onDismiss) {
                 Text(stringResource(R.string.funeral_will_cancel))
             }
         },
@@ -420,17 +421,9 @@ private fun FuneralWillBody(
         modifier = modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        IslamicDecorationBand(
-            tint = MaterialTheme.colorScheme.tertiary,
-            compact = true,
-        )
         FuneralWillTabs(
             selectedTab = state.selectedTab,
             onSelect = actions.onSelectTab,
-        )
-        IslamicDecorationDivider(
-            tint = MaterialTheme.colorScheme.tertiary,
-            modifier = Modifier.padding(horizontal = IslamicSpacing.PageHorizontal),
         )
         when (FuneralWillTab.entries[state.selectedTab]) {
             FuneralWillTab.Will -> PrivateWillTab(
@@ -637,7 +630,11 @@ private fun LazyListScope.willChecklist(isArabic: Boolean) {
             fontWeight = FontWeight.Bold,
         )
     }
-    items(FuneralContent.willChecklist) { checklistItem ->
+    itemsIndexed(
+        items = FuneralContent.willChecklist,
+        key = { index, _ -> "will_checklist_$index" },
+        contentType = { _, _ -> "will_checklist" },
+    ) { _, checklistItem ->
         ChecklistRow(checklistItem.pick(isArabic))
     }
     item {
@@ -945,7 +942,7 @@ private fun WillDraftActionButton(
     onClick: () -> Unit,
 ) {
     if (primary) {
-        Button(
+        IslamicPrimaryButton(
             onClick = onClick,
             enabled = enabled,
             modifier = Modifier.fillMaxWidth(),
@@ -953,7 +950,7 @@ private fun WillDraftActionButton(
             WillDraftActionButtonContent(label, icon)
         }
     } else {
-        OutlinedButton(
+        IslamicSecondaryButton(
             onClick = onClick,
             enabled = enabled,
             modifier = Modifier.fillMaxWidth(),
@@ -1034,7 +1031,11 @@ private fun TopicIndexRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(end = 8.dp),
         ) {
-            items(labels) { label ->
+            itemsIndexed(
+                items = labels,
+                key = { index, _ -> "label_$index" },
+                contentType = { _, _ -> "label" },
+            ) { _, label ->
                 AssistChip(
                     onClick = { onSelect(label) },
                     label = { Text(label) },
@@ -1056,7 +1057,10 @@ private fun SearchResultSummary(count: Int) {
 
 @Composable
 private fun SearchEmptyState() {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    IslamicCard(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(0.dp),
+    ) {
         Text(
             text = stringResource(R.string.funeral_will_search_empty),
             style = MaterialTheme.typography.bodyMedium,
@@ -1076,7 +1080,10 @@ internal fun WillFormSection(
     var expanded by rememberSaveable("will_form_" + id) {
         mutableStateOf(initiallyExpanded)
     }
-    Card(modifier = Modifier.fillMaxWidth()) {
+    IslamicCard(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(0.dp),
+    ) {
         Column {
             Row(
                 modifier = Modifier
@@ -1199,7 +1206,11 @@ private fun FuneralGuideContent(isArabic: Boolean) {
                 )
             }
         }
-        items(FuneralContent.quickActionSteps) { quickStep ->
+        itemsIndexed(
+            items = FuneralContent.quickActionSteps,
+            key = { index, _ -> "quick_step_$index" },
+            contentType = { _, _ -> "quick_step" },
+        ) { _, quickStep ->
             ChecklistRow(quickStep.pick(isArabic))
         }
         if (matchingSections.isEmpty()) {
@@ -1265,20 +1276,21 @@ private fun GuidanceCard(
     isArabic: Boolean,
 ) {
     var expanded by rememberSaveable(id) { mutableStateOf(false) }
-    Card(
+    IslamicCard(
         modifier = Modifier.fillMaxWidth().clickable { expanded = !expanded },
+        contentPadding = PaddingValues(0.dp),
     ) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Surface(
                     shape = CircleShape,
-                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    color = glassAccent(),
                 ) {
                     Icon(
                         imageVector = icon,
                         contentDescription = null,
                         modifier = Modifier.padding(8.dp).size(20.dp),
-                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                        tint = glassOnAccent(),
                     )
                 }
                 Spacer(Modifier.width(12.dp))
@@ -1312,13 +1324,13 @@ private fun GuidanceCard(
                     ) {
                         Surface(
                             shape = CircleShape,
-                            color = MaterialTheme.colorScheme.primaryContainer,
+                            color = glassAccent(),
                         ) {
                             Text(
                                 text = (index + 1).toString(),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                color = glassOnAccent(),
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                             )
                         }
@@ -1349,11 +1361,10 @@ private fun IntroCard(
     text: String,
     onDismiss: (() -> Unit)? = null,
 ) {
-    Card(
+    IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-        ),
+        containerColor = glassSelectedSurface(),
+        contentPadding = PaddingValues(0.dp),
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -1396,11 +1407,10 @@ private fun NoticeCard(
     text: String,
     onDismiss: (() -> Unit)? = null,
 ) {
-    Card(
+    IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-        ),
+        containerColor = glassSelectedSurface(),
+        contentPadding = PaddingValues(0.dp),
     ) {
         Row(
             modifier = Modifier.padding(14.dp),

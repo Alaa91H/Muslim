@@ -18,7 +18,7 @@ def main() -> None:
     mosques = MOSQUES.read_text(encoding="utf-8")
 
     require(
-        "CompassRose(" in qibla and "IslamicDecorationMedallion(" in qibla,
+        "CompassRose(" in qibla,
         "Qibla compass must remain the central visual instrument",
     )
     require(

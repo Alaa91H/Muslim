@@ -28,12 +28,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.automirrored.filled.Undo
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.Switch
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -67,8 +65,9 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.core.designsystem.IslamicSpacing
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
-import org.muslim.app.core.ui.theme.IslamicDecorationMedallion
+import org.muslim.app.core.ui.theme.GlassAlertDialog
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
 import org.muslim.app.core.ui.theme.IslamicSecondaryButton
 import org.muslim.app.core.ui.theme.MuslimExpandableSection
 import org.muslim.app.core.ui.theme.MuslimFilterBar
@@ -77,7 +76,7 @@ import org.muslim.app.core.ui.theme.MuslimMenuAction
 import org.muslim.app.core.ui.theme.MuslimOverflowMenu
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimSectionHeader
-import org.muslim.app.core.ui.theme.MuslimSettingsItem
+import org.muslim.app.core.ui.theme.MuslimToggleSplitButton
 import org.muslim.app.core.ui.theme.MuslimTopBar
 import org.muslim.app.feature.tasbih.R
 import org.muslim.app.feature.tasbih.domain.DailyCount
@@ -165,13 +164,6 @@ private fun TasbihContent(
             onPhraseSelected = viewModel::setPhrase,
         )
 
-        IslamicDecorationDivider(
-            tint = MaterialTheme.colorScheme.tertiary,
-            modifier = Modifier.padding(
-                horizontal = IslamicSpacing.Large,
-                vertical = IslamicSpacing.Small,
-            ),
-        )
         Spacer(Modifier.height(IslamicSpacing.XSmall))
 
         TasbihCounterSection(
@@ -234,7 +226,7 @@ private fun TasbihCounterSection(
         modifier = Modifier
             .size(260.dp)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.primaryContainer)
+            .background(glassSelectedSurface())
             .clickable {
                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                 onIncrement()
@@ -245,14 +237,10 @@ private fun TasbihCounterSection(
             },
         contentAlignment = Alignment.Center,
     ) {
-        IslamicDecorationMedallion(
-            tint = MaterialTheme.colorScheme.tertiary,
-            modifier = Modifier.fillMaxSize(),
-        )
         CounterRing(
             progress = progress,
-            trackColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.22f),
-            progressColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            trackColor = glassSelectedContent().copy(alpha = 0.22f),
+            progressColor = glassSelectedContent(),
         )
         TasbihCounterText(
             state = state,
@@ -271,18 +259,18 @@ private fun TasbihCounterText(
             text = state.count.toString(),
             style = MaterialTheme.typography.displayLarge,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            color = glassSelectedContent(),
         )
         Text(
             text = stringResource(R.string.tasbih_of_target, state.target.toString()),
             style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            color = glassSelectedContent(),
         )
         if (state.sessionMode == TasbihSessionMode.Free && state.targetReached) {
             Text(
                 text = stringResource(R.string.tasbih_target_reached),
                 style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = glassSelectedContent(),
             )
         }
         val visibleRounds = when (state.sessionMode) {
@@ -295,7 +283,7 @@ private fun TasbihCounterText(
             Text(
                 text = stringResource(R.string.tasbih_rounds, visibleRounds),
                 style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = glassSelectedContent(),
             )
         }
     }
@@ -571,7 +559,7 @@ private fun CustomTargetDialog(
     var text by remember { mutableStateOf(initial.toString()) }
     val parsed = text.toIntOrNull()
 
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.tasbih_custom_target_title)) },
         text = {
@@ -648,16 +636,11 @@ private fun TargetSoundCard(
     settings: TargetSoundSettings,
     onToggle: (Boolean) -> Unit,
 ) {
-    MuslimSettingsItem(
+    MuslimToggleSplitButton(
         title = stringResource(R.string.tasbih_sound_title),
         supportingText = stringResource(R.string.tasbih_sound_desc),
-        onClick = { onToggle(!settings.enabled) },
-        trailing = {
-            Switch(
-                checked = settings.enabled,
-                onCheckedChange = onToggle,
-            )
-        },
+        checked = settings.enabled,
+        onCheckedChange = onToggle,
     )
 }
 

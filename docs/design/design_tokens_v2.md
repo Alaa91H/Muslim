@@ -1,3 +1,5 @@
+> **Historical / superseded.** The app now ships one Liquid Glass language with three brightness modes (Dark, Light, AMOLED) and curated glass/accent palettes. Any obsolete theme, ornament, aurora or reader-theme behaviour described below is retired. See [liquid_glass_rollout.md](liquid_glass_rollout.md) and [glass-migration.md](../glass-migration.md).
+
 # UI/UX V2 Design Tokens
 
 Date: 2026-09-29  
@@ -45,7 +47,6 @@ Feature screens must not introduce competing phone/tablet breakpoints for ordina
 - Secondary: 0.78
 - Muted: 0.60
 - Disabled: 0.38
-- SubtleDecoration: 0.12
 
 Opacity is a hierarchy aid only; state meaning must never rely on opacity or color alone.
 

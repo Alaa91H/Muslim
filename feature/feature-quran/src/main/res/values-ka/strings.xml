@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">დასასრულებლად</string>
     <string name="quran_range_whole_surah">მთელი სურა</string>
     <string name="quran_range_whole_surah_short">სურა</string>
-    <string name="quran_reader_theme">კითხვის თემა</string>
     <string name="quran_recitation_notif_pause">პაუზა</string>
     <string name="quran_recitation_notif_paused">შეჩერდა</string>
     <string name="quran_recitation_notif_play">ითამაშეთ</string>

@@ -99,8 +99,6 @@
     <string name="settings_about">Muslimfoɔ ho asɛm</string>
     <string name="settings_about_desc">Version, tumi krataa ne nnyinasosɛm ahorow</string>
     <string name="settings_back">San akyi</string>
-    <string name="settings_dynamic_color">Kɔla a ɛyɛ nnam</string>
-    <string name="settings_dynamic_color_desc">Fa wo wallpaper kɔla (Material You) di dwuma wɔ Android 12+ so</string>
     <string name="settings_language_arabic">العربية deɛ</string>
     <string name="settings_language_english">Twi kasa</string>
     <string name="settings_language_system">System default</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Tew animation ahorow so</string>
     <string name="settings_reduce_animations_desc">Disable non-hia motion na ama woatumi akɔ hɔ</string>
     <string name="settings_section_about">Ɛfa</string>
-    <string name="settings_section_appearance">Sɛnea ɛte</string>
     <string name="settings_section_data">Data &amp; kokoam nsɛm</string>
     <string name="settings_section_language">Kasa a wɔde di dwuma</string>
     <string name="settings_section_prayer">Mpaebɔ &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Nea ɛsen saa</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Kur’aan</string>
-    <string name="settings_theme_dark">Esum mu</string>
-    <string name="settings_theme_light">Hann</string>
-    <string name="settings_theme_mode">Asɛmti</string>
-    <string name="settings_theme_system">Nhyehyɛe</string>
     <string name="settings_title">Nsiesiei a Wɔde Yɛ Adwuma</string>
     <string name="settings_section_time_format">Bere nhyehyɛe</string>
     <string name="settings_time_12">Nnɔnhwerew 12 (AM/PM) .</string>
@@ -184,20 +177,6 @@
     <string name="update_open_releases">Bue releases krataafa no wɔ browser no mu</string>
     <string name="settings_section_managers">Adwumayɛfo &amp; Wɔn a Wɔma Ho Kwan</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
     <string name="settings_search_clear">Hwehwɛ nhwehwɛmu a emu da hɔ</string>
     <string name="settings_updates_last_successful">Nhwehwɛmu a etwa to: %1$s</string>
 </resources>

@@ -39,8 +39,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import org.muslim.app.core.common.time.HijriDate
 import org.muslim.app.core.ui.theme.IslamicCard
-import org.muslim.app.core.ui.theme.IslamicDecorationBand
-import org.muslim.app.core.ui.theme.IslamicDecorationCorners
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
 import org.muslim.app.core.ui.theme.MuslimAppScaffold
 import org.muslim.app.core.ui.theme.MuslimStateSurface
 import org.muslim.app.core.ui.theme.MuslimStateTone
@@ -105,23 +105,15 @@ private fun HajjDaysCalculatorContent(modifier: Modifier = Modifier) {
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
     ) {
-        IslamicDecorationBand(
-            tint = MaterialTheme.colorScheme.tertiary,
-            compact = true,
-        )
         IslamicCard(
             modifier = Modifier.fillMaxWidth(),
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            containerColor = glassSelectedSurface(),
         ) {
             androidx.compose.foundation.layout.Box {
-                IslamicDecorationCorners(
-                    tint = MaterialTheme.colorScheme.tertiary,
-                    compact = true,
-                )
                 Text(
                 text = stringResource(R.string.hajj_calc_intro),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = glassSelectedContent(),
                 )
             }
         }
@@ -189,27 +181,27 @@ private fun NumberField(
 private fun EnteredDateCard(entered: HijriDate) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+        containerColor = glassSelectedSurface(),
     ) {
         Column {
             Text(
                 text = stringResource(R.string.hajj_calc_entered),
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                color = glassSelectedContent(),
             )
             Spacer(Modifier.height(4.dp))
             Text(
                 text = entered.formatArabicLong(),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                color = glassSelectedContent(),
             )
             Spacer(Modifier.height(2.dp))
             Text(
                 text = stringResource(R.string.hajj_calc_gregorian, formatGregorian(entered.gregorian)),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f),
+                color = glassSelectedContent().copy(alpha = 0.8f),
             )
         }
     }
@@ -222,9 +214,9 @@ private fun KeyDayCard(day: HajjKeyDay, entered: HijriDate) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
         containerColor = if (highlight) {
-            MaterialTheme.colorScheme.primaryContainer
+            glassSelectedSurface()
         } else {
-            MaterialTheme.colorScheme.surfaceContainerLow
+            org.muslim.app.core.ui.theme.liquidGlassSurfaceFill()
         },
     ) {
         Column {
@@ -284,7 +276,7 @@ private fun RelativeMarker(diff: Long) {
         color = if (diff == 0L) {
             MaterialTheme.colorScheme.primary
         } else {
-            MaterialTheme.colorScheme.secondaryContainer
+            glassSelectedSurface()
         },
     ) {
         Text(
@@ -294,7 +286,7 @@ private fun RelativeMarker(diff: Long) {
             color = if (diff == 0L) {
                 MaterialTheme.colorScheme.onPrimary
             } else {
-                MaterialTheme.colorScheme.onSecondaryContainer
+                glassSelectedContent()
             },
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
         )

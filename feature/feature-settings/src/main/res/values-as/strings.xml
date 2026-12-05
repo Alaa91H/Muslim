@@ -99,8 +99,6 @@
     <string name="settings_about">মুছলিমৰ বিষয়ে</string>
     <string name="settings_about_desc">সংস্কৰণ, অনুজ্ঞাপত্ৰ আৰু নীতিসমূহ</string>
     <string name="settings_back">পিছলৈ ঘূৰি আহিল</string>
-    <string name="settings_dynamic_color">গতিশীল ৰং</string>
-    <string name="settings_dynamic_color_desc">Android 12+ ত আপোনাৰ ৱালপেপাৰ ৰং (Material You) ব্যৱহাৰ কৰক</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">ইংৰাজী</string>
     <string name="settings_language_system">ব্যৱস্থাপ্ৰণালীৰ অবিকল্পিত</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">এনিমেচন হ্ৰাস কৰক</string>
     <string name="settings_reduce_animations_desc">অভিগম্যতাৰ বাবে অপ্ৰয়োজনীয় গতি নিষ্ক্ৰিয় কৰক</string>
     <string name="settings_section_about">সম্পৰ্কে</string>
-    <string name="settings_section_appearance">চেহেৰা</string>
     <string name="settings_section_data">ডাটা আৰু গোপনীয়তা</string>
     <string name="settings_section_language">ভাষা</string>
     <string name="settings_section_prayer">প্ৰাৰ্থনা আৰু আধন</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">অধিক</string>
     <string name="settings_start_qibla">কিবলা</string>
     <string name="settings_start_quran">কোৰআন</string>
-    <string name="settings_theme_dark">আন্ধাৰ</string>
-    <string name="settings_theme_light">পোহৰ</string>
-    <string name="settings_theme_mode">থিম</string>
-    <string name="settings_theme_system">ব্যৱস্থাপ্ৰণালী</string>
     <string name="settings_title">ছেটিংছ</string>
     <string name="settings_section_time_format">সময়ৰ বিন্যাস</string>
     <string name="settings_time_12">১২ ঘণ্টীয়া (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">ব্ৰাউজাৰত মুক্তি পৃষ্ঠা খোলক</string>
     <string name="settings_section_managers">পৰিচালক আৰু অনুমতি</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">অফ</string>
     <string name="settings_search_clear">সন্ধান পৰিষ্কাৰ কৰক</string>
     <string name="settings_updates_last_successful">শেষ পৰীক্ষা: %1$s</string>
 </resources>

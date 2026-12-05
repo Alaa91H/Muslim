@@ -99,8 +99,6 @@
     <string name="settings_about">Ko fayti e Juulɗo</string>
     <string name="settings_about_desc">Version, laylaytol e kuule</string>
     <string name="settings_back">Caggal</string>
-    <string name="settings_dynamic_color">Nokku dinamiik</string>
-    <string name="settings_dynamic_color_desc">Huutoro kalaaji maa (Kaɓirgal maa) e Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Engele</string>
     <string name="settings_language_system">Siistem gonɗo e mbaydi</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Ustu animaaji</string>
     <string name="settings_reduce_animations_desc">Softin dille ɗe ngonaa nafooje ngam heɓde</string>
     <string name="settings_section_about">Ko fayti e</string>
-    <string name="settings_section_appearance">Mbaadi</string>
     <string name="settings_section_data">Data &amp; sirlu</string>
     <string name="settings_section_language">Ɗemngal</string>
     <string name="settings_section_prayer">Duwaawu e Adan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Ɓeydo</string>
     <string name="settings_start_qibla">Kibla</string>
     <string name="settings_start_quran">Quraana</string>
-    <string name="settings_theme_dark">Niwre</string>
-    <string name="settings_theme_light">Annoore</string>
-    <string name="settings_theme_mode">Tiitoonde</string>
-    <string name="settings_theme_system">Siistem</string>
     <string name="settings_title">Dottaaɗe</string>
     <string name="settings_section_time_format">Fotde waktu</string>
     <string name="settings_time_12">Waktuuji 12 (SUMA/JAM)</string>
@@ -184,20 +177,6 @@
     <string name="update_open_releases">Uddit hello yaltinngo e nder feerorde</string>
     <string name="settings_section_managers">Njuɓɓudi &amp; Jamirooje</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
     <string name="settings_search_clear">Laɓɓin njiylawu</string>
     <string name="settings_updates_last_successful">Ƴeewndo cakkitiingo: %1$s</string>
 </resources>

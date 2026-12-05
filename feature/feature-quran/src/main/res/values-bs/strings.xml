@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">Za kraj</string>
     <string name="quran_range_whole_surah">Cijela sura</string>
     <string name="quran_range_whole_surah_short">Sura</string>
-    <string name="quran_reader_theme">Tema za čitanje</string>
     <string name="quran_recitation_notif_pause">Pauza</string>
     <string name="quran_recitation_notif_paused">Pauzirano</string>
     <string name="quran_recitation_notif_play">Igraj</string>

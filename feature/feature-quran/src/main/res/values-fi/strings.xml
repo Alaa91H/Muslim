@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">Loppuun</string>
     <string name="quran_range_whole_surah">Koko suura</string>
     <string name="quran_range_whole_surah_short">Surah</string>
-    <string name="quran_reader_theme">Lukemisen teema</string>
     <string name="quran_recitation_notif_pause">Tauko</string>
     <string name="quran_recitation_notif_paused">Keskeytetty</string>
     <string name="quran_recitation_notif_play">Pelaa</string>

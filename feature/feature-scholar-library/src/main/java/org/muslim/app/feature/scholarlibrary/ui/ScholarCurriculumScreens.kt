@@ -14,14 +14,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.School
-import androidx.compose.material3.Card
-import androidx.compose.material3.Button
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -37,7 +33,12 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.core.designsystem.IslamicSpacing
+import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.glassMutedContent
+import org.muslim.app.core.ui.theme.IslamicPrimaryButton
+import org.muslim.app.core.ui.theme.IslamicSecondaryButton
 import org.muslim.app.core.ui.theme.MuslimScreen
+import org.muslim.app.core.ui.theme.glassSelectedSurface
 import org.muslim.app.core.ui.theme.MuslimTopBar
 import org.muslim.app.feature.scholarlibrary.R
 import org.muslim.app.feature.scholarlibrary.domain.ScholarAuthorSummary
@@ -79,9 +80,11 @@ private fun StudyPathSummaryCard(
     onClick: () -> Unit,
 ) {
     val bookCount = path.stages.sumOf { it.bookIds.size }
-    Card(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+    IslamicCard(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(0.dp),
+        containerColor = glassSelectedSurface(),
+        onClick = onClick,
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -102,7 +105,7 @@ private fun StudyPathSummaryCard(
                     pathLevelLabel(path.level),
                 ),
                 style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                color = glassMutedContent(),
             )
             progress?.let {
                 LinearProgressIndicator(
@@ -233,7 +236,10 @@ private fun StudyPathContent(
         verticalArrangement = Arrangement.spacedBy(IslamicSpacing.Small),
     ) {
         item {
-            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+            IslamicCard(
+                contentPadding = PaddingValues(0.dp),
+                containerColor = glassSelectedSurface(),
+            ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(path.summary, style = MaterialTheme.typography.bodyLarge)
                     Text(
@@ -281,7 +287,11 @@ private fun StudyPathContent(
 
 @Composable
 private fun CurriculumBookCard(book: ScholarBook, onClick: () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+    IslamicCard(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(0.dp),
+        onClick = onClick,
+    ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -358,7 +368,10 @@ private fun AuthorCard(
     booksById: Map<String, ScholarBook>,
     onOpenBook: (String) -> Unit,
 ) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    IslamicCard(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(0.dp),
+    ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(author.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             author.deathYearHijri?.let {
@@ -387,7 +400,7 @@ private fun AuthorCard(
 internal fun BookHierarchyCard(hierarchy: ScholarBookHierarchy?) {
     val volumes = hierarchy?.volumes.orEmpty()
     if (volumes.isEmpty()) return
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+    IslamicCard(contentPadding = PaddingValues(0.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 stringResource(R.string.scholar_library_book_hierarchy),
@@ -430,7 +443,7 @@ private fun PathProgressCard(
     books: List<ScholarBook>,
 ) {
     val currentBook = progress?.currentBookId?.let { id -> books.firstOrNull { it.id == id } }
-    Card {
+    IslamicCard(contentPadding = PaddingValues(0.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 stringResource(R.string.scholar_library_path_progress_title),
@@ -470,7 +483,10 @@ private fun StudyPlanCard(
     onWeeklyPlan: () -> Unit,
     onDeletePlan: (Long) -> Unit,
 ) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+    IslamicCard(
+        contentPadding = PaddingValues(0.dp),
+        containerColor = glassSelectedSurface(),
+    ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 stringResource(R.string.scholar_library_study_plan),
@@ -490,20 +506,20 @@ private fun StudyPlanCard(
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = onDailyPlan) {
+                IslamicPrimaryButton(onClick = onDailyPlan) {
                     Text(stringResource(R.string.scholar_library_daily_plan))
                 }
-                OutlinedButton(onClick = onWeeklyPlan) {
+                IslamicSecondaryButton(onClick = onWeeklyPlan) {
                     Text(stringResource(R.string.scholar_library_weekly_plan))
                 }
             }
             if (plan != null || hasActiveSession) {
-                Button(onClick = onOpenSession) {
+                IslamicPrimaryButton(onClick = onOpenSession) {
                     Text(stringResource(R.string.scholar_library_open_study_session))
                 }
             }
             plan?.let {
-                OutlinedButton(onClick = { onDeletePlan(it.id) }) {
+                IslamicSecondaryButton(onClick = { onDeletePlan(it.id) }) {
                     Text(stringResource(R.string.scholar_library_delete_study_plan))
                 }
             }
@@ -513,7 +529,7 @@ private fun StudyPlanCard(
 
 @Composable
 private fun WeeklyStudySummaryCard(summary: ScholarWeeklyStudySummary?) {
-    Card {
+    IslamicCard(contentPadding = PaddingValues(0.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 stringResource(R.string.scholar_library_weekly_summary),

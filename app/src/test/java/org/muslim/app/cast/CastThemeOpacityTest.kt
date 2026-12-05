@@ -7,7 +7,9 @@ import android.graphics.Color
 import android.util.TypedValue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.muslim.app.core.common.design.themeContrastRatio
 import org.junit.runner.RunWith
 import org.w3c.dom.Element
 import org.robolectric.RobolectricTestRunner
@@ -30,8 +32,8 @@ class CastThemeOpacityTest {
 
         val primary = resolveColor(castContext, androidx.appcompat.R.attr.colorPrimary)
         val background = resolveColor(castContext, android.R.attr.colorBackground)
-        assertEquals(Color.parseColor("#FF176B45"), primary)
-        assertEquals(Color.WHITE, background)
+        assertEquals(Color.parseColor("#FF28CD96"), primary)
+        assertEquals(Color.parseColor("#FF14122F"), background)
         val routeButton = androidx.mediarouter.app.MediaRouteButton(castContext) as View
         com.google.android.gms.cast.framework.CastButtonFactory.setUpMediaRouteButton(
             castContext,
@@ -49,8 +51,34 @@ class CastThemeOpacityTest {
     fun `activity theme supplies opaque MediaRouter primary and background colors`() {
         val values = parseStyle("app/src/main/res/values/themes.xml", "Theme.Muslim")
 
-        assertEquals("#FF176B45", values["colorPrimary"])
-        assertEquals("#FFFFFFFF", values["android:colorBackground"])
+        assertEquals("#FF28CD96", values["colorPrimary"])
+        assertEquals("#FF14122F", values["android:colorBackground"])
+    }
+
+    @Test
+    fun `runtime light window style stays opaque and matches the light palette`() {
+        val values = parseStyle("app/src/main/res/values/themes.xml", "Theme.Muslim.Light")
+
+        assertEquals("#FF056243", values["colorPrimary"])
+        assertEquals("#FFF7F4FB", values["android:colorBackground"])
+        assertEquals("true", values["android:windowLightStatusBar"])
+    }
+
+    @Test
+    fun `light Cast overlay resolves an opaque dark-mint primary on the light page`() {
+        val values = parseStyle(
+            "feature/feature-quran/src/main/res/values/themes.xml",
+            "ThemeOverlay.Muslim.CastButton.Light",
+        )
+
+        assertEquals("#FF056243", values["colorPrimary"])
+        assertEquals("#FFF7F4FB", values["android:colorBackground"])
+        val primary = Color.parseColor(values.getValue("colorPrimary"))
+        val background = Color.parseColor(values.getValue("android:colorBackground"))
+        assertTrue(
+            "Cast icon must clear 4.5:1 on the light reader page",
+            themeContrastRatio(primary, background) >= 4.5,
+        )
     }
 
     @Test
@@ -60,8 +88,8 @@ class CastThemeOpacityTest {
             "ThemeOverlay.Muslim.CastButton",
         )
 
-        assertEquals("#FF176B45", values["colorPrimary"])
-        assertEquals("#FFFFFFFF", values["android:colorBackground"])
+        assertEquals("#FF28CD96", values["colorPrimary"])
+        assertEquals("#FF14122F", values["android:colorBackground"])
     }
 
     private fun parseStyle(path: String, styleName: String): Map<String, String> {

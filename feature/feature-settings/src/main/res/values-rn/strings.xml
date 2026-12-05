@@ -99,8 +99,6 @@
     <string name="settings_about">Ivyerekeye umuyisilamu</string>
     <string name="settings_about_desc">Verisiyo, uruhusha n\'ingingo ngenderwako</string>
     <string name="settings_back">Inyuma</string>
-    <string name="settings_dynamic_color">Ibara rihinduka</string>
-    <string name="settings_dynamic_color_desc">Koresha amabara yawe y\'uruhome (Ibikoresho wewe) kuri Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Icongereza</string>
     <string name="settings_language_system">Sisitemu mburabuzi</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Kugabanya amashusho</string>
     <string name="settings_reduce_animations_desc">Guhagarika inyigisho idakenewe kugira ngo umuntu ashobore kuronka</string>
     <string name="settings_section_about">Ivyerekeye</string>
-    <string name="settings_section_appearance">Uko bisa</string>
     <string name="settings_section_data">Amakuru n\'ubuzima bwite</string>
     <string name="settings_section_language">Ururimi</string>
     <string name="settings_section_prayer">Isengesho n\'Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Ibindi</string>
     <string name="settings_start_qibla">Kibula</string>
     <string name="settings_start_quran">Korowani</string>
-    <string name="settings_theme_dark">Umwijima</string>
-    <string name="settings_theme_light">Umuco</string>
-    <string name="settings_theme_mode">Insiguro</string>
-    <string name="settings_theme_system">Sisitemu</string>
     <string name="settings_title">Amagenamiterere</string>
     <string name="settings_section_time_format">Uburyo bw\'igihe</string>
     <string name="settings_time_12">Amasaha 12 (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Gufungura urupapuro rwasohotse mu mucukumbuzi</string>
     <string name="settings_section_managers">Abarongozi &amp; Uruhusha</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Kuzimya</string>
     <string name="settings_search_clear">Kuraho ubushakashatsi</string>
     <string name="settings_updates_last_successful">Igenzura rya nyuma: %1$s.</string>
 </resources>

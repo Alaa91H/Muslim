@@ -11,7 +11,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import org.muslim.app.R
+import org.muslim.app.core.ui.theme.GlassAlertDialog
 
 /**
  * The single, elegant error surface for the whole app. It observes
@@ -41,7 +41,7 @@ fun CrashReportDialog() {
     val current = error ?: return
     val context = LocalContext.current
 
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = { if (!current.fatal) AppErrorBus.dismiss() },
         icon = {
             Icon(

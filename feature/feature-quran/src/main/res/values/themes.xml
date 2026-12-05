@@ -1,12 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- MediaRouter needs opaque View-theme colors; the reader itself uses Compose M3. -->
-    <style name="ThemeOverlay.Muslim.CastButton" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="colorPrimary">#FF176B45</item>
-        <item name="android:colorBackground">#FFFFFFFF</item>
-        <item name="colorAccent">#FF176B45</item>
-        <item name="android:colorPrimary">#FF176B45</item>
-        <item name="android:colorAccent">#FF176B45</item>
-        <item name="android:windowBackground">#FFFFFFFF</item>
+    <style name="ThemeOverlay.Muslim.CastButton" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#FF28CD96</item>
+        <item name="colorPrimaryDark">#FF14122F</item>
+        <item name="colorAccent">#FF28CD96</item>
+        <item name="android:colorBackground">#FF14122F</item>
+        <item name="android:colorPrimary">#FF28CD96</item>
+        <item name="android:colorPrimaryDark">#FF14122F</item>
+        <item name="android:colorAccent">#FF28CD96</item>
+        <item name="android:windowBackground">#FF14122F</item>
+        <item name="android:statusBarColor">#FF14122F</item>
+        <item name="android:navigationBarColor">#FF14122F</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- The reader chooses this overlay at runtime when the light brightness
+         mode is active, so the MediaRouter icon is dark enough for its light
+         reader background instead of inheriting the dark mint primary. -->
+    <style name="ThemeOverlay.Muslim.CastButton.Light" parent="ThemeOverlay.Muslim.CastButton">
+        <item name="colorPrimary">#FF056243</item>
+        <item name="colorPrimaryDark">#FFF7F4FB</item>
+        <item name="colorAccent">#FF056243</item>
+        <item name="android:colorBackground">#FFF7F4FB</item>
+        <item name="android:colorPrimary">#FF056243</item>
+        <item name="android:colorPrimaryDark">#FFF7F4FB</item>
+        <item name="android:colorAccent">#FF056243</item>
+        <item name="android:windowBackground">#FFF7F4FB</item>
+        <item name="android:statusBarColor">#FFF7F4FB</item>
+        <item name="android:navigationBarColor">#FFF7F4FB</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

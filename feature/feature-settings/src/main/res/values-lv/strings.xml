@@ -99,8 +99,6 @@
     <string name="settings_about">Par musulmaņiem</string>
     <string name="settings_about_desc">Versija, licence un principi</string>
     <string name="settings_back">Atpakaļ</string>
-    <string name="settings_dynamic_color">Dinamiska krāsa</string>
-    <string name="settings_dynamic_color_desc">Izmantojiet savas tapetes krāsas (Material You) operētājsistēmā Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">angļu valoda</string>
     <string name="settings_language_system">Sistēmas noklusējums</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Samaziniet animācijas</string>
     <string name="settings_reduce_animations_desc">Atspējot nebūtisku kustību pieejamībai</string>
     <string name="settings_section_about">Par</string>
-    <string name="settings_section_appearance">Izskats</string>
     <string name="settings_section_data">Dati un privātums</string>
     <string name="settings_section_language">Valoda</string>
     <string name="settings_section_prayer">Lūgšana un Adhans</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Vairāk</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Korāns</string>
-    <string name="settings_theme_dark">Tumšs</string>
-    <string name="settings_theme_light">Gaisma</string>
-    <string name="settings_theme_mode">Tēma</string>
-    <string name="settings_theme_system">Sistēma</string>
     <string name="settings_title">Iestatījumi</string>
     <string name="settings_section_time_format">Laika formāts</string>
     <string name="settings_time_12">12 stundas (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Pārlūkprogrammā atveriet izlaidumu lapu</string>
     <string name="settings_section_managers">Pārvaldnieki un atļaujas</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Izslēgts</string>
     <string name="settings_search_clear">Notīrīt meklēšanu</string>
     <string name="settings_updates_last_successful">Pēdējā pārbaude: %1$s</string>
 </resources>

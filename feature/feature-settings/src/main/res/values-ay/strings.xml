@@ -99,8 +99,6 @@
     <string name="settings_about">Musulmán tuqitxa</string>
     <string name="settings_about_desc">Versión, licencia ukat principios ukanaka</string>
     <string name="settings_back">Qhipäxaru</string>
-    <string name="settings_dynamic_color">Dinámico saminakawa</string>
-    <string name="settings_dynamic_color_desc">Wallpaper colores (Material You) Android 12+ ukan apnaqañamawa</string>
     <string name="settings_language_arabic">العربية ukax mä juk’a pachanakanwa</string>
     <string name="settings_language_english">Aymara aru</string>
     <string name="settings_language_system">Sistema ukax default ukhamawa</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Animacionanak jisk’achaña</string>
     <string name="settings_reduce_animations_desc">Accesibilidad ukatakix movimiento no esencial ukar jan ch’amanchaña</string>
     <string name="settings_section_about">Uka tuqitxa</string>
-    <string name="settings_section_appearance">Uñnaqapa</string>
     <string name="settings_section_data">Datos &amp; privacidad ukanak uñt’ayaña</string>
     <string name="settings_section_language">Arunaka</string>
     <string name="settings_section_prayer">Oración &amp; Adhan ukat juk’ampinaka</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Juk’ampi</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Quran ukax mä juk’a pachanakanwa</string>
-    <string name="settings_theme_dark">Ch’amaka</string>
-    <string name="settings_theme_light">Qhana</string>
-    <string name="settings_theme_mode">Uka tuqitxa</string>
-    <string name="settings_theme_system">Sistema ukaxa</string>
     <string name="settings_title">Ukax mä juk’a pachanakanwa</string>
     <string name="settings_section_time_format">Pacha formato ukaxa</string>
     <string name="settings_time_12">12 pacha (AM/PM) .</string>
@@ -184,20 +177,6 @@
     <string name="update_open_releases">Uka mistuwinakax navegador ukan jist’aratawa</string>
     <string name="settings_section_managers">Gerentes &amp; Permisos ukanaka</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
     <string name="settings_search_clear">Qhana thaqhaña</string>
     <string name="settings_updates_last_successful">Qhipa uñakipaña: %1$s</string>
     <string name="accessibility_title">Centro de Accesibilidad uka tuqita</string>

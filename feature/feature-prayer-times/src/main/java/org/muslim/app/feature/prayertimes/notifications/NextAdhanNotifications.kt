@@ -103,6 +103,7 @@ object NextAdhanNotifications {
     ): Notification {
         val contentIntent = createContentIntent(context)
         val fallback = buildFallbackText(context, data, use24h)
+        val appearance = context.notificationAppearance()
 
         val builder = NotificationCompat.Builder(context, NotificationChannels.PRAYER_COUNTDOWN)
             .setSmallIcon(org.muslim.app.core.notifications.R.drawable.ic_muslim_status_bar_v2029)
@@ -116,11 +117,14 @@ object NextAdhanNotifications {
             .setShowWhen(false)
             .setUsesChronometer(false)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-            .setColor(context.getColor(R.color.notification_primary))
+            .setColor(appearance.accentArgb)
             .setColorized(false)
             .setContentIntent(contentIntent)
 
-        if (data.hasLocation && data.nextPrayer != null && data.nextPrayerAt != null) {
+        // The custom five-prayer card is an opaque dark material surface. In the
+        // light mode a system-styled notification follows the OS card and keeps
+        // contrast; dark/AMOLED keep the richer custom strip.
+        if (!appearance.isLight && data.hasLocation && data.nextPrayer != null && data.nextPrayerAt != null) {
             val (compact, expanded) = buildCustomRemoteViews(context, data, showMissed, use24h)
             builder
                 .setStyle(NotificationCompat.DecoratedCustomViewStyle())
@@ -172,7 +176,9 @@ object NextAdhanNotifications {
     ): RemoteViews {
         val nextPrayer = requireNotNull(data.nextPrayer)
         val nextAt = requireNotNull(data.nextPrayerAt)
+        val appearance = context.notificationAppearance()
         return RemoteViews(context.packageName, R.layout.notification_next_adhan_compact).apply {
+            setTextColor(R.id.notification_compact_title, appearance.onBackgroundArgb)
             setTextViewText(
                 R.id.notification_compact_title,
                 context.getString(
@@ -190,7 +196,7 @@ object NextAdhanNotifications {
             setChronometerCountDown(R.id.notification_compact_remaining, true)
             setTextColor(
                 R.id.notification_compact_remaining,
-                context.getColor(R.color.notification_primary),
+                appearance.accentArgb,
             )
         }
     }
@@ -204,8 +210,10 @@ object NextAdhanNotifications {
         val nextPrayer = requireNotNull(data.nextPrayer)
         val nextAt = requireNotNull(data.nextPrayerAt)
         val timeFormatter = TimeFormats.timeFormatter(use24h)
+        val appearance = context.notificationAppearance()
 
         return RemoteViews(context.packageName, R.layout.notification_next_adhan_expanded).apply {
+            setTextColor(R.id.notification_expanded_title, appearance.onBackgroundArgb)
             setTextViewText(
                 R.id.notification_expanded_title,
                 context.getString(
@@ -225,19 +233,19 @@ object NextAdhanNotifications {
                 setViewVisibility(ids.statusLabel, View.INVISIBLE)
                 setViewVisibility(ids.statusTimer, View.INVISIBLE)
                 setInt(ids.container, "setBackgroundResource", R.drawable.notification_prayer_cell)
-                setTextColor(ids.name, context.getColor(R.color.notification_text_primary))
-                setTextColor(ids.time, context.getColor(R.color.notification_text_secondary))
+                setTextColor(ids.name, appearance.onBackgroundArgb)
+                setTextColor(ids.time, appearance.mutedContentArgb)
             }
 
             PRAYER_VIEW_IDS[nextPrayer]?.let { ids ->
                 setInt(ids.container, "setBackgroundResource", R.drawable.notification_prayer_cell_next)
-                setTextColor(ids.name, context.getColor(R.color.notification_gold))
-                setTextColor(ids.time, context.getColor(R.color.notification_text_primary))
+                setTextColor(ids.name, appearance.accentArgb)
+                setTextColor(ids.time, appearance.onBackgroundArgb)
                 setTextViewText(ids.statusLabel, shortStatusLabel(context, R.string.next_adhan_remaining))
-                // Gold remains readable on the primary-container highlight and
-                // visually connects the live countdown to the selected prayer.
-                setTextColor(ids.statusLabel, context.getColor(R.color.notification_gold))
-                setTextColor(ids.statusTimer, context.getColor(R.color.notification_gold))
+                // The selected accent connects the live countdown to the prayer
+                // while remaining readable on the highlighted cell.
+                setTextColor(ids.statusLabel, appearance.accentArgb)
+                setTextColor(ids.statusTimer, appearance.accentArgb)
                 setViewVisibility(ids.statusLabel, View.VISIBLE)
                 setViewVisibility(ids.statusTimer, View.VISIBLE)
                 setChronometer(
@@ -255,8 +263,8 @@ object NextAdhanNotifications {
                     PRAYER_VIEW_IDS[missedPrayer]?.let { ids ->
                         setInt(ids.container, "setBackgroundResource", R.drawable.notification_prayer_cell_missed)
                         setTextViewText(ids.statusLabel, shortStatusLabel(context, R.string.next_adhan_elapsed))
-                        setTextColor(ids.statusLabel, context.getColor(R.color.notification_error))
-                        setTextColor(ids.statusTimer, context.getColor(R.color.notification_error))
+                        setTextColor(ids.statusLabel, appearance.errorArgb)
+                        setTextColor(ids.statusTimer, appearance.errorArgb)
                         setViewVisibility(ids.statusLabel, View.VISIBLE)
                         setViewVisibility(ids.statusTimer, View.VISIBLE)
                         setChronometer(

@@ -99,8 +99,6 @@
     <string name="settings_about">Na ntina na Muslim</string>
     <string name="settings_about_desc">Version, licence na ba principes</string>
     <string name="settings_back">Kozonga sima</string>
-    <string name="settings_dynamic_color">Langi ya dynamique</string>
-    <string name="settings_dynamic_color_desc">Salelá ba couleurs ya papier peint na yo (Material You) na Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Lingala</string>
     <string name="settings_language_system">Système par défaut</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Kitisa ba animations</string>
     <string name="settings_reduce_animations_desc">Désactiver mouvement non essentiel pona accessibilité</string>
     <string name="settings_section_about">Na ntina na</string>
-    <string name="settings_section_appearance">Komonana</string>
     <string name="settings_section_data">Ba données &amp; vie privée</string>
     <string name="settings_section_language">Monoko</string>
     <string name="settings_section_prayer">Losambo &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Mingi koleka</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Coran</string>
-    <string name="settings_theme_dark">Molili</string>
-    <string name="settings_theme_light">Pole</string>
-    <string name="settings_theme_mode">Motó ya likambo</string>
-    <string name="settings_theme_system">Système</string>
     <string name="settings_title">Ba paramètres</string>
     <string name="settings_section_time_format">Format ya ngonga</string>
     <string name="settings_time_12">12-ngonga (AM/PM)</string>
@@ -184,20 +177,6 @@
     <string name="update_open_releases">Fungola lokasa ya ba sorties na navigateur</string>
     <string name="settings_section_managers">Bakonzi &amp; Ndingisa</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
     <string name="settings_search_clear">Boluki ya polele</string>
     <string name="settings_updates_last_successful">Vérification ya suka: %1$s</string>
 </resources>

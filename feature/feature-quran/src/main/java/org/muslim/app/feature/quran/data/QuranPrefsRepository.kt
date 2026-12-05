@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.muslim.app.feature.quran.domain.LastRead
-import org.muslim.app.feature.quran.domain.ReaderTheme
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -37,16 +36,6 @@ class QuranPrefsRepository @Inject constructor(
             prefs[Keys.LAST_GLOBAL] = lastRead.globalNumber
             prefs[Keys.LAST_IN_SURAH] = lastRead.numberInSurah
         }
-    }
-
-    /** Reader colour theme (light / sepia / dark), independent of the app theme. */
-    val readerTheme: Flow<ReaderTheme> = context.quranPrefsDataStore.data.map { prefs ->
-        runCatching { ReaderTheme.valueOf(prefs[Keys.READER_THEME] ?: ReaderTheme.Light.name) }
-            .getOrDefault(ReaderTheme.Light)
-    }
-
-    suspend fun setReaderTheme(theme: ReaderTheme) {
-        context.quranPrefsDataStore.edit { prefs -> prefs[Keys.READER_THEME] = theme.name }
     }
 
     /**
@@ -213,7 +202,6 @@ class QuranPrefsRepository @Inject constructor(
         val LAST_SURAH = intPreferencesKey("last_surah")
         val LAST_GLOBAL = intPreferencesKey("last_global")
         val LAST_IN_SURAH = intPreferencesKey("last_in_surah")
-        val READER_THEME = stringPreferencesKey("reader_theme")
         val READ_THROUGH = intPreferencesKey("read_through_global")
         val FONT_SIZE = floatPreferencesKey("reader_font_size")
         val RECITER = stringPreferencesKey("reciter_id")

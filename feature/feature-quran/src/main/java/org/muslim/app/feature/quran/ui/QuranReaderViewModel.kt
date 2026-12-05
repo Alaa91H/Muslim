@@ -48,7 +48,6 @@ import org.muslim.app.feature.quran.data.ReciterDownloadState
 import org.muslim.app.feature.quran.domain.Ayah
 import org.muslim.app.feature.quran.domain.LastRead
 import org.muslim.app.feature.quran.domain.QuranRepository
-import org.muslim.app.feature.quran.domain.ReaderTheme
 import org.muslim.app.feature.quran.domain.Reciter
 import org.muslim.app.feature.quran.domain.FullSurahRecitation
 import org.muslim.app.feature.quran.domain.Surah
@@ -62,6 +61,17 @@ enum class RecitationRange { SingleAyah, FromAyahToEnd, WholeSurah }
 
 /** The reader always starts a new recitation through the end of the mushaf. */
 val DEFAULT_RECITATION_RANGE = RecitationRange.FromAyahToEnd
+
+/**
+ * Builds the queue for an explicitly selected ayah: it starts at that ayah and
+ * ends at the end of its surah. Returns null when the ayah does not belong to
+ * [ayahs], which keeps callers from silently starting at ayah one.
+ */
+internal fun selectedAyahQueue(selected: Ayah, ayahs: List<Ayah>): List<Ayah>? {
+    val start = ayahs.indexOfFirst { it.globalNumber == selected.globalNumber }
+    if (start < 0) return null
+    return ayahs.drop(start)
+}
 
 /** Content and reader-preference dependencies for the Quran reader. */
 class QuranReaderContentDependencies @Inject constructor(
@@ -146,12 +156,7 @@ data class QuranReaderTafsirDownloadState(
     val downloading: OfficialQuranTextSource? = null,
     val completedSource: OfficialQuranTextSource? = null,
     val completedSurahs: Int = 0,
-    val error: String? = null,
-)
-
-data class QuranTextPackImportState(
-    val importing: Boolean = false,
-    val installedCount: Int? = null,
+    val failedSource: OfficialQuranTextSource? = null,
     val error: String? = null,
 )
 
@@ -298,6 +303,24 @@ class QuranReaderViewModel @Inject constructor(
 
     /** The ayah currently in view; the UI updates this as the user scrolls. */
     val currentAyah = MutableStateFlow<Ayah?>(null)
+
+    /**
+     * The ayah explicitly selected by the reader, kept independently from the
+     * visible page and from playback. The screen used to hold this in a
+     * `remember` and cleared it before playback had a chance to resolve the
+     * surah, which silently restarted from ayah one on page/surah boundaries.
+     */
+    private val _selectedAyah = MutableStateFlow<Ayah?>(null)
+    val selectedAyah: StateFlow<Ayah?> = _selectedAyah.asStateFlow()
+
+    fun selectAyah(ayah: Ayah) {
+        _selectedAyah.value = ayah
+    }
+
+    fun clearSelectedAyah() {
+        _selectedAyah.value = null
+    }
+
     private val supplementCursor = QuranReaderSupplementCursor(repository, prefsRepository, viewModelScope)
     internal val supplementController by lazy {
         QuranSupplementController(
@@ -341,17 +364,12 @@ class QuranReaderViewModel @Inject constructor(
 
     // --- Reader comfort (Phase C1/C2) ---
 
-    val readerTheme: StateFlow<ReaderTheme> = prefsRepository.readerTheme
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ReaderTheme.Light)
-
     val readerFontSize: StateFlow<Float> = prefsRepository.readerFontSize
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 26f)
 
     /** Highest global ayah read so far (khatma progress). */
     val readThroughGlobal: StateFlow<Int> = prefsRepository.readThroughGlobal
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
-
-    fun setReaderTheme(theme: ReaderTheme) = viewModelScope.launch { prefsRepository.setReaderTheme(theme) }
 
 
     fun setReaderFontSize(sp: Float) = viewModelScope.launch { prefsRepository.setReaderFontSize(sp) }
@@ -371,24 +389,13 @@ class QuranReaderViewModel @Inject constructor(
 
     // --- Meaning + tafsir (Phase C3/C4) ---
 
-    val installedTafsirSources: StateFlow<List<String>> get() = supplementController.installedTafsirSources
-    val selectedTafsirSource: StateFlow<String?> get() = supplementController.selectedTafsirSource
-    val supplementFollowPlayback = supplementCursor.followPlayback
     val supplementAyah = supplementCursor.ayah(audioPlayer.currentAyah)
-
-    fun setSupplementFollowPlayback(enabled: Boolean) =
-        supplementCursor.setFollow(enabled, audioPlayer.currentAyah.value, currentAyah.value)
 
     val supplements: StateFlow<QuranReaderSupplementUi> get() = supplementController.supplements
     internal val castSupplements get() = supplementController.castSupplements
-    val installedSupplementPacks get() = supplementController.installedSupplementPacks
     val supplementEnabled: StateFlow<Boolean> get() = supplementController.supplementEnabled
     val supplementLanguage: StateFlow<String> get() = supplementController.supplementLanguage
-    val tafsirDownloadState: StateFlow<QuranReaderTafsirDownloadState> get() = supplementController.tafsirDownloadState
-    val textPackImportState: StateFlow<QuranTextPackImportState> get() = supplementController.textPackImportState
-    val officialTextSources get() = supplementController.officialTextSources
-    val availableSupplementLanguages get() = supplementController.availableSupplementLanguages
-    val availableCatalogueLanguages get() = supplementController.availableCatalogueLanguages
+    val tafsirUiState: StateFlow<QuranTafsirUiState> get() = supplementController.tafsirUiState
 
     fun setSupplementAppLanguage(language: String) = supplementController.setAppLanguage(language)
 
@@ -396,15 +403,23 @@ class QuranReaderViewModel @Inject constructor(
     val tajweedEnabled: StateFlow<Boolean> = prefsRepository.tajweedEnabled
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
-    val tajweedAnnotations: StateFlow<Map<Int, List<TajweedAnnotation>>> = combine(
-        _surahNumber,
-        prefsRepository.tajweedEnabled,
-    ) { surahNumber, enabled -> surahNumber to enabled }
-        .flatMapLatest { (surahNumber, enabled) ->
-            if (enabled) flow { emit(tajweedRepository.annotationsForSurah(surahNumber)) }
-            else flowOf(emptyMap())
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+    /**
+     * Annotations are keyed by surah and ayah. All surahs are exposed because
+     * one printed page can hold several short surahs, and a wide spread can
+     * cross more than one boundary; loading only the current surah was what
+     * left most pages without tajweed colours. The repository still parses the
+     * pack once and caches it.
+     */
+    val tajweedBySurah: StateFlow<Map<Int, Map<Int, List<TajweedAnnotation>>>> =
+        prefsRepository.tajweedEnabled
+            .flatMapLatest { enabled ->
+                if (enabled) {
+                    flow { emit(tajweedRepository.annotationsForSurahs((1..114).toList())) }
+                } else {
+                    flowOf(emptyMap())
+                }
+            }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
     fun setTajweedEnabled(enabled: Boolean) = viewModelScope.launch { prefsRepository.setTajweedEnabled(enabled) }
 
@@ -882,10 +897,34 @@ class QuranReaderViewModel @Inject constructor(
      * silently restart from ayah one or continue through the whole mushaf.
      */
     fun playFromSelectedAyahToSurahEnd(ayah: Ayah, repeatCount: Int) {
-        val ayahs = uiState.value.ayahs
-        val start = ayahs.indexOfFirst { it.globalNumber == ayah.globalNumber }
-        if (start < 0) return
-        playQueueOf(ayahs.drop(start), repeatCount)
+        viewModelScope.launch {
+            playSelectedAyahFromRepository(ayah, repeatCount)
+        }
+    }
+
+    /**
+     * Plays the reader's selection from its own surah through the end of that
+     * surah. Selection is cleared only after the queue is accepted, so a slow
+     * repository read or a page/surah boundary cannot fall back to ayah one.
+     */
+    fun playSelectedAyah(repeatCount: Int = lastRepeatCount) {
+        val selected = _selectedAyah.value ?: return
+        if (_downloading.value) return
+        viewModelScope.launch {
+            playSelectedAyahFromRepository(selected, repeatCount)
+        }
+    }
+
+    private suspend fun playSelectedAyahFromRepository(ayah: Ayah, repeatCount: Int) {
+        val ayahs = repository.observeSurah(ayah.surahNumber).first()
+        val queue = selectedAyahQueue(ayah, ayahs) ?: return
+        // A page boundary can show the next surah's opening ayahs before the
+        // reader itself has navigated. Follow the selected ayah's surah so the
+        // title and the queue always describe the same recitation.
+        if (_surahNumber.value != ayah.surahNumber) _surahNumber.value = ayah.surahNumber
+        playQueueOf(queue, repeatCount)
+        // Keep the highlight while the player starts; it is cleared when the
+        // user selects another ayah or when the screen changes surah.
     }
 
     /** Applies the reader's chosen [range] to playback starting at [ayah]. */

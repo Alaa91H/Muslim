@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">结束</string>
     <string name="quran_range_whole_surah">整个古兰经</string>
     <string name="quran_range_whole_surah_short">古兰经</string>
-    <string name="quran_reader_theme">阅读主题</string>
     <string name="quran_recitation_notif_pause">暂停</string>
     <string name="quran_recitation_notif_paused">已暂停</string>
     <string name="quran_recitation_notif_play">玩</string>

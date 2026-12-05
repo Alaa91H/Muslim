@@ -94,7 +94,7 @@ object AdhanNotifications {
             // the content is safe for the device lock screen.
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-            .setColor(context.getColor(R.color.adhan_accent))
+            .setColor(context.notificationAppearance().accentArgb)
             .setColorized(false)
             .setBadgeIconType(NotificationCompat.BADGE_ICON_SMALL)
             .setShowWhen(true)

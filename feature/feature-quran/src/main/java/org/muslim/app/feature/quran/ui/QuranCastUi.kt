@@ -3,6 +3,7 @@ package org.muslim.app.feature.quran.ui
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -14,6 +15,8 @@ import android.view.ContextThemeWrapper
 import android.view.View
 import androidx.mediarouter.app.MediaRouteButton
 import com.google.android.gms.cast.framework.CastButtonFactory
+import org.muslim.app.core.common.design.MuslimThemeMode
+import org.muslim.app.core.ui.theme.LocalMuslimThemePalette
 import org.muslim.app.feature.quran.R
 import org.muslim.app.feature.quran.domain.QuranCastPayload
 
@@ -39,17 +42,27 @@ internal fun rememberCastSequence(sessionId: String, payload: QuranCastPayload?)
 
 @Composable
 internal fun QuranCastButton() {
-    AndroidView(
-        modifier = Modifier.size(48.dp),
-        factory = { viewContext ->
-            val castButtonContext = ContextThemeWrapper(viewContext, R.style.ThemeOverlay_Muslim_CastButton)
-            MediaRouteButton(castButtonContext).apply {
-                CastButtonFactory.setUpMediaRouteButton(castButtonContext, this)
-                // Keep Cast discoverable in the reader even before a device is
-                // found. The Cast SDK owns route discovery and the chooser, but
-                // the Quran action itself must not disappear with route state.
-                visibility = View.VISIBLE
-            }
-        },
-    )
+    val mode = LocalMuslimThemePalette.current.mode
+    val overlay = if (mode == MuslimThemeMode.Light) {
+        R.style.ThemeOverlay_Muslim_CastButton_Light
+    } else {
+        R.style.ThemeOverlay_Muslim_CastButton
+    }
+    // The platform MediaRouter icon is tinted from colorPrimary and drawn over
+    // the reader page, so a light page needs the dark-mint light overlay.
+    key(overlay) {
+        AndroidView(
+            modifier = Modifier.size(48.dp),
+            factory = { viewContext ->
+                val castButtonContext = ContextThemeWrapper(viewContext, overlay)
+                MediaRouteButton(castButtonContext).apply {
+                    CastButtonFactory.setUpMediaRouteButton(castButtonContext, this)
+                    // Keep Cast discoverable in the reader even before a device is
+                    // found. The Cast SDK owns route discovery and the chooser, but
+                    // the Quran action itself must not disappear with route state.
+                    visibility = View.VISIBLE
+                }
+            },
+        )
+    }
 }

@@ -1,3 +1,5 @@
+> **Historical / superseded.** The app now ships one Liquid Glass language with three brightness modes (Dark, Light, AMOLED) and curated glass/accent palettes. Any obsolete theme, ornament, aurora or reader-theme behaviour described below is retired. See [liquid_glass_rollout.md](liquid_glass_rollout.md) and [glass-migration.md](../glass-migration.md).
+
 # Muslim UI/UX 2.0 — UX10 Qibla & Nearby Mosques
 
 Date: 2026-09-29  

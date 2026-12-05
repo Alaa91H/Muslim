@@ -37,8 +37,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.core.designsystem.IslamicIconSize
 import org.muslim.app.core.designsystem.IslamicSpacing
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
-import org.muslim.app.core.ui.theme.IslamicReadingHeaderDecoration
 import org.muslim.app.core.ui.theme.MuslimEmptyState
 import org.muslim.app.core.ui.theme.MuslimGroup
 import org.muslim.app.core.ui.theme.MuslimHero
@@ -116,20 +114,12 @@ private fun QuranHomeHeader(
     searchModeIndex: Int,
     onSearchModeChange: (Int) -> Unit,
 ) {
-    IslamicReadingHeaderDecoration(
-        tint = MaterialTheme.colorScheme.tertiary,
-        modifier = Modifier.padding(top = IslamicSpacing.XXSmall),
-    )
     MuslimSectionHeader(
         title = stringResource(R.string.quran_title),
         modifier = Modifier.padding(
             horizontal = IslamicSpacing.PageHorizontal,
             vertical = IslamicSpacing.Small,
         ),
-    )
-    IslamicDecorationDivider(
-        tint = MaterialTheme.colorScheme.tertiary,
-        modifier = Modifier.padding(horizontal = IslamicSpacing.PageHorizontal),
     )
     Column(
         modifier = Modifier

@@ -1,8 +1,7 @@
 package org.muslim.app.feature.quran.ui
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -14,9 +13,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -27,10 +30,7 @@ import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.material.icons.Icons
@@ -38,7 +38,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
-import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Download
@@ -51,21 +51,18 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TextButton
-import java.io.ByteArrayOutputStream
-import java.io.InputStream
 import androidx.compose.material3.TopAppBar
 
 import androidx.compose.runtime.Composable
@@ -78,17 +75,18 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -121,44 +119,49 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import org.muslim.app.core.common.text.ArabicText
-import org.muslim.app.core.designsystem.IslamicElevation
 import org.muslim.app.core.designsystem.IslamicMotion
-import org.muslim.app.core.designsystem.IslamicRadius
 import org.muslim.app.core.designsystem.IslamicSpacing
-import org.muslim.app.core.designsystem.MuslimSepiaColors
 import org.muslim.app.core.ui.accessibility.LocalAccessibilityVisuals
+import org.muslim.app.core.ui.theme.glassPalette
+import org.muslim.app.core.ui.theme.glassContent
+import org.muslim.app.core.ui.theme.glassBorder
+import org.muslim.app.core.ui.theme.glassMutedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.glassPopupFill
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassReaderSurface
+import org.muslim.app.core.ui.theme.GlassAlertDialog
 import org.muslim.app.core.ui.theme.IslamicCard
 import org.muslim.app.core.ui.theme.IslamicSelectableCard
+import org.muslim.app.core.ui.theme.MuslimSearchBar
+import org.muslim.app.core.ui.theme.glassAccent
+import org.muslim.app.core.ui.theme.glassControlBorder
+import org.muslim.app.core.ui.theme.glassOnAccent
+import org.muslim.app.core.ui.theme.LocalMuslimMotionPreferences
 import org.muslim.app.core.ui.theme.MuslimActionItem
 import org.muslim.app.core.ui.theme.MuslimActionSheet
 import org.muslim.app.core.ui.theme.MuslimBottomSheet
-import org.muslim.app.core.ui.theme.MuslimSettingsItem
-import org.muslim.app.core.ui.theme.IslamicDecorationCorners
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
-import org.muslim.app.core.ui.theme.IslamicReadingBasmalaAccent
-import org.muslim.app.core.ui.theme.IslamicReadingDivider
-import org.muslim.app.core.ui.theme.IslamicReadingHeaderDecoration
+import org.muslim.app.core.ui.theme.MuslimSplitButton
+import org.muslim.app.core.ui.theme.MuslimSplitButtonOption
+import org.muslim.app.core.ui.theme.MuslimToggleSplitButton
 import org.muslim.app.feature.quran.R
 import org.muslim.app.feature.quran.domain.TajweedMarkup
 import org.muslim.app.feature.quran.data.PlaybackState
 import org.muslim.app.feature.quran.data.QuranCastMapper
 import org.muslim.app.feature.quran.data.QuranCastMappingInput
-import org.muslim.app.feature.quran.data.QuranPrefsRepository
 import org.muslim.app.feature.quran.domain.Ayah
-import org.muslim.app.feature.quran.domain.ReaderTheme
 import org.muslim.app.feature.quran.domain.ReciterSearch
 import org.muslim.app.feature.quran.domain.Reciter
-import org.muslim.app.feature.quran.domain.FullSurahRecitation
 import org.muslim.app.feature.quran.domain.Surah
 import org.muslim.app.feature.quran.domain.SurahRevelationData
+import org.muslim.app.feature.quran.domain.TafsirEntry
+import org.muslim.app.feature.quran.domain.Translation
 
 private const val DEFAULT_FONT_SP = 26f
 private val REPEAT_OPTIONS = listOf(1, 3, 5, 10, -1) // -1 = continuous ("بدون توقف")
@@ -243,7 +246,7 @@ private fun isSkippableAfterBasmala(c: Char): Boolean =
 /**
  * Quran reader (PROJECT_PROMPT.md §6 Phase 2): Uthmani ayahs in a calm,
  * focus-first layout with adjustable font size, per-ayah bookmarks, automatic
- * last-read + khatma tracking, a reader colour theme (light/sepia/night), and
+ * last-read + khatma tracking, a fixed high-contrast page surface, and
  * on-demand recitation playback with repetition for memorisation.
  */
 @OptIn(ExperimentalMaterial3Api::class, FlowPreview::class)
@@ -260,7 +263,6 @@ fun QuranReaderScreen(
     val surahNames by viewModel.surahNames.collectAsStateWithLifecycle()
     val bookmarked by viewModel.isBookmarked.collectAsStateWithLifecycle()
     val currentAyah by viewModel.currentAyah.collectAsStateWithLifecycle()
-    val theme by viewModel.readerTheme.collectAsStateWithLifecycle()
     val persistedFont by viewModel.readerFontSize.collectAsStateWithLifecycle()
     val supplements by viewModel.supplements.collectAsStateWithLifecycle()
     val castSupplements by viewModel.castSupplements.collectAsStateWithLifecycle()
@@ -275,24 +277,17 @@ fun QuranReaderScreen(
     val castError = LocalQuranCastError.current
     val castStartSink = LocalQuranCastStartSink.current
     val supplementAyah by viewModel.supplementAyah.collectAsStateWithLifecycle()
-    val supplementFollowPlayback by viewModel.supplementFollowPlayback.collectAsStateWithLifecycle()
     val supplementEnabled by viewModel.supplementEnabled.collectAsStateWithLifecycle()
     val tajweedEnabled by viewModel.tajweedEnabled.collectAsStateWithLifecycle()
-    val tajweedAnnotations by viewModel.tajweedAnnotations.collectAsStateWithLifecycle()
-    val installedTafsirSources by viewModel.installedTafsirSources.collectAsStateWithLifecycle()
-    val selectedTafsirSource by viewModel.selectedTafsirSource.collectAsStateWithLifecycle()
-    val tafsirDownloadState by viewModel.tafsirDownloadState.collectAsStateWithLifecycle()
-    val textPackImportState by viewModel.textPackImportState.collectAsStateWithLifecycle()
-    val officialTextSources by viewModel.officialTextSources.collectAsStateWithLifecycle()
+    val tajweedBySurah by viewModel.tajweedBySurah.collectAsStateWithLifecycle()
+    val tafsirUi by viewModel.tafsirUiState.collectAsStateWithLifecycle()
     val supplementLanguage by viewModel.supplementLanguage.collectAsStateWithLifecycle()
-    val availableSupplementLanguages by viewModel.availableSupplementLanguages.collectAsStateWithLifecycle()
-    val availableCatalogueLanguages by viewModel.availableCatalogueLanguages.collectAsStateWithLifecycle()
-    val installedSupplementPacks by viewModel.installedSupplementPacks.collectAsStateWithLifecycle()
     val continuousStopAtEnd by viewModel.continuousStopAtEnd.collectAsStateWithLifecycle()
 
     LaunchedEffect(appLanguage) { viewModel.setSupplementAppLanguage(appLanguage) }
     val playbackState by viewModel.playbackState.collectAsStateWithLifecycle()
     val currentAudioAyah by viewModel.currentAudioAyah.collectAsStateWithLifecycle()
+    val selectedAyah by viewModel.selectedAyah.collectAsStateWithLifecycle()
     val hasNextAyah by viewModel.hasNextAyah.collectAsStateWithLifecycle()
     val hasPreviousAyah by viewModel.hasPreviousAyah.collectAsStateWithLifecycle()
     val recitationFailure by viewModel.recitationFailure.collectAsStateWithLifecycle()
@@ -300,36 +295,14 @@ fun QuranReaderScreen(
     val selectedReciter by viewModel.selectedReciter.collectAsStateWithLifecycle()
     val previewingReciterId by viewModel.reciterSelectionController.previewingReciterId
         .collectAsStateWithLifecycle()
-    val fullSurahRecordings by viewModel.fullSurahRecordings.collectAsStateWithLifecycle()
-    val fullSurahCatalogLoading by viewModel.fullSurahCatalogLoading.collectAsStateWithLifecycle()
-    val fullSurahCatalogError by viewModel.fullSurahCatalogError.collectAsStateWithLifecycle()
-    var fullSurahCatalogRequested by rememberSaveable { mutableStateOf(false) }
     val downloading by viewModel.downloading.collectAsStateWithLifecycle()
     val downloadProgress by viewModel.downloadProgress.collectAsStateWithLifecycle()
     val keepScreenOn by viewModel.keepScreenOn.collectAsStateWithLifecycle()
-
-    LaunchedEffect(state.surah?.number, fullSurahCatalogRequested) {
-        if (fullSurahCatalogRequested && state.surah != null) viewModel.loadFullSurahRecordings()
-    }
 
     // Keep the screen lit while the mushaf reader is open (and therefore
     // during recitation) when the user enabled the keep-screen-on option;
     // restore the normal screen timeout on leave.
     val context = LocalContext.current
-    val importScope = rememberCoroutineScope()
-    val importTextPackLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) {
-            importScope.launch(Dispatchers.IO) {
-                runCatching {
-                    context.contentResolver.openInputStream(uri)?.use { it.readUtf8Limited(MAX_TEXT_PACK_IMPORT_BYTES) }
-                        ?: error("Unable to read selected pack")
-                }.onSuccess { viewModel.supplementController.importTextPack(it) }
-                    .onFailure { error ->
-                        viewModel.supplementController.importTextPackFailure(error.message ?: "Unable to read pack")
-                    }
-            }
-        }
-    }
     val window = (context as? Activity)?.window
     DisposableEffect(keepScreenOn) {
         val activityWindow = window ?: return@DisposableEffect onDispose {}
@@ -354,7 +327,7 @@ fun QuranReaderScreen(
     var playRange by rememberSaveable { mutableStateOf(DEFAULT_RECITATION_RANGE) }
     var showReaderSettings by remember { mutableStateOf(false) }
     var showDetails by remember { mutableStateOf(false) }
-    var showSupplementControls by remember { mutableStateOf(false) }
+    var showTafsirSheet by remember { mutableStateOf(false) }
     var showAyahActions by remember { mutableStateOf(false) }
     // A short-lived highlight flashed on the ayah the user just tapped, so the
     // selection is unmistakable before playback starts.
@@ -366,50 +339,37 @@ fun QuranReaderScreen(
         }
     }
 
-    // The ayah the user explicitly tapped (تحديد بالضغط). Playback starts here
-    // when set; otherwise pressing play starts from the surah's FIRST ayah,
-    // regardless of which page is currently in view.
-    var userSelectedAyah by remember { mutableStateOf<Int?>(null) }
-
     // The explicit play action in the surah list opens this reader with a
     // one-shot request. Wait until the ayahs are loaded, then start from ayah
     // one of this surah; do not replay on recomposition or configuration UI.
     LaunchedEffect(state.ayahs) {
         if (state.ayahs.isNotEmpty() && viewModel.consumeAutoplayWholeSurah()) {
-            userSelectedAyah = null
+            viewModel.clearSelectedAyah()
             playRange = DEFAULT_RECITATION_RANGE
             viewModel.playFromAyah(state.ayahs.first(), repeatCount)
         }
     }
 
-    // Preserve the deliberately tapped ayah independently of the scrolling
-    // cursor, so both play controls can start exactly from that selection.
-    val selectedStart = userSelectedAyah?.let { global ->
-        mushafAyahs.firstOrNull { it.globalNumber == global }
-    }
-
     // Shared play/pause/resume toggle used by both the mini now-playing bar
     // and the full recitation bar.
     val togglePlayback: () -> Unit = {
+        val selection = selectedAyah
         when (playbackState) {
             PlaybackState.Playing -> viewModel.pausePlayback()
             PlaybackState.Paused -> {
                 // A newly selected ayah is an explicit new start point; never
                 // resume a previously paused ayah when the user chose another.
-                if (selectedStart != null && selectedStart.globalNumber != currentAudioAyah) {
-                    viewModel.playFromSelectedAyahToSurahEnd(selectedStart, repeatCount)
-                    userSelectedAyah = null
+                if (selection != null && selection.globalNumber != currentAudioAyah) {
+                    viewModel.playSelectedAyah(repeatCount)
                 } else {
                     viewModel.resumePlayback()
                 }
             }
             PlaybackState.Idle -> {
-                // Without a deliberate selection, playback starts at ayah one.
-                // A selected ayah always wins and continues only to this
+                // A selected ayah always wins and continues only to its own
                 // surah's end, rather than restarting from ayah one.
-                if (selectedStart != null) {
-                    viewModel.playFromSelectedAyahToSurahEnd(selectedStart, repeatCount)
-                    userSelectedAyah = null
+                if (selection != null) {
+                    viewModel.playSelectedAyah(repeatCount)
                 } else {
                     state.ayahs.firstOrNull()?.let { start ->
                         viewModel.playAyahWithRange(start, repeatCount, playRange)
@@ -515,6 +475,7 @@ fun QuranReaderScreen(
     // Edge sentinels clamp only at the book covers. Surah boundaries are ordinary
     // adjacent pages and never trigger asynchronous navigation/re-initialization.
     val realPageCount = if (isWide) spreads.size else pageEntries.size
+    val reduceMotion = LocalMuslimMotionPreferences.current.reduceMotion
     val pagerState = rememberPagerState(
         initialPage = 1,
         pageCount = { realPageCount + 2 },
@@ -550,7 +511,7 @@ fun QuranReaderScreen(
         }
         // Wait for the page animation to settle before measuring/centering
         // the ayah, so the one-shot centering sees a stable layout.
-        pagerState.animateScrollToPage(targetItem)
+        if (reduceMotion) pagerState.scrollToPage(targetItem) else pagerState.animateScrollToPage(targetItem)
         if (targetGlobal > 0) {
             if (mushafAyahs.any { it.globalNumber == targetGlobal }) {
                 // Highlight the target ayah and make it the scroll target so
@@ -588,7 +549,9 @@ fun QuranReaderScreen(
         }
         // Smooth glide to a far page instead of an instant teleport; the fine
         // ayah alignment below stays immediate (scrollBy, not animated).
-        if (pagerState.currentPage != targetItem) pagerState.animateScrollToPage(targetItem)
+        if (pagerState.currentPage != targetItem) {
+            if (reduceMotion) pagerState.scrollToPage(targetItem) else pagerState.animateScrollToPage(targetItem)
+        }
     }
 
     // Phase 2: once the target ayah's on-screen position is measured, scroll
@@ -690,18 +653,24 @@ fun QuranReaderScreen(
             .collect { viewModel.saveLastRead() }
     }
 
-    val scheme = when (theme) {
-        ReaderTheme.Light -> MaterialTheme.colorScheme
-        ReaderTheme.Sepia -> MuslimSepiaColors
-        // Respect the application palette, dark-mode choice, dynamic colours,
-        // and accessibility contrast instead of forcing a fixed black page.
-        ReaderTheme.Dark -> MaterialTheme.colorScheme
-    }
+    val scheme = MaterialTheme.colorScheme
 
     MaterialTheme(colorScheme = scheme) {
         Box(modifier = modifier.fillMaxSize()) {
             Column(modifier = Modifier.fillMaxSize()) {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(horizontal = IslamicSpacing.Compact, vertical = IslamicSpacing.XSmall),
+                shape = MaterialTheme.shapes.large,
+                color = glassPopupFill(),
+                contentColor = glassContent(),
+                border = BorderStroke(1.dp, glassControlBorder()),
+            ) {
             TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                windowInsets = WindowInsets(0, 0, 0, 0),
                 title = {
                     Column {
                         Text(
@@ -762,6 +731,7 @@ fun QuranReaderScreen(
                     }
                 },
             )
+            }
 
             when {
                 state.loading -> {
@@ -782,8 +752,7 @@ fun QuranReaderScreen(
                         tappedAyahGlobal = tappedAyahGlobal,
                         scrollTargetAyahGlobal = scrollTargetAyah,
                         tajweedEnabled = tajweedEnabled,
-                        tajweedByAyah = tajweedAnnotations,
-                        tajweedSurahNumber = state.surah?.number ?: 0,
+                        tajweedBySurah = tajweedBySurah,
                     )
                     val mushafCallbacks = MushafPageCallbacks(
                         onPageClick = { pageAyahs ->
@@ -792,8 +761,8 @@ fun QuranReaderScreen(
                         onAyahClick = { ayah ->
                             // Tapping selects an ayah and keeps it visible;
                             // the user retains control over when to start audio.
+                            viewModel.selectAyah(ayah)
                             viewModel.viewAyah(ayah)
-                            userSelectedAyah = ayah.globalNumber
                             tappedAyahGlobal = ayah.globalNumber
                             scrollTargetAyah = ayah.globalNumber
                             targetAyahRootBoundsPx = null
@@ -826,7 +795,7 @@ fun QuranReaderScreen(
                             Column(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .verticalScroll(pageScroll),
+                                    .then(if (isWide) Modifier.verticalScroll(pageScroll) else Modifier),
                             ) {
                                 if (isWide) {
                                     // Two mushaf pages per pager page on wide screens.
@@ -845,6 +814,9 @@ fun QuranReaderScreen(
                                         ayahs = pageAyahs,
                                         presentation = mushafPresentation.copy(surahNames = surahNames),
                                         callbacks = mushafCallbacks,
+                                        modifier = Modifier.fillMaxSize(),
+                                        totalPages = realPageCount,
+                                        scrollState = pageScroll,
                                     )
                                 }
                             }
@@ -866,6 +838,14 @@ fun QuranReaderScreen(
                 supplements = supplements,
                 currentAyah = supplementAyah,
                 enabled = supplementEnabled,
+                tafsir = tafsirUi,
+                onDownload = {
+                    if (tafsirUi.installed) {
+                        viewModel.supplementController.setSupplementEnabled(true)
+                    } else {
+                        viewModel.supplementController.installRecommendedTafsir()
+                    }
+                },
             )
 
             RecitationBar(
@@ -890,22 +870,16 @@ fun QuranReaderScreen(
                         reciters = Reciter.Bundled,
                         previewingReciterId = previewingReciterId,
                         range = playRange,
-                        fullSurahRecordings = fullSurahRecordings,
-                        fullSurahCatalogLoading = fullSurahCatalogLoading,
-                        fullSurahCatalogError = fullSurahCatalogError,
                     ),
-                    selectedAyahNumber = selectedStart?.numberInSurah,
+                    selectedAyahNumber = selectedAyah?.numberInSurah,
                 ),
                 actions = RecitationBarActions(
                     onPrevious = viewModel::previousAyah,
                     onNext = viewModel::nextAyah,
                     onTogglePlayback = togglePlayback,
                     onStop = viewModel::stopPlayback,
-                    onPlaySelectedAyah = selectedStart?.let { selected ->
-                        {
-                            viewModel.playFromSelectedAyahToSurahEnd(selected, repeatCount)
-                            userSelectedAyah = null
-                        }
+                    onPlaySelectedAyah = selectedAyah?.let {
+                        { viewModel.playSelectedAyah(repeatCount) }
                     },
                     settings = RecitationSettingsActions(
                         onRepeatChanged = { repeatCount = it },
@@ -913,9 +887,6 @@ fun QuranReaderScreen(
                         onReciterSelected = viewModel.reciterSelectionController::selectReciter,
                         onToggleReciterPreview = viewModel.reciterSelectionController::togglePreview,
                         onStopReciterPreview = { viewModel.reciterSelectionController.stopPreview() },
-                        onLoadFullSurahRecordings = { fullSurahCatalogRequested = true },
-                        onFullSurahSelected = viewModel::playFullSurah,
-                        onFullSurahDownload = viewModel.downloadFullSurah,
                         onRangeChanged = { playRange = it },
                     ),
                 ),
@@ -981,28 +952,26 @@ fun QuranReaderScreen(
             if (showReaderSettings) {
                 ReaderSettingsSheet(
                     state = ReaderSettingsState(
-                        theme = theme,
                         fontSize = fontSize,
                         keepScreenOn = keepScreenOn,
                         tajweedEnabled = tajweedEnabled,
                         supplementEnabled = supplementEnabled,
-                        supplementFollowPlayback = supplementFollowPlayback,
-                        canOpenSupplement = currentAyah != null,
+                        tafsirInstalled = tafsirUi.installed,
+                        tafsirDownloading = tafsirUi.downloading,
                         canOpenDetails = state.surah != null,
                     ),
                     actions = ReaderSettingsActions(
                         onDismiss = { showReaderSettings = false },
-                        onThemeChange = viewModel::setReaderTheme,
                         onFontSizeChanged = { newSize ->
                             fontSize = newSize
                             viewModel.setReaderFontSize(newSize)
                         },
                         onKeepScreenOnChanged = viewModel::setKeepScreenOn,
                         onTajweedChanged = viewModel::setTajweedEnabled,
-                        onSupplementFollowPlaybackChanged = viewModel::setSupplementFollowPlayback,
-                        onOpenSupplement = {
+                        onSupplementEnabledChanged = viewModel.supplementController::setSupplementEnabled,
+                        onOpenTafsir = {
                             showReaderSettings = false
-                            showSupplementControls = true
+                            showTafsirSheet = true
                         },
                         onOpenDetails = {
                             showReaderSettings = false
@@ -1017,8 +986,8 @@ fun QuranReaderScreen(
             }
 
             if (showAyahActions) {
-                val selectedAyah = selectedStart ?: currentAyah
-                if (selectedAyah != null) {
+                val actionAyah = selectedAyah ?: currentAyah
+                if (actionAyah != null) {
                     MuslimActionSheet(
                         title = stringResource(R.string.quran_ayah_actions),
                         onDismiss = { showAyahActions = false },
@@ -1027,15 +996,12 @@ fun QuranReaderScreen(
                                 id = "play",
                                 label = stringResource(
                                     R.string.quran_play_from_selected_ayah,
-                                    selectedAyah.numberInSurah,
+                                    actionAyah.numberInSurah,
                                 ),
                                 icon = Icons.Filled.PlayArrow,
                                 onClick = {
-                                    viewModel.playFromSelectedAyahToSurahEnd(
-                                        selectedAyah,
-                                        repeatCount,
-                                    )
-                                    userSelectedAyah = null
+                                    viewModel.selectAyah(actionAyah)
+                                    viewModel.playSelectedAyah(repeatCount)
                                     showAyahActions = false
                                 },
                             ),
@@ -1059,7 +1025,7 @@ fun QuranReaderScreen(
                                 id = "supplement",
                                 label = stringResource(R.string.quran_supplement_controls),
                                 icon = Icons.Filled.Translate,
-                                onClick = { showSupplementControls = true },
+                                onClick = { showTafsirSheet = true },
                             ),
                             MuslimActionItem(
                                 id = "share",
@@ -1068,7 +1034,7 @@ fun QuranReaderScreen(
                                 onClick = {
                                     shareAyah(
                                         context = context,
-                                        ayah = selectedAyah,
+                                        ayah = actionAyah,
                                         surahName = state.surah?.arabicName.orEmpty(),
                                     )
                                 },
@@ -1080,7 +1046,7 @@ fun QuranReaderScreen(
                                 onClick = {
                                     copyAyah(
                                         context = context,
-                                        ayah = selectedAyah,
+                                        ayah = actionAyah,
                                         surahName = state.surah?.arabicName.orEmpty(),
                                     )
                                 },
@@ -1097,52 +1063,16 @@ fun QuranReaderScreen(
                 SurahDetailsDialog(surah = surah, onDismiss = { showDetails = false })
             }
         }
-            LaunchedEffect(showSupplementControls, supplementLanguage) {
-                if (showSupplementControls) viewModel.supplementController.refreshOfficialTextSources(supplementLanguage)
-            }
-            if (showSupplementControls) {
-                SupplementControlsDialog(
-                    state = SupplementControlsState(
-                        enabled = supplementEnabled,
-                        installedTafsirSources = installedTafsirSources,
-                        selectedTafsirSource = selectedTafsirSource,
-                        tafsirDownloadState = tafsirDownloadState,
-                        textPackImportState = textPackImportState,
-                        officialTextSources = officialTextSources,
-                        language = supplementLanguage,
-                        availableLanguages = availableSupplementLanguages,
-                        availableCatalogueLanguages = availableCatalogueLanguages,
-                        installedPacks = installedSupplementPacks,
-                    ),
-                    actions = SupplementControlsActions(
-                        onEnabledChanged = viewModel.supplementController::setSupplementEnabled,
-                        onTafsirSourceSelected = viewModel.supplementController::setSelectedTafsirSource,
-                        onRefreshOfficialTextSources = viewModel.supplementController::refreshOfficialTextSources,
-                        onDownloadOfficialText = viewModel.supplementController::downloadOfficialText,
-                        onImportPack = { importTextPackLauncher.launch(arrayOf("application/json", "text/*")) },
-                        onLanguageChanged = viewModel.supplementController::setSupplementLanguage,
-                        onDismiss = { showSupplementControls = false },
-                    ),
+            if (showTafsirSheet) {
+                QuranTafsirSheet(
+                    state = tafsirUi,
+                    onInstall = viewModel.supplementController::installRecommendedTafsir,
+                    onEnabledChanged = viewModel.supplementController::setSupplementEnabled,
+                    onDismiss = { showTafsirSheet = false },
                 )
             }
         }
     }
-}
-
-private const val MAX_TEXT_PACK_IMPORT_BYTES = 32 * 1024 * 1024
-
-private fun InputStream.readUtf8Limited(maxBytes: Int): String {
-    val output = ByteArrayOutputStream()
-    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-    var total = 0
-    while (true) {
-        val read = read(buffer)
-        if (read < 0) break
-        total += read
-        require(total <= maxBytes) { "Quran text pack exceeds the 32 MB import limit" }
-        output.write(buffer, 0, read)
-    }
-    return output.toString(Charsets.UTF_8.name())
 }
 
 @Composable
@@ -1150,9 +1080,14 @@ private fun SupplementPanel(
     supplements: QuranReaderSupplementUi,
     currentAyah: Ayah?,
     enabled: Boolean,
+    tafsir: QuranTafsirUiState,
+    onDownload: () -> Unit,
 ) {
     val hasContent = supplements.translations.isNotEmpty() || supplements.tafsir.isNotEmpty()
-    if (currentAyah == null || (!hasContent && !enabled)) return
+    if (currentAyah == null) return
+    // Keep the one-tap install prompt visible before the source exists; once it
+    // is installed, hiding the panel when the user turns tafsir off is expected.
+    if (!hasContent && tafsir.installed && !enabled) return
 
     IslamicCard(
         modifier = Modifier
@@ -1166,60 +1101,110 @@ private fun SupplementPanel(
             color = MaterialTheme.colorScheme.primary,
         )
         if (!hasContent) {
-            Text(
-                text = stringResource(R.string.quran_tafsir_sources_empty),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            SupplementEmptyState(tafsir, onDownload)
+        } else {
+            supplements.translations.forEach { TranslationSupplement(it) }
+            supplements.tafsir.forEach { TafsirSupplement(it) }
         }
-        supplements.translations.forEach { translation ->
-            Spacer(Modifier.height(IslamicSpacing.Small))
-            Text(
-                text = listOf(
-                    translation.title,
-                    translation.translator,
-                    translation.publisher,
-                    translation.sourceAttribution,
-                    translation.version,
-                )
-                    .filter(String::isNotBlank).joinToString(" · "),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+    }
+}
+
+@Composable
+private fun SupplementEmptyState(tafsir: QuranTafsirUiState, onDownload: () -> Unit) {
+    when {
+        tafsir.downloading -> {
+            LinearProgressIndicator(
+                progress = { (tafsir.completedSurahs / 114f).coerceIn(0f, 1f) },
+                modifier = Modifier.fillMaxWidth(),
             )
-            Text(
-                text = translation.text,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            translation.footnotes.forEach { footnote ->
-                Text(footnote, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        supplements.tafsir.forEach { entry ->
-            Spacer(Modifier.height(IslamicSpacing.Small))
-            HorizontalDivider()
-            Spacer(Modifier.height(IslamicSpacing.Small))
             Text(
                 text = stringResource(
-                    R.string.quran_tafsir_source,
-                    listOf(entry.title, entry.translator, entry.publisher)
-                        .plus(entry.sourceAttribution)
-                        .plus(entry.version)
-                        .filter(String::isNotBlank).joinToString(" · "),
+                    R.string.quran_tafsir_download_progress,
+                    tafsir.completedSurahs,
+                    114,
                 ),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(IslamicSpacing.XSmall))
-            Text(
-                text = entry.text,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            entry.footnotes.forEach { footnote ->
-                Text(footnote, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        tafsir.error != null -> {
+            Text(
+                text = stringResource(R.string.quran_tafsir_download_failed, tafsir.error),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+            )
+            TextButton(onClick = onDownload) {
+                Text(stringResource(R.string.quran_tafsir_retry))
             }
         }
+        tafsir.installed -> {
+            Text(
+                text = stringResource(R.string.quran_tafsir_ayah_unavailable),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        else -> {
+            Text(
+                text = stringResource(R.string.quran_tafsir_sheet_description),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            TextButton(onClick = onDownload) {
+                Text(stringResource(R.string.quran_supplement_download_source))
+            }
+        }
+    }
+}
+
+@Composable
+private fun TranslationSupplement(translation: Translation) {
+    Spacer(Modifier.height(IslamicSpacing.Small))
+    Text(
+        text = listOf(
+            translation.title,
+            translation.translator,
+            translation.publisher,
+            translation.sourceAttribution,
+            translation.version,
+        ).filter(String::isNotBlank).joinToString(" · "),
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Text(
+        text = translation.text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurface,
+    )
+    translation.footnotes.forEach { footnote ->
+        Text(footnote, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun TafsirSupplement(entry: TafsirEntry) {
+    Spacer(Modifier.height(IslamicSpacing.Small))
+    HorizontalDivider()
+    Spacer(Modifier.height(IslamicSpacing.Small))
+    Text(
+        text = stringResource(
+            R.string.quran_tafsir_source,
+            listOf(entry.title, entry.translator, entry.publisher)
+                .plus(entry.sourceAttribution)
+                .plus(entry.version)
+                .filter(String::isNotBlank).joinToString(" · "),
+        ),
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Spacer(Modifier.height(IslamicSpacing.XSmall))
+    Text(
+        text = entry.text,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    entry.footnotes.forEach { footnote ->
+        Text(footnote, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -1263,9 +1248,6 @@ private data class RecitationSettingsState(
     val reciters: List<Reciter>,
     val previewingReciterId: String?,
     val range: RecitationRange,
-    val fullSurahRecordings: List<FullSurahRecitation>,
-    val fullSurahCatalogLoading: Boolean,
-    val fullSurahCatalogError: Boolean,
 )
 
 private data class RecitationBarState(
@@ -1283,9 +1265,6 @@ private data class RecitationSettingsActions(
     val onReciterSelected: (Reciter) -> Unit,
     val onToggleReciterPreview: (Reciter) -> Unit,
     val onStopReciterPreview: () -> Unit,
-    val onLoadFullSurahRecordings: () -> Unit,
-    val onFullSurahSelected: (FullSurahRecitation) -> Unit,
-    val onFullSurahDownload: (FullSurahRecitation) -> Unit,
     val onRangeChanged: (RecitationRange) -> Unit,
 )
 
@@ -1320,19 +1299,19 @@ private fun RecitationBar(
     var showSettings by remember { mutableStateOf(false) }
 
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = IslamicSpacing.Compact, vertical = IslamicSpacing.XSmall),
         shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        tonalElevation = IslamicElevation.Resting,
-        shadowElevation = IslamicElevation.Raised,
+        color = glassPopupFill(),
+        contentColor = glassContent(),
+        border = BorderStroke(1.dp, glassControlBorder()),
+        shadowElevation = 0.dp,
     ) {
         Column(
-            modifier = Modifier.padding(
-                horizontal = IslamicSpacing.Small,
-                vertical = IslamicSpacing.XSmall,
-            ),
+            modifier = Modifier.padding(IslamicSpacing.Medium),
+            verticalArrangement = Arrangement.spacedBy(IslamicSpacing.XSmall),
         ) {
             SelectedAyahPlaybackAction(
                 selectedAyahNumber = state.selectedAyahNumber,
@@ -1342,6 +1321,16 @@ private fun RecitationBar(
                 state = state,
                 onOpenSettings = { showSettings = true },
             )
+            val nowPlaying = state.nowPlaying
+            if (
+                state.playbackState != PlaybackState.Idle &&
+                nowPlaying.durationMs > 0L
+            ) {
+                RecitationProgress(
+                    positionMs = nowPlaying.positionMs,
+                    durationMs = nowPlaying.durationMs,
+                )
+            }
             RecitationPrimaryControls(
                 state = state,
                 actions = actions,
@@ -1369,24 +1358,61 @@ private fun SelectedAyahPlaybackAction(
 ) {
     if (selectedAyahNumber == null || onPlaySelectedAyah == null) return
 
-    TextButton(
+    Surface(
         onClick = onPlaySelectedAyah,
         modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.small,
+        color = glassAccent(),
+        contentColor = glassOnAccent(),
     ) {
-        Icon(
-            imageVector = Icons.Filled.PlayArrow,
-            contentDescription = null,
-            modifier = Modifier.size(18.dp),
-        )
-        Spacer(Modifier.width(IslamicSpacing.Small))
-        Text(
-            text = stringResource(
-                R.string.quran_play_from_selected_ayah,
-                selectedAyahNumber,
+        Row(
+            modifier = Modifier.padding(
+                horizontal = IslamicSpacing.Medium,
+                vertical = IslamicSpacing.Small,
             ),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = Icons.Filled.PlayArrow,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(Modifier.width(IslamicSpacing.Small))
+            Text(
+                text = stringResource(
+                    R.string.quran_play_from_selected_ayah,
+                    selectedAyahNumber,
+                ),
+                style = MaterialTheme.typography.labelLarge,
+                maxLines = 2,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+@Composable
+private fun RecitationProgress(positionMs: Long, durationMs: Long) {
+    if (durationMs <= 0L) return
+    val fraction = (positionMs.toFloat() / durationMs.toFloat()).coerceIn(0f, 1f)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(3.dp)
+            .clip(CircleShape)
+            .background(glassSelectedSurface())
+            .semantics {
+                progressBarRangeInfo = ProgressBarRangeInfo(fraction, 0f..1f)
+            },
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(fraction)
+                .fillMaxHeight()
+                .background(glassAccent()),
         )
     }
-    IslamicDecorationDivider(tint = MaterialTheme.colorScheme.tertiary)
 }
 
 @Composable
@@ -1399,18 +1425,29 @@ private fun RecitationNowPlayingRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(IslamicSpacing.XSmall),
     ) {
-        TextButton(
+        Surface(
             onClick = onOpenSettings,
             modifier = Modifier.widthIn(max = 190.dp),
+            shape = MaterialTheme.shapes.small,
+            color = glassSelectedSurface(),
+            contentColor = glassContent(),
         ) {
-            ReciterPortrait(reciter = state.settings.reciter, size = 26.dp)
-            Spacer(Modifier.width(IslamicSpacing.Small))
-            Text(
-                text = state.settings.reciter.name,
-                style = MaterialTheme.typography.labelMedium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(
+                modifier = Modifier.padding(
+                    horizontal = IslamicSpacing.Small,
+                    vertical = IslamicSpacing.XXSmall,
+                ),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                ReciterPortrait(reciter = state.settings.reciter, size = 26.dp)
+                Spacer(Modifier.width(IslamicSpacing.Small))
+                Text(
+                    text = state.settings.reciter.name,
+                    style = MaterialTheme.typography.labelMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
 
         val nowPlaying = state.nowPlaying
@@ -1423,7 +1460,7 @@ private fun RecitationNowPlayingRow(
                     nowPlaying.ayahNumber,
                 ),
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = glassMutedContent(),
                 modifier = Modifier.weight(1f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -1431,7 +1468,7 @@ private fun RecitationNowPlayingRow(
             Text(
                 text = "${formatTime(nowPlaying.positionMs)} / ${formatTime(nowPlaying.durationMs)}",
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = glassMutedContent(),
             )
         } else {
             Spacer(Modifier.weight(1f))
@@ -1440,6 +1477,7 @@ private fun RecitationNowPlayingRow(
 }
 
 @Composable
+@Suppress("LongMethod")
 private fun RecitationPrimaryControls(
     state: RecitationBarState,
     actions: RecitationBarActions,
@@ -1450,37 +1488,64 @@ private fun RecitationPrimaryControls(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceEvenly,
     ) {
-        IconButton(
+        Surface(
             onClick = actions.onPrevious,
             enabled = state.navigation.hasPrevious,
+            modifier = Modifier.size(44.dp),
+            shape = CircleShape,
+            color = glassSelectedSurface(),
+            contentColor = glassContent(),
         ) {
-            Icon(
-                imageVector = Icons.Filled.SkipPrevious,
-                contentDescription = stringResource(R.string.quran_previous_ayah),
-                modifier = Modifier.mirroredIfRtl(),
-            )
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = Icons.Filled.SkipPrevious,
+                    contentDescription = stringResource(R.string.quran_previous_ayah),
+                    modifier = Modifier.mirroredIfRtl(),
+                )
+            }
         }
-        IconButton(
+        Surface(
             onClick = actions.onTogglePlayback,
             enabled = state.playbackState != PlaybackState.Idle || state.currentAyah != null,
+            modifier = Modifier.size(52.dp),
+            shape = CircleShape,
+            color = if (state.playbackState != PlaybackState.Idle || state.currentAyah != null) {
+                glassAccent()
+            } else {
+                glassSelectedSurface()
+            },
+            contentColor = if (state.playbackState != PlaybackState.Idle || state.currentAyah != null) {
+                glassOnAccent()
+            } else {
+                glassMutedContent()
+            },
         ) {
-            Icon(
-                imageVector = when (state.playbackState) {
-                    PlaybackState.Playing -> Icons.Filled.Pause
-                    else -> Icons.Filled.PlayArrow
-                },
-                contentDescription = stringResource(R.string.quran_play_ayah),
-            )
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = when (state.playbackState) {
+                        PlaybackState.Playing -> Icons.Filled.Pause
+                        else -> Icons.Filled.PlayArrow
+                    },
+                    contentDescription = stringResource(R.string.quran_play_ayah),
+                    modifier = Modifier.size(28.dp),
+                )
+            }
         }
-        IconButton(
+        Surface(
             onClick = actions.onNext,
             enabled = state.navigation.hasNext,
+            modifier = Modifier.size(44.dp),
+            shape = CircleShape,
+            color = glassSelectedSurface(),
+            contentColor = glassContent(),
         ) {
-            Icon(
-                imageVector = Icons.Filled.SkipNext,
-                contentDescription = stringResource(R.string.quran_next_ayah),
-                modifier = Modifier.mirroredIfRtl(),
-            )
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = Icons.Filled.SkipNext,
+                    contentDescription = stringResource(R.string.quran_next_ayah),
+                    modifier = Modifier.mirroredIfRtl(),
+                )
+            }
         }
         IconButton(onClick = onOpenSettings) {
             Icon(
@@ -1534,28 +1599,40 @@ private fun ReciterSelectionSection(
     val filteredReciters = remember(state.reciters, query) {
         ReciterSearch.filter(state.reciters, query)
     }
-    Text(
-        text = stringResource(R.string.quran_reciter),
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.primary,
-    )
-
-    IslamicSelectableCard(
-        selected = true,
+    IslamicCard(
         onClick = {
             query = ""
             pickerOpen = true
         },
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(IslamicRadius.AyahMarker),
-        contentPadding = PaddingValues(IslamicSpacing.Compact),
+        contentPadding = PaddingValues(IslamicSpacing.Medium),
     ) {
-        ReciterSelectionRow(
-            option = state.reciter,
-            selected = true,
-            previewing = state.previewingReciterId == state.reciter.id,
-            onPreviewClick = { actions.onToggleReciterPreview(state.reciter) },
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ReciterPortrait(reciter = state.reciter, size = 44.dp)
+            Spacer(Modifier.width(IslamicSpacing.Compact))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.quran_change_reciter),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = glassContent(),
+                )
+                Text(
+                    text = "${state.reciter.name} · ${state.reciter.style}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = glassMutedContent(),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Icon(
+                imageVector = Icons.Filled.ChevronRight,
+                contentDescription = null,
+                tint = glassMutedContent(),
+            )
+        }
     }
 
     if (pickerOpen) ReciterPickerDialog(
@@ -1578,15 +1655,6 @@ private fun ReciterSelectionSection(
             },
         ),
     )
-
-    FullSurahCatalogSection(
-        recordings = state.fullSurahRecordings,
-        loading = state.fullSurahCatalogLoading,
-        hasError = state.fullSurahCatalogError,
-        onLoad = actions.onLoadFullSurahRecordings,
-        onPlay = actions.onFullSurahSelected,
-        onDownload = actions.onFullSurahDownload,
-    )
 }
 
 @Composable
@@ -1594,65 +1662,51 @@ private fun ReciterPickerDialog(
     state: ReciterPickerState,
     actions: ReciterPickerActions,
 ) {
-    AlertDialog(
-        onDismissRequest = actions.onDismiss,
-        title = { Text(stringResource(R.string.quran_reciter_picker_title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(IslamicSpacing.Small)) {
-                OutlinedTextField(
-                    value = state.query,
-                    onValueChange = actions.onQueryChanged,
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    placeholder = {
-                        Text(stringResource(R.string.quran_reciter_search_hint))
-                    },
+    MuslimBottomSheet(
+        onDismiss = actions.onDismiss,
+        title = stringResource(R.string.quran_reciter_picker_title),
+        scrollable = true,
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(IslamicSpacing.Small)) {
+            MuslimSearchBar(
+                query = state.query,
+                onQueryChange = actions.onQueryChanged,
+                placeholder = stringResource(R.string.quran_reciter_search_hint),
+                clearContentDescription = stringResource(R.string.quran_reciter_search_clear),
+            )
+            if (state.reciters.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.quran_reciter_no_results),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = glassMutedContent(),
                 )
-                if (state.reciters.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.quran_reciter_no_results),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                } else {
-                    LazyColumn(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(max = 420.dp),
-                        verticalArrangement = Arrangement.spacedBy(IslamicSpacing.XSmall),
+            } else {
+                state.reciters.forEach { option ->
+                    val selected = option.id == state.selectedReciter.id
+                    IslamicSelectableCard(
+                        selected = selected,
+                        onClick = { actions.onReciterSelected(option) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = MaterialTheme.shapes.large,
+                        contentPadding = PaddingValues(IslamicSpacing.Compact),
                     ) {
-                        items(state.reciters, key = Reciter::id) { option ->
-                            val selected = option.id == state.selectedReciter.id
-                            IslamicSelectableCard(
-                                selected = selected,
-                                onClick = { actions.onReciterSelected(option) },
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(IslamicRadius.AyahMarker),
-                                contentPadding = PaddingValues(IslamicSpacing.Compact),
-                                containerColor = if (selected) {
-                                    MaterialTheme.colorScheme.primaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.surfaceContainerHigh
-                                },
-                            ) {
-                                ReciterSelectionRow(
-                                    option = option,
-                                    selected = selected,
-                                    previewing = state.previewingReciterId == option.id,
-                                    onPreviewClick = { actions.onPreviewClick(option) },
-                                )
-                            }
-                        }
+                        ReciterSelectionRow(
+                            option = option,
+                            selected = selected,
+                            previewing = state.previewingReciterId == option.id,
+                            onPreviewClick = { actions.onPreviewClick(option) },
+                        )
                     }
                 }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = actions.onDismiss) {
+            TextButton(
+                onClick = actions.onDismiss,
+                modifier = Modifier.align(Alignment.End),
+            ) {
                 Text(stringResource(R.string.quran_details_close))
             }
-        },
-    )
+        }
+    }
 }
 
 @Composable
@@ -1662,6 +1716,11 @@ private fun ReciterSelectionRow(
     previewing: Boolean,
     onPreviewClick: () -> Unit,
 ) {
+    // The selected card paints its 34% glass surface, so every label and icon
+    // must use the matching selected-content ink instead of the page roles.
+    val selectedContent = glassSelectedContent()
+    val primaryContent = if (selected) selectedContent else glassContent()
+    val secondaryContent = if (selected) selectedContent else glassMutedContent()
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -1673,33 +1732,52 @@ private fun ReciterSelectionRow(
                 text = option.name,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                color = primaryContent,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = option.style,
                 style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = secondaryContent,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
         if (selected) {
-            Icon(
-                imageVector = Icons.Filled.Check,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-            )
+            Surface(
+                shape = CircleShape,
+                color = glassAccent(),
+                contentColor = glassOnAccent(),
+            ) {
+                Text(
+                    text = stringResource(R.string.quran_reciter_selected),
+                    style = MaterialTheme.typography.labelSmall,
+                    modifier = Modifier.padding(
+                        horizontal = IslamicSpacing.Small,
+                        vertical = IslamicSpacing.XXSmall,
+                    ),
+                )
+            }
+            Spacer(Modifier.width(IslamicSpacing.XSmall))
         }
-        IconButton(onClick = onPreviewClick) {
-            Icon(
-                imageVector = if (previewing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                contentDescription = stringResource(
-                    if (previewing) R.string.quran_recitation_notif_pause
-                    else R.string.quran_recitation_notif_play,
-                ),
-                tint = MaterialTheme.colorScheme.primary,
-            )
+        Surface(
+            onClick = onPreviewClick,
+            modifier = Modifier.size(44.dp),
+            shape = CircleShape,
+            color = glassAccent(),
+            contentColor = glassOnAccent(),
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = if (previewing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                    contentDescription = stringResource(
+                        R.string.quran_reciter_preview,
+                        option.name,
+                    ),
+                    modifier = Modifier.size(20.dp),
+                )
+            }
         }
     }
 }
@@ -1711,34 +1789,28 @@ private fun RepeatSelectionSection(
     onRepeatChanged: (Int) -> Unit,
     onStopAtEndChanged: (Boolean) -> Unit,
 ) {
-    Text(
-        text = stringResource(R.string.quran_repeat),
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.primary,
-    )
-    REPEAT_OPTIONS.forEach { option ->
-        IslamicSelectableCard(
-            selected = repeatCount == option,
-            onClick = { onRepeatChanged(option) },
-            modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(IslamicSpacing.Compact),
-        ) {
-            Text(
-                text = repeatOptionLabel(option),
-                style = MaterialTheme.typography.bodyLarge,
+    MuslimSplitButton(
+        title = stringResource(R.string.quran_repeat),
+        value = repeatOptionLabel(repeatCount),
+        menuOptions = REPEAT_OPTIONS.map { option ->
+            MuslimSplitButtonOption(
+                id = option.toString(),
+                label = repeatOptionLabel(option),
+                selected = repeatCount == option,
+                onClick = { onRepeatChanged(option) },
             )
-        }
-    }
+        },
+        menuContentDescription = stringResource(
+            org.muslim.app.core.ui.R.string.muslim_option_choose,
+        ),
+        openMenuOnPrimaryClick = true,
+        onPrimaryClick = {},
+    )
     if (repeatCount <= 0) {
-        MuslimSettingsItem(
+        MuslimToggleSplitButton(
             title = stringResource(R.string.quran_stop_at_end_of_mushaf),
-            onClick = { onStopAtEndChanged(!stopAtEnd) },
-            trailing = {
-                Switch(
-                    checked = stopAtEnd,
-                    onCheckedChange = onStopAtEndChanged,
-                )
-            },
+            checked = stopAtEnd,
+            onCheckedChange = onStopAtEndChanged,
         )
     }
 }
@@ -1748,24 +1820,23 @@ private fun RangeSelectionSection(
     range: RecitationRange,
     onRangeChanged: (RecitationRange) -> Unit,
 ) {
-    Text(
-        text = stringResource(R.string.quran_play_range),
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.primary,
-    )
-    RecitationRange.entries.forEach { option ->
-        IslamicSelectableCard(
-            selected = range == option,
-            onClick = { onRangeChanged(option) },
-            modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(IslamicSpacing.Compact),
-        ) {
-            Text(
-                text = rangeLabel(option),
-                style = MaterialTheme.typography.bodyLarge,
+    MuslimSplitButton(
+        title = stringResource(R.string.quran_play_range),
+        value = rangeLabel(range),
+        menuOptions = RecitationRange.entries.map { option ->
+            MuslimSplitButtonOption(
+                id = option.name,
+                label = rangeLabel(option),
+                selected = range == option,
+                onClick = { onRangeChanged(option) },
             )
-        }
-    }
+        },
+        menuContentDescription = stringResource(
+            org.muslim.app.core.ui.R.string.muslim_option_choose,
+        ),
+        openMenuOnPrimaryClick = true,
+        onPrimaryClick = {},
+    )
 }
 
 /**
@@ -1887,8 +1958,7 @@ private data class MushafPagePresentation(
     val tappedAyahGlobal: Int?,
     val scrollTargetAyahGlobal: Int?,
     val tajweedEnabled: Boolean,
-    val tajweedByAyah: Map<Int, List<org.muslim.app.feature.quran.domain.TajweedAnnotation>>,
-    val tajweedSurahNumber: Int,
+    val tajweedBySurah: Map<Int, Map<Int, List<org.muslim.app.feature.quran.domain.TajweedAnnotation>>>,
 )
 
 /** Events emitted by a rendered mushaf page. */
@@ -1973,7 +2043,7 @@ private fun MushafSpreadRow(
     }
 }
 
-@Suppress("LongMethod")
+@Suppress("LongMethod", "CyclomaticComplexMethod")
 @Composable
 private fun MushafPageCard(
     pageNumber: Int,
@@ -1981,6 +2051,8 @@ private fun MushafPageCard(
     presentation: MushafPagePresentation,
     callbacks: MushafPageCallbacks,
     modifier: Modifier = Modifier,
+    totalPages: Int = 0,
+    scrollState: ScrollState? = null,
 ) {
     if (ayahs.isEmpty()) return
     val scheme = MaterialTheme.colorScheme
@@ -1993,17 +2065,17 @@ private fun MushafPageCard(
     var ayahLineTops by remember { mutableStateOf<List<AyahViewportPosition>>(emptyList()) }
 
     // The currently recited ayah needs more separation than the passive
-    // selection tint. Adapt the fill to the actual reader surface instead of
-    // assuming a fixed light/dark palette so Material You, every curated app
-    // palette, sepia, AMOLED black and high-contrast themes remain legible.
-    val darkReaderSurface = scheme.surface.luminance() < 0.35f
+    // selection tint. Adapt the fill to the actual reader surface so the
+    // fixed glass surface and the opaque high-contrast fallback both remain legible.
+    val darkReaderSurface = !glassPalette().isLight
+    val reduceMotion = LocalMuslimMotionPreferences.current.reduceMotion
     val playingHighlightAlpha by animateFloatAsState(
         targetValue = when {
             presentation.playingAyahGlobal == null -> 0f
             darkReaderSurface -> 0.34f
             else -> 0.20f
         },
-        animationSpec = tween(IslamicMotion.StandardMillis),
+        animationSpec = if (reduceMotion) snap() else tween(IslamicMotion.StandardMillis),
         label = "ayah_playback_highlight",
     )
     val playingHighlightBorderAlpha = if (darkReaderSurface) 0.68f else 0.48f
@@ -2067,40 +2139,40 @@ private fun MushafPageCard(
                 },
             ) {
                 val ayahText = if (ayah === firstAyah) firstAyahText else ayah.text
-                    val rawAnnotations = if (presentation.tajweedEnabled && ayah.surahNumber == presentation.tajweedSurahNumber) {
-                        presentation.tajweedByAyah[ayah.numberInSurah].orEmpty()
+                    val rawAnnotations = if (presentation.tajweedEnabled) {
+                        presentation.tajweedBySurah[ayah.surahNumber]
+                            ?.get(ayah.numberInSurah)
+                            .orEmpty()
                     } else {
                         emptyList()
                     }
-                    // The opening Basmala is visually removed on most surahs.
-                    // Shift source offsets so only annotations in displayed text
-                    // remain; out-of-range annotations are never rendered.
-                    val removedPrefix = ayah.text.length - ayahText.length
-                    val visibleAnnotations = rawAnnotations.mapNotNull { annotation ->
-                        val start = annotation.start - removedPrefix
-                        val end = annotation.endExclusive - removedPrefix
-                        if (end <= 0 || start >= ayahText.length) null else annotation.copy(
-                            start = start.coerceAtLeast(0),
-                            endExclusive = end.coerceAtMost(ayahText.length),
-                        )
-                    }
-                    TajweedMarkup.segment(ayahText, visibleAnnotations).forEach { segment ->
-                        val color = when (segment.rule) {
-                            org.muslim.app.feature.quran.domain.TajweedRule.Ghunnah -> scheme.tertiary
-                            org.muslim.app.feature.quran.domain.TajweedRule.Idghaam -> scheme.secondary
-                            org.muslim.app.feature.quran.domain.TajweedRule.Ikhfa -> scheme.error
-                            org.muslim.app.feature.quran.domain.TajweedRule.Iqlab -> scheme.tertiary
-                            org.muslim.app.feature.quran.domain.TajweedRule.Madd -> scheme.primary
-                            org.muslim.app.feature.quran.domain.TajweedRule.Qalqalah -> scheme.error
-                            org.muslim.app.feature.quran.domain.TajweedRule.HamzatWasl,
-                            org.muslim.app.feature.quran.domain.TajweedRule.Silent -> scheme.onSurfaceVariant
-                            org.muslim.app.feature.quran.domain.TajweedRule.LamShamsiyyah -> scheme.secondary
-                            null -> null
+                    // Annotate the full source text first, then drop exactly the
+                    // opening Basmala prefix that is not displayed. This keeps
+                    // every annotation aligned even when the hidden prefix ends
+                    // in the middle of a coloured span.
+                    var hiddenPrefix = (ayah.text.length - ayahText.length).coerceAtLeast(0)
+                    TajweedMarkup.segment(ayah.text, rawAnnotations).forEach { segment ->
+                        val text = when {
+                            hiddenPrefix <= 0 -> segment.text
+                            segment.text.length <= hiddenPrefix -> {
+                                hiddenPrefix -= segment.text.length
+                                ""
+                            }
+                            else -> segment.text.substring(hiddenPrefix).also { hiddenPrefix = 0 }
                         }
-                        if (color == null) append(segment.text) else withStyle(SpanStyle(color = color)) { append(segment.text) }
+                        if (text.isNotEmpty()) {
+                            val color = segment.rule?.let { rule ->
+                                TajweedPalette.color(rule, darkReaderSurface)
+                            }
+                            if (color == null) {
+                                append(text)
+                            } else {
+                                withStyle(SpanStyle(color = color)) { append(text) }
+                            }
+                        }
                     }
                     append(" ")
-                    // Ayah ornaments keep one stable gold/bronze tone across
+                    // Ayah markers keep one stable gold/bronze tone across
                     // page boundaries. Selection/playback state belongs to the
                     // line-aware background highlight and must never recolor
                     // only the first/selected ayah marker green.
@@ -2142,24 +2214,22 @@ private fun MushafPageCard(
     }
 
     Surface(
-        shape = RoundedCornerShape(IslamicRadius.Card),
-        color = scheme.surface,
-        border = BorderStroke(1.dp, scheme.outlineVariant),
+        color = glassReaderSurface(),
+        contentColor = glassContent(),
+        shape = MaterialTheme.shapes.large,
+        border = BorderStroke(1.dp, glassBorder()),
+        shadowElevation = 0.dp,
         modifier = modifier
             .testTag("mushaf-page-$pageNumber")
             .fillMaxWidth()
             .clickable(onClick = { callbacks.onPageClick(ayahs) }),
     ) {
-        Box {
-            // Edge ornaments follow the selected app style but stay outside Quran text.
-            IslamicDecorationCorners(
-                tint = scheme.tertiary,
-                compact = true,
-            )
-            Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 18.dp)) {
-            IslamicReadingHeaderDecoration(
-                tint = scheme.tertiary,
-            )
+        Box(Modifier.fillMaxSize()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 20.dp, vertical = 18.dp),
+            ) {
             Spacer(Modifier.height(4.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -2181,12 +2251,14 @@ private fun MushafPageCard(
             Spacer(Modifier.height(10.dp))
             HorizontalDivider(color = scheme.outlineVariant)
             Spacer(Modifier.height(14.dp))
+            Column(
+                modifier = Modifier
+                    .then(if (scrollState != null) Modifier.weight(1f) else Modifier)
+                    .then(if (scrollState != null) Modifier.verticalScroll(scrollState) else Modifier),
+            ) {
             if (standaloneBasmala != null) {
-                // Mushaf-style Basmala header: a decorative ornament above, the
-                // Basmala centered, and an ornamented divider below.
-                IslamicReadingBasmalaAccent(
-                    tint = scheme.tertiary,
-                )
+                // Mushaf-style Basmala header: the Basmala centered, with a
+                // plain divider below.
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = standaloneBasmala,
@@ -2201,7 +2273,7 @@ private fun MushafPageCard(
                     ),
                 )
                 Spacer(Modifier.height(10.dp))
-                OrnamentedDivider(tint = scheme.tertiary)
+                ReaderDivider(tint = scheme.tertiary)
                 Spacer(Modifier.height(14.dp))
             }
             var layoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
@@ -2271,14 +2343,58 @@ private fun MushafPageCard(
             )
             Spacer(Modifier.height(8.dp))
             }
+            if (totalPages > 0) {
+                MushafPageProgressFooter(pageNumber = pageNumber, totalPages = totalPages)
+            }
+            }
         }
     }
 }
 
-/** Vector divider for the Basmala and compact section transitions. */
 @Composable
-private fun OrnamentedDivider(tint: Color) {
-    IslamicReadingDivider(tint = tint)
+private fun MushafPageProgressFooter(pageNumber: Int, totalPages: Int) {
+    val fraction = (pageNumber.toFloat() / totalPages.toFloat()).coerceIn(0f, 1f)
+    Column(modifier = Modifier.fillMaxWidth()) {
+        HorizontalDivider(color = glassBorder())
+        Spacer(Modifier.height(IslamicSpacing.Small))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                text = stringResource(R.string.quran_page_progress, pageNumber, totalPages),
+                style = MaterialTheme.typography.labelSmall,
+                color = glassMutedContent(),
+            )
+            Text(
+                text = "${(fraction * 100).toInt()}%",
+                style = MaterialTheme.typography.labelSmall,
+                color = glassMutedContent(),
+            )
+        }
+        Spacer(Modifier.height(IslamicSpacing.XXSmall))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(3.dp)
+                .clip(CircleShape)
+                .background(glassSelectedSurface()),
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(fraction)
+                    .fillMaxHeight()
+                    .background(glassAccent()),
+            )
+        }
+    }
+}
+
+/** Plain divider for the Basmala and compact section transitions. */
+@Composable
+private fun ReaderDivider(tint: Color) {
+    HorizontalDivider(color = tint.copy(alpha = 0.35f))
 }
 
 /**
@@ -2290,10 +2406,9 @@ private fun SurahDetailsDialog(surah: Surah, onDismiss: () -> Unit) {
     val isEnglish = LocalConfiguration.current.locales[0].language.startsWith("en")
     val reason = SurahRevelationData.reasonOf(surah.number)
     val order = SurahRevelationData.orderOf(surah.number)
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = MaterialTheme.colorScheme.surface,
-        titleContentColor = MaterialTheme.colorScheme.onSurface,
+        titleContentColor = glassContent(),
         textContentColor = MaterialTheme.colorScheme.onSurface,
         title = { Text(surah.arabicName) },
         text = {
@@ -2367,207 +2482,4 @@ private fun DetailRow(label: String, value: String) {
             fontWeight = FontWeight.Bold,
         )
     }
-}
-
-/** State rendered by the reader's meanings and tafsir controls. */
-internal data class SupplementControlsState(
-    val enabled: Boolean,
-    val installedTafsirSources: List<String>,
-    val selectedTafsirSource: String?,
-    val tafsirDownloadState: QuranReaderTafsirDownloadState,
-    val textPackImportState: QuranTextPackImportState,
-    val officialTextSources: List<org.muslim.app.feature.quran.data.OfficialQuranTextSource>,
-    val language: String,
-    val availableLanguages: List<String>,
-    val availableCatalogueLanguages: List<String>,
-    val installedPacks: List<org.muslim.app.core.database.entity.QuranTextPackEntity>,
-)
-
-/** Reader-owned actions invoked by the stateless supplement controls. */
-internal data class SupplementControlsActions(
-    val onEnabledChanged: (Boolean) -> Unit,
-    val onTafsirSourceSelected: (String?) -> Unit,
-    val onRefreshOfficialTextSources: (String) -> Unit,
-    val onDownloadOfficialText: (org.muslim.app.feature.quran.data.OfficialQuranTextSource) -> Unit,
-    val onImportPack: () -> Unit,
-    val onLanguageChanged: (String) -> Unit,
-    val onDismiss: () -> Unit,
-)
-
-@Composable
-private fun SupplementControlsDialog(
-    state: SupplementControlsState,
-    actions: SupplementControlsActions,
-) {
-    val appLanguage = LocalConfiguration.current.locales[0].language
-    val dialogMaxHeight = with(LocalDensity.current) {
-        LocalWindowInfo.current.containerSize.height.toDp() * 0.72f
-    }
-    var catalogueLanguage by rememberSaveable(appLanguage) { mutableStateOf(appLanguage) }
-    AlertDialog(
-        onDismissRequest = actions.onDismiss,
-        title = { Text(stringResource(R.string.quran_supplement_controls)) },
-        text = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = dialogMaxHeight)
-                    .verticalScroll(rememberScrollState()),
-            ) {
-                SupplementVisibilityControls(state, actions)
-                TextPackImportControls(state, actions)
-                SupplementTafsirSources(
-                    state = state,
-                    actions = actions,
-                    catalogueLanguage = catalogueLanguage,
-                    onCatalogueLanguageChanged = { catalogueLanguage = it },
-                )
-                SupplementLanguageOptions(state, actions)
-                InstalledTextPackIndex(state.installedPacks)
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = actions.onDismiss) {
-                Text(stringResource(R.string.quran_details_close))
-            }
-        },
-    )
-}
-
-@Composable
-private fun TextPackImportControls(
-    state: SupplementControlsState,
-    actions: SupplementControlsActions,
-) {
-    TextButton(enabled = !state.textPackImportState.importing, onClick = actions.onImportPack) {
-        Text(
-            if (state.textPackImportState.importing) stringResource(R.string.quran_text_pack_importing)
-            else stringResource(R.string.quran_text_pack_import),
-        )
-    }
-    if (state.textPackImportState.installedCount != null) {
-        Text(
-            stringResource(R.string.quran_text_pack_import_success),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.primary,
-        )
-    }
-    if (state.textPackImportState.error != null) {
-        Text(
-            stringResource(R.string.quran_text_pack_import_failed),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error,
-        )
-    }
-    HorizontalDivider()
-    Spacer(Modifier.height(8.dp))
-}
-
-@Composable
-private fun InstalledTextPackIndex(packs: List<org.muslim.app.core.database.entity.QuranTextPackEntity>) {
-    if (packs.isEmpty()) return
-    Spacer(Modifier.height(12.dp))
-    HorizontalDivider()
-    Spacer(Modifier.height(12.dp))
-    Text(
-        stringResource(R.string.quran_supplement_title),
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-    )
-    packs.forEach { pack ->
-        Spacer(Modifier.height(8.dp))
-        Text(
-            "${stringResource(
-                if (pack.kind == org.muslim.app.feature.quran.data.QuranTextPackKind.MeaningTranslation.wireValue) {
-                    R.string.quran_supplement_language
-                } else {
-                    R.string.quran_tafsir_sources_title
-                },
-            )} · ${pack.languageTag} · ${pack.title}",
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.SemiBold,
-        )
-        Text(
-            listOf(
-                pack.work,
-                pack.translator,
-                pack.publisher,
-                pack.sourceAttribution,
-                pack.reviewer,
-                "v${pack.version}",
-                pack.license,
-            )
-                .filter(String::isNotBlank).joinToString(" · "),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Text(
-            "${pack.sourceUrl} · ${pack.reviewReference}",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-}
-
-@Composable
-private fun SupplementVisibilityControls(
-    state: SupplementControlsState,
-    actions: SupplementControlsActions,
-) {
-    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            text = stringResource(R.string.quran_supplement_show),
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.weight(1f),
-        )
-        Switch(checked = state.enabled, onCheckedChange = actions.onEnabledChanged)
-    }
-    Spacer(Modifier.height(12.dp))
-    HorizontalDivider()
-    Spacer(Modifier.height(12.dp))
-}
-
-@Composable
-private fun SupplementLanguageOptions(
-    state: SupplementControlsState,
-    actions: SupplementControlsActions,
-) {
-    Text(
-        stringResource(R.string.quran_supplement_language),
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-    )
-    Spacer(Modifier.height(8.dp))
-    buildList {
-        add(QuranPrefsRepository.AUTO_LANGUAGE)
-        addAll(state.availableLanguages)
-    }.distinct().forEach { option ->
-        val label = if (option == QuranPrefsRepository.AUTO_LANGUAGE) {
-            stringResource(R.string.quran_supplement_language_auto, appLanguageName())
-        } else {
-            displayLanguageName(option)
-        }
-        TafsirSourceChoice(
-            source = label,
-            selected = state.language == option,
-            onSelected = { actions.onLanguageChanged(option) },
-        )
-    }
-}
-
-/** The current app language name for the "auto" option (e.g. "العربية"). */
-@Composable
-private fun appLanguageName(): String {
-    val config = LocalConfiguration.current
-    val language = config.locales[0].language
-    return displayLanguageName(language)
-}
-
-/** Localized display name of a BCP-47 language tag, falling back to the tag. */
-@Composable
-private fun displayLanguageName(tag: String): String {
-    val locale = LocalConfiguration.current.locales[0]
-    return runCatching {
-        Locale.forLanguageTag(tag).getDisplayName(locale)
-    }.getOrElse { tag }
 }

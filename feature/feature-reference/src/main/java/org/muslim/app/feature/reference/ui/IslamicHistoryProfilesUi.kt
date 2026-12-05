@@ -3,11 +3,10 @@ package org.muslim.app.feature.reference.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -22,6 +21,9 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
 import org.muslim.app.feature.reference.R
 import org.muslim.app.feature.reference.domain.HistoricalPlaceProfile
 import org.muslim.app.feature.reference.domain.HistoryArticleSection
@@ -92,7 +94,7 @@ private fun PersonProfileCard(
     language: HistoryLanguage,
     onOpen: (() -> Unit)?,
 ) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+    IslamicCard(contentPadding = PaddingValues(0.dp)) {
         Column(modifier = Modifier.padding(18.dp)) {
             Text(
                 text = person.name.resolve(language),
@@ -274,7 +276,7 @@ private fun ProfileSectionCard(
     section: HistoryArticleSection,
     language: HistoryLanguage,
 ) {
-    Card {
+    IslamicCard {
         Column(modifier = Modifier.padding(18.dp)) {
             Text(
                 text = section.title.resolve(language),
@@ -415,7 +417,7 @@ private fun ProfileRelationsCard(
     onNavigate: (HistoryNavigationTarget) -> Unit,
 ) {
     if (links.isEmpty()) return
-    Card {
+    IslamicCard {
         Column(modifier = Modifier.padding(18.dp)) {
             Text(
                 text = if (language == HistoryLanguage.Arabic) "روابط مرتبطة" else "Related entries",
@@ -446,7 +448,7 @@ private fun ProfileSourceCard(
     language: HistoryLanguage,
 ) {
     val uriHandler = LocalUriHandler.current
-    Card {
+    IslamicCard {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = source.title.resolve(language),
@@ -470,11 +472,14 @@ private fun ProfileSourceCard(
 
 @Composable
 private fun ProfileNotice(text: String) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+    IslamicCard(
+        containerColor = glassSelectedSurface(),
+        contentPadding = PaddingValues(0.dp),
+    ) {
         Text(
             text = text,
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            color = glassSelectedContent(),
             modifier = Modifier.padding(16.dp),
         )
     }

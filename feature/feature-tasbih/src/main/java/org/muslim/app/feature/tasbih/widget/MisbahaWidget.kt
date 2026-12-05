@@ -4,11 +4,8 @@ import android.content.Context
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
-import androidx.glance.Image
-import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.action.ActionParameters
 import androidx.glance.action.clickable
@@ -26,7 +23,6 @@ import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
-import androidx.glance.layout.size
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
@@ -36,16 +32,12 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.flow.first
+import org.muslim.app.core.common.design.LiquidGlassSpec
+import org.muslim.app.core.common.design.resolveThemePalette
 import org.muslim.app.core.datastore.AppPreferencesRepository
-import org.muslim.app.core.ui.theme.WidgetOrnamentSpec
-import org.muslim.app.core.ui.theme.widgetOrnamentSpec
 import org.muslim.app.feature.tasbih.R
 import org.muslim.app.feature.tasbih.data.TasbihActionCoordinator
 import org.muslim.app.feature.tasbih.data.TasbihRepository
-
-private val DayBackground = Color(0xFF0E3B2A)
-private val DayForeground = Color(0xFFFFFFFF)
-private val DayAccent = Color(0xFF9FD8C0)
 
 /**
  * Home-screen misbaha widget (PROJECT_PROMPT.md §6 Phase 4: "Widget
@@ -63,43 +55,66 @@ class MisbahaWidget : GlanceAppWidget() {
         )
         val repository = entryPoint.tasbihRepository()
         val state = repository.state.first()
-        val appPreferences = entryPoint.appPreferencesRepository().preferences.first()
-        val ornament = widgetOrnamentSpec(
-            style = appPreferences.ornamentStyle,
-            intensity = appPreferences.ornamentIntensity,
+        val preferences = entryPoint.appPreferencesRepository().preferences.first()
+        val palette = resolveThemePalette(
+            config = preferences.themeConfig,
+            highContrast = preferences.accessibilityHighContrast,
         )
+        val background = Color(palette.backgroundArgb)
+        val glass = Color(palette.surfaceFillArgb)
+        val border = Color(palette.surfaceBorderArgb)
+        val foreground = Color(palette.onBackgroundArgb)
+        val accent = Color(palette.accentArgb)
         provideContent {
             Column(
                 modifier = GlanceModifier
                     .fillMaxSize()
-                    .background(ColorProvider(DayBackground))
-                    .cornerRadius(16.dp)
-                    .padding(12.dp)
+                    .background(ColorProvider(background))
+                    .padding(4.dp)
                     .clickable(actionRunCallback<MisbahaIncrementAction>()),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                MisbahaOrnamentAccent(ornament)
-                Text(
-                    text = state.phrase.text,
-                    style = TextStyle(color = ColorProvider(DayAccent), fontSize = 12.sp),
-                    maxLines = 1,
-                )
-                Spacer(GlanceModifier.height(6.dp))
-                Text(
-                    text = state.count.toString(),
-                    style = TextStyle(color = ColorProvider(DayForeground), fontSize = 34.sp, fontWeight = FontWeight.Bold),
-                )
-                Text(
-                    text = "/ ${state.target.toString()}",
-                    style = TextStyle(color = ColorProvider(DayAccent), fontSize = 13.sp),
-                )
-                Spacer(GlanceModifier.height(8.dp))
-                Text(
-                    text = LocalContext.current.getString(R.string.misbaha_widget_tap_hint),
-                    style = TextStyle(color = ColorProvider(DayAccent), fontSize = 11.sp),
-                    maxLines = 1,
-                )
+                Column(
+                    modifier = GlanceModifier
+                        .fillMaxSize()
+                        .background(ColorProvider(border))
+                        .cornerRadius(LiquidGlassSpec.LargeRadiusDp.dp)
+                        .padding(1.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Column(
+                        modifier = GlanceModifier
+                            .fillMaxSize()
+                            .background(ColorProvider(glass))
+                            .cornerRadius((LiquidGlassSpec.LargeRadiusDp - 1).dp)
+                            .padding(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(
+                            text = state.phrase.text,
+                            style = TextStyle(color = ColorProvider(accent), fontSize = 10.sp),
+                            maxLines = 1,
+                        )
+                        Spacer(GlanceModifier.height(2.dp))
+                        Text(
+                            text = state.count.toString(),
+                            style = TextStyle(color = ColorProvider(foreground), fontSize = 26.sp, fontWeight = FontWeight.Bold),
+                        )
+                        Text(
+                            text = "/ ${state.target.toString()}",
+                            style = TextStyle(color = ColorProvider(accent), fontSize = 11.sp),
+                        )
+                        Spacer(GlanceModifier.height(2.dp))
+                        Text(
+                            text = LocalContext.current.getString(R.string.misbaha_widget_tap_hint),
+                            style = TextStyle(color = ColorProvider(accent), fontSize = 10.sp),
+                            maxLines = 1,
+                        )
+                    }
+                }
             }
         }
     }
@@ -111,20 +126,6 @@ class MisbahaWidget : GlanceAppWidget() {
 
 suspend fun refreshMisbahaWidgets(context: Context) {
     MisbahaWidget.update(context)
-}
-
-@androidx.compose.runtime.Composable
-private fun MisbahaOrnamentAccent(ornament: WidgetOrnamentSpec?) {
-    if (ornament == null) return
-    Image(
-        provider = ImageProvider(ornament.drawableRes),
-        contentDescription = null,
-        colorFilter = ColorFilter.tint(
-            ColorProvider(Color(0xFFB49A62).copy(alpha = ornament.tintAlpha)),
-        ),
-        modifier = GlanceModifier.size(12.dp),
-    )
-    Spacer(GlanceModifier.height(3.dp))
 }
 
 /** Tap action: count one more and re-render every widget instance. */

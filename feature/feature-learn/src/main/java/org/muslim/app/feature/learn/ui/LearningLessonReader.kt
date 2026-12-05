@@ -16,9 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -32,6 +30,11 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.IslamicPrimaryButton
+import org.muslim.app.core.ui.theme.IslamicSecondaryButton
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.LocalMuslimMotionPreferences
 import org.muslim.app.core.ui.theme.MuslimProgressHeader
 import org.muslim.app.core.ui.theme.MuslimSectionHeader
 import org.muslim.app.feature.learn.R
@@ -62,6 +65,7 @@ internal fun LearningLessonReader(
     val lesson = remember(topic.id) { LearningAcademyCatalog.lessonFor(topic) }
     val assessments = remember(topic.id) { LearningAssessmentCatalog.forLesson(topic.id) }
     val listState = rememberLazyListState()
+    val reduceMotion = LocalMuslimMotionPreferences.current.reduceMotion
     val scope = rememberCoroutineScope()
     val sectionIndices = remember(lesson.id) { sectionHeaderIndices(lesson) }
     val answeredCount = assessments.count { entry ->
@@ -85,7 +89,9 @@ internal fun LearningLessonReader(
             sectionIndices = sectionIndices,
             onSectionClick = { sectionId ->
                 sectionIndices[sectionId]?.let { target ->
-                    scope.launch { listState.animateScrollToItem(target) }
+                    scope.launch {
+                        if (reduceMotion) listState.scrollToItem(target) else listState.animateScrollToItem(target)
+                    }
                 }
             },
         )
@@ -310,7 +316,7 @@ private fun LessonMetadataCard(
 ) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = org.muslim.app.core.ui.theme.liquidGlassSurfaceFill(),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
@@ -344,7 +350,7 @@ private fun LessonContentsCard(
 ) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+        containerColor = glassSelectedSurface(),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
@@ -356,7 +362,7 @@ private fun LessonContentsCard(
                 Text(
                     text = "${index + 1}. ${section.title}",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    color = glassSelectedContent(),
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { onSectionClick(section.id) }
@@ -382,17 +388,17 @@ private fun InteractiveStepCard(
 ) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = org.muslim.app.core.ui.theme.liquidGlassSurfaceFill(),
     ) {
         Row {
             Surface(
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.primaryContainer,
+                color = glassSelectedSurface(),
             ) {
                 Text(
                     text = (index + 1).toString(),
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    color = glassSelectedContent(),
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                 )
             }
@@ -438,7 +444,7 @@ private fun InteractiveLearningBlockCard(block: LearningContentBlock) {
 private fun ReaderParagraphCard(block: LearningContentBlock.Paragraph) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = org.muslim.app.core.ui.theme.liquidGlassSurfaceFill(),
     ) {
         Text(
             text = block.text,
@@ -450,16 +456,16 @@ private fun ReaderParagraphCard(block: LearningContentBlock.Paragraph) {
 @Composable
 private fun ReaderCalloutCard(block: LearningContentBlock.Callout) {
     val container = when (block.tone) {
-        LearningCalloutTone.INFO -> MaterialTheme.colorScheme.secondaryContainer
-        LearningCalloutTone.IMPORTANT -> MaterialTheme.colorScheme.primaryContainer
+        LearningCalloutTone.INFO,
+        LearningCalloutTone.IMPORTANT,
+        LearningCalloutTone.DIFFERENCE_OF_OPINION -> glassSelectedSurface()
         LearningCalloutTone.WARNING -> MaterialTheme.colorScheme.errorContainer
-        LearningCalloutTone.DIFFERENCE_OF_OPINION -> MaterialTheme.colorScheme.tertiaryContainer
     }
     val content = when (block.tone) {
-        LearningCalloutTone.INFO -> MaterialTheme.colorScheme.onSecondaryContainer
-        LearningCalloutTone.IMPORTANT -> MaterialTheme.colorScheme.onPrimaryContainer
+        LearningCalloutTone.INFO,
+        LearningCalloutTone.IMPORTANT,
+        LearningCalloutTone.DIFFERENCE_OF_OPINION -> glassSelectedContent()
         LearningCalloutTone.WARNING -> MaterialTheme.colorScheme.onErrorContainer
-        LearningCalloutTone.DIFFERENCE_OF_OPINION -> MaterialTheme.colorScheme.onTertiaryContainer
     }
 
     IslamicCard(
@@ -488,7 +494,7 @@ private fun ReaderCalloutCard(block: LearningContentBlock.Callout) {
 private fun ReaderEvidenceCard(block: LearningContentBlock.Evidence) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+        containerColor = glassSelectedSurface(),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             block.heading?.let { heading ->
@@ -501,7 +507,7 @@ private fun ReaderEvidenceCard(block: LearningContentBlock.Evidence) {
             Text(
                 text = block.text,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                color = glassSelectedContent(),
             )
         }
     }
@@ -511,7 +517,7 @@ private fun ReaderEvidenceCard(block: LearningContentBlock.Evidence) {
 private fun ReaderComparisonCard(block: LearningContentBlock.Comparison) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = org.muslim.app.core.ui.theme.liquidGlassSurfaceFill(),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             block.intro?.let { intro ->
@@ -543,7 +549,7 @@ private fun ReaderComparisonCard(block: LearningContentBlock.Comparison) {
 private fun ReaderQuestionAnswerCard(block: LearningContentBlock.QuestionAnswer) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = org.muslim.app.core.ui.theme.liquidGlassSurfaceFill(),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
@@ -583,7 +589,7 @@ private fun InteractiveQuizCard(
 
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = org.muslim.app.core.ui.theme.liquidGlassSurfaceFill(),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
@@ -641,7 +647,7 @@ private fun ReaderFeatureLinkCard(
 ) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+        containerColor = glassSelectedSurface(),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
@@ -653,7 +659,7 @@ private fun ReaderFeatureLinkCard(
                 text = stringResource(link.bodyRes),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            Button(onClick = { onOpenFeature(link.destination) }) {
+            IslamicPrimaryButton(onClick = { onOpenFeature(link.destination) }) {
                 Text(stringResource(link.actionRes))
             }
         }
@@ -664,7 +670,7 @@ private fun ReaderFeatureLinkCard(
 private fun ReaderReferenceCard(reference: LearningReference) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = org.muslim.app.core.ui.theme.liquidGlassSurfaceFill(),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
@@ -697,7 +703,7 @@ private fun LessonCompletionCard(
 ) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.primaryContainer,
+        containerColor = glassSelectedSurface(),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
@@ -705,14 +711,14 @@ private fun LessonCompletionCard(
                     if (completed) R.string.learn_completion_done_body else R.string.learn_completion_body
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = glassSelectedContent(),
             )
             if (completed) {
-                OutlinedButton(onClick = { onSetCompleted(false) }) {
+                IslamicSecondaryButton(onClick = { onSetCompleted(false) }) {
                     Text(stringResource(R.string.learn_mark_incomplete))
                 }
             } else {
-                Button(onClick = { onSetCompleted(true) }) {
+                IslamicPrimaryButton(onClick = { onSetCompleted(true) }) {
                     Text(stringResource(R.string.learn_mark_completed))
                 }
             }

@@ -99,8 +99,6 @@
     <string name="settings_about">Về người Hồi giáo</string>
     <string name="settings_about_desc">Phiên bản, giấy phép và nguyên tắc</string>
     <string name="settings_back">Quay lại</string>
-    <string name="settings_dynamic_color">Màu động</string>
-    <string name="settings_dynamic_color_desc">Sử dụng màu hình nền của bạn (Material You) trên Android 12+</string>
     <string name="settings_language_arabic">عربية</string>
     <string name="settings_language_english">Tiếng Anh</string>
     <string name="settings_language_system">Mặc định hệ thống</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Giảm hình ảnh động</string>
     <string name="settings_reduce_animations_desc">Vô hiệu hóa chuyển động không cần thiết cho khả năng tiếp cận</string>
     <string name="settings_section_about">Giới thiệu</string>
-    <string name="settings_section_appearance">Ngoại hình</string>
     <string name="settings_section_data">Dữ liệu &amp; quyền riêng tư</string>
     <string name="settings_section_language">Ngôn ngữ</string>
     <string name="settings_section_prayer">Cầu nguyện &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Thêm</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Kinh Qur\'an</string>
-    <string name="settings_theme_dark">Tối</string>
-    <string name="settings_theme_light">Ánh sáng</string>
-    <string name="settings_theme_mode">chủ đề</string>
-    <string name="settings_theme_system">Hệ thống</string>
     <string name="settings_title">Cài đặt</string>
     <string name="settings_section_time_format">Định dạng thời gian</string>
     <string name="settings_time_12">12 giờ (Sáng/Chiều)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Mở trang phát hành trong trình duyệt</string>
     <string name="settings_section_managers">Người quản lý &amp; Quyền</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Tắt</string>
     <string name="settings_search_clear">Xóa tìm kiếm</string>
     <string name="settings_updates_last_successful">Kiểm tra lần cuối: %1$s</string>
 </resources>

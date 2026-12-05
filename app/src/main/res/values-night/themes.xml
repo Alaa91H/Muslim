@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night resource fallback for the platform-only window theme. Compose owns
+         the live appearance; this keeps launch and MediaRouter dialogs on the
+         default dark indigo/mint palette before the first frame. -->
+    <style name="Theme.Muslim" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#FF28CD96</item>
+        <item name="colorPrimaryDark">#FF14122F</item>
+        <item name="colorAccent">#FF28CD96</item>
+        <item name="android:colorPrimary">#FF28CD96</item>
+        <item name="android:colorPrimaryDark">#FF14122F</item>
+        <item name="android:colorAccent">#FF28CD96</item>
+        <item name="android:colorBackground">#FF14122F</item>
+        <item name="android:windowBackground">#FF14122F</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

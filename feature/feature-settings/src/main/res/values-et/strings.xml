@@ -99,8 +99,6 @@
     <string name="settings_about">Moslemi kohta</string>
     <string name="settings_about_desc">Versioon, litsents ja põhimõtted</string>
     <string name="settings_back">Tagasi</string>
-    <string name="settings_dynamic_color">Dünaamiline värv</string>
-    <string name="settings_dynamic_color_desc">Kasutage oma taustapildi värve (Material You) operatsioonisüsteemis Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">inglise keel</string>
     <string name="settings_language_system">Süsteemi vaikeseade</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Vähendage animatsioone</string>
     <string name="settings_reduce_animations_desc">Keelake juurdepääsetavuse jaoks ebaoluline liikumine</string>
     <string name="settings_section_about">Umbes</string>
-    <string name="settings_section_appearance">Välimus</string>
     <string name="settings_section_data">Andmed ja privaatsus</string>
     <string name="settings_section_language">Keel</string>
     <string name="settings_section_prayer">Palve ja Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Rohkem</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Koraan</string>
-    <string name="settings_theme_dark">Tume</string>
-    <string name="settings_theme_light">Valgus</string>
-    <string name="settings_theme_mode">Teema</string>
-    <string name="settings_theme_system">Süsteem</string>
     <string name="settings_title">Seaded</string>
     <string name="settings_section_time_format">Aja formaat</string>
     <string name="settings_time_12">12 tundi (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Avage brauseris väljaannete leht</string>
     <string name="settings_section_managers">Haldurid ja load</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Väljas</string>
     <string name="settings_search_clear">Tühjenda otsing</string>
     <string name="settings_updates_last_successful">Viimane kontroll: %1$s</string>
 </resources>

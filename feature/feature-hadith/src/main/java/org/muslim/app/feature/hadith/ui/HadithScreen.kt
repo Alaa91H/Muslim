@@ -3,8 +3,7 @@ package org.muslim.app.feature.hadith.ui
 import android.content.ClipData
 import android.content.Intent
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,12 +54,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -78,10 +71,17 @@ import kotlinx.coroutines.launch
 import org.muslim.app.core.common.lang.AppLanguage
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.core.ui.text.DigitNormalizedOutlinedTextField
-import org.muslim.app.core.ui.theme.IslamicDecorationBand
-import org.muslim.app.core.ui.theme.IslamicDecorationCorners
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
+import org.muslim.app.core.ui.theme.glassMutedContent
+import org.muslim.app.core.ui.theme.glassOnAccent
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.glassContent
+import org.muslim.app.core.ui.theme.glassBorder
+import org.muslim.app.core.ui.theme.glassAccent
 import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.LiquidGlassTokens
+import org.muslim.app.core.ui.theme.liquidGlassPopupFill
+import org.muslim.app.core.ui.theme.liquidGlassSurfaceFill
 import org.muslim.app.core.ui.theme.MuslimEmptyState
 import org.muslim.app.core.ui.theme.MuslimErrorState
 import org.muslim.app.core.ui.theme.MuslimBottomSheet
@@ -98,32 +98,6 @@ import org.muslim.app.feature.hadith.domain.HadithCollection
 
 /** 30-minute increments across a full day, as minutes from midnight. */
 private val hadithTimeOptions: List<Int> = (0 until 24 * 60 step 30).toList()
-
-private val HadithLibraryBackground = Color(0xFF062F24)
-private val HadithLibrarySurface = Color(0xFF0B3B2E)
-private val HadithLibrarySurfaceRaised = Color(0xFF104536)
-private val HadithGold = Color(0xFFE9C36D)
-private val HadithIvory = Color(0xFFFFF5DA)
-
-@Composable
-private fun HadithLibraryTheme(content: @Composable () -> Unit) {
-    val base = MaterialTheme.colorScheme
-    MaterialTheme(
-        colorScheme = base.copy(
-            primary = HadithGold,
-            onPrimary = HadithLibraryBackground,
-            surface = HadithLibraryBackground,
-            onSurface = HadithIvory,
-            surfaceVariant = HadithLibrarySurface,
-            onSurfaceVariant = HadithIvory.copy(alpha = 0.72f),
-            secondaryContainer = HadithLibrarySurfaceRaised,
-            onSecondaryContainer = HadithIvory,
-            outline = HadithGold.copy(alpha = 0.42f),
-            outlineVariant = HadithGold.copy(alpha = 0.22f),
-        ),
-        content = content,
-    )
-}
 
 /**
  * Collection-first offline Hadith library. The catalogue has no corpus query.
@@ -226,21 +200,19 @@ private fun HadithTopBar(
     onOpenSettings: () -> Unit,
     backDescription: String,
 ) {
-    HadithLibraryTheme {
-        MuslimTopBar(
-            title = title,
-            onNavigateBack = onBack,
-            navigationContentDescription = backDescription,
-            actions = {
-                IconButton(onClick = onOpenSettings) {
-                    Icon(
-                        Icons.Filled.Settings,
-                        contentDescription = stringResource(R.string.hadith_notification_settings),
-                    )
-                }
-            },
-        )
-    }
+    MuslimTopBar(
+        title = title,
+        onNavigateBack = onBack,
+        navigationContentDescription = backDescription,
+        actions = {
+            IconButton(onClick = onOpenSettings) {
+                Icon(
+                    Icons.Filled.Settings,
+                    contentDescription = stringResource(R.string.hadith_notification_settings),
+                )
+            }
+        },
+    )
 }
 
 @Suppress("LongMethod")
@@ -249,114 +221,74 @@ private fun HadithCatalogue(
     onOpenCollection: (HadithCollection) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    HadithLibraryTheme {
-        Box(
-            modifier = modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color(0xFF07372A),
-                            HadithLibraryBackground,
-                            Color(0xFF041F18),
-                        ),
-                    ),
-                ),
+    Box(
+        modifier = modifier
+            .fillMaxSize(),
+    ) {
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(3),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                start = IslamicSpacing.Compact,
+                end = IslamicSpacing.Compact,
+                top = IslamicSpacing.Small,
+                bottom = IslamicSpacing.Large,
+            ),
+            horizontalArrangement = Arrangement.spacedBy(IslamicSpacing.Compact),
+            verticalArrangement = Arrangement.spacedBy(IslamicSpacing.Comfortable),
         ) {
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(3),
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(
-                    start = IslamicSpacing.Compact,
-                    end = IslamicSpacing.Compact,
-                    top = IslamicSpacing.Small,
-                    bottom = IslamicSpacing.Large,
-                ),
-                horizontalArrangement = Arrangement.spacedBy(IslamicSpacing.Compact),
-                verticalArrangement = Arrangement.spacedBy(IslamicSpacing.Comfortable),
+            item(
+                key = "catalogue-header",
+                span = { GridItemSpan(maxLineSpan) },
             ) {
-                item(
-                    key = "catalogue-header",
-                    span = { GridItemSpan(maxLineSpan) },
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            start = IslamicSpacing.PageHorizontal,
+                            end = IslamicSpacing.PageHorizontal,
+                            bottom = IslamicSpacing.Small,
+                        ),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(
-                                start = IslamicSpacing.PageHorizontal,
-                                end = IslamicSpacing.PageHorizontal,
-                                bottom = IslamicSpacing.Small,
-                            ),
-                        horizontalAlignment = Alignment.CenterHorizontally,
+                    Spacer(Modifier.height(IslamicSpacing.Small))
+                    Text(
+                        text = stringResource(R.string.hadith_catalog_subtitle),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = glassMutedContent(),
+                        textAlign = TextAlign.Center,
+                    )
+                    Spacer(Modifier.height(IslamicSpacing.Small))
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = glassAccent().copy(alpha = 0.10f),
+                        border = BorderStroke(1.dp, glassAccent().copy(alpha = 0.24f)),
                     ) {
-                        IslamicDecorationBand(
-                            modifier = Modifier.fillMaxWidth(),
-                            tint = HadithGold,
-                            compact = true,
-                        )
-                        Spacer(Modifier.height(IslamicSpacing.Small))
                         Text(
-                            text = stringResource(R.string.hadith_catalog_subtitle),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = HadithIvory.copy(alpha = 0.86f),
+                            text = stringResource(R.string.hadith_catalog_loading_contract),
+                            modifier = Modifier.padding(horizontal = IslamicSpacing.Medium, vertical = IslamicSpacing.Small),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = glassAccent(),
                             textAlign = TextAlign.Center,
                         )
-                        Spacer(Modifier.height(IslamicSpacing.Small))
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = HadithGold.copy(alpha = 0.10f),
-                            border = BorderStroke(1.dp, HadithGold.copy(alpha = 0.24f)),
-                        ) {
-                            Text(
-                                text = stringResource(R.string.hadith_catalog_loading_contract),
-                                modifier = Modifier.padding(horizontal = IslamicSpacing.Medium, vertical = IslamicSpacing.Small),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = HadithGold,
-                                textAlign = TextAlign.Center,
-                            )
-                        }
-                        Spacer(Modifier.height(IslamicSpacing.Small))
-                        IslamicDecorationDivider(
-                            modifier = Modifier.fillMaxWidth(),
-                            tint = HadithGold,
-                        )
                     }
+                    Spacer(Modifier.height(IslamicSpacing.Small))
                 }
+            }
 
-                gridItems(
-                    items = HadithCollection.browsableCollections,
-                    key = { it.id },
-                ) { collection ->
-                    HadithCollectionCard(
-                        collection = collection,
-                        onClick = { onOpenCollection(collection) },
-                    )
-                }
+            gridItems(
+                items = HadithCollection.browsableCollections,
+                key = { it.id },
+            ) { collection ->
+                HadithCollectionCard(
+                    collection = collection,
+                    onClick = { onOpenCollection(collection) },
+                )
             }
         }
     }
 }
 
-private data class HadithCoverPalette(
-    val background: Color,
-    val accent: Color,
-    val foreground: Color,
-)
-
-private fun HadithCollection.coverPalette(): HadithCoverPalette = when (this) {
-    HadithCollection.Bukhari -> HadithCoverPalette(Color(0xFF174C3B), Color(0xFFD5B568), Color(0xFFF5E8C8))
-    HadithCollection.Muslim -> HadithCoverPalette(Color(0xFF30334B), Color(0xFFC9A96E), Color(0xFFF4E8CC))
-    HadithCollection.AbuDawud -> HadithCoverPalette(Color(0xFF6B352E), Color(0xFFD5AD63), Color(0xFFF7E7C5))
-    HadithCollection.Tirmidhi -> HadithCoverPalette(Color(0xFF3A4966), Color(0xFFCCAA5F), Color(0xFFF3E5C4))
-    HadithCollection.Nasai -> HadithCoverPalette(Color(0xFF28505A), Color(0xFFC7A96B), Color(0xFFF0E4C9))
-    HadithCollection.IbnMajah -> HadithCoverPalette(Color(0xFF583A60), Color(0xFFD0AA69), Color(0xFFF5E5C9))
-    HadithCollection.Muwatta -> HadithCoverPalette(Color(0xFF31543A), Color(0xFFCBAE6B), Color(0xFFF3E6CA))
-    HadithCollection.Riyad -> HadithCoverPalette(Color(0xFF4C482F), Color(0xFFD7B56B), Color(0xFFF5E7C7))
-    HadithCollection.Nawawi40 -> HadithCoverPalette(Color(0xFF67373A), Color(0xFFD3AA6A), Color(0xFFF6E4C5))
-    HadithCollection.Other -> HadithCoverPalette(Color(0xFF454545), Color(0xFFB8A77A), Color(0xFFF2ECDD))
-}
-
-@Suppress("LongMethod")
 @Composable
 private fun HadithBookCover(
     collection: HadithCollection,
@@ -364,153 +296,31 @@ private fun HadithBookCover(
     height: Dp,
     modifier: Modifier = Modifier,
 ) {
-    val palette = collection.coverPalette()
     val title = stringResource(collection.titleRes)
     val largeCover = width >= 108.dp
     val titleSize = if (largeCover) 18.sp else if (width >= 90.dp) 13.sp else 11.sp
-    val coverShape = RoundedCornerShape(if (largeCover) 12.dp else 9.dp)
 
     Surface(
         modifier = modifier.size(width = width, height = height),
-        shape = coverShape,
-        color = palette.background,
-        tonalElevation = 3.dp,
-        shadowElevation = if (largeCover) 14.dp else 9.dp,
-        border = BorderStroke(1.dp, palette.accent.copy(alpha = 0.92f)),
+        shape = RoundedCornerShape(LiquidGlassTokens.SmallRadius),
+        color = liquidGlassSurfaceFill(),
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp,
+        border = BorderStroke(1.dp, glassBorder()),
     ) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                val stroke = (size.minDimension * 0.017f).coerceAtLeast(1f)
-                val edge = stroke * 1.65f
-                val corner = CornerRadius(size.minDimension * 0.06f)
-
-                drawRoundRect(
-                    color = palette.accent,
-                    topLeft = Offset(edge, edge),
-                    size = Size(size.width - edge * 2f, size.height - edge * 2f),
-                    cornerRadius = corner,
-                    style = Stroke(width = stroke),
-                )
-                drawRoundRect(
-                    color = palette.accent.copy(alpha = 0.58f),
-                    topLeft = Offset(edge * 2.5f, edge * 2.5f),
-                    size = Size(size.width - edge * 5f, size.height - edge * 5f),
-                    cornerRadius = CornerRadius(size.minDimension * 0.045f),
-                    style = Stroke(width = stroke * 0.55f),
-                )
-
-                val center = Offset(size.width * 0.53f, size.height * 0.40f)
-                val medallionRadius = size.width * 0.30f
-                drawCircle(
-                    color = palette.accent.copy(alpha = 0.90f),
-                    radius = medallionRadius,
-                    center = center,
-                    style = Stroke(width = stroke * 0.9f),
-                )
-                drawCircle(
-                    color = palette.accent.copy(alpha = 0.42f),
-                    radius = medallionRadius * 0.83f,
-                    center = center,
-                    style = Stroke(width = stroke * 0.48f),
-                )
-
-                val points = listOf(
-                    0f to -1f,
-                    0.707f to -0.707f,
-                    1f to 0f,
-                    0.707f to 0.707f,
-                    0f to 1f,
-                    -0.707f to 0.707f,
-                    -1f to 0f,
-                    -0.707f to -0.707f,
-                )
-                points.forEach { (dx, dy) ->
-                    drawCircle(
-                        color = palette.accent,
-                        radius = stroke * 0.72f,
-                        center = Offset(
-                            center.x + dx * medallionRadius,
-                            center.y + dy * medallionRadius,
-                        ),
-                    )
-                }
-
-                // Small geometric crown mark.
-                val crownY = size.height * 0.13f
-                drawLine(
-                    color = palette.accent,
-                    start = Offset(size.width * 0.42f, crownY),
-                    end = Offset(size.width * 0.53f, crownY - size.width * 0.055f),
-                    strokeWidth = stroke * 0.8f,
-                )
-                drawLine(
-                    color = palette.accent,
-                    start = Offset(size.width * 0.53f, crownY - size.width * 0.055f),
-                    end = Offset(size.width * 0.64f, crownY),
-                    strokeWidth = stroke * 0.8f,
-                )
-
-                // Minimal mosque silhouette at the bottom, matching the approved visual direction.
-                val baseY = size.height * 0.84f
-                val mosqueCenter = size.width * 0.53f
-                val domeRadius = size.width * 0.085f
-                drawLine(
-                    color = palette.accent.copy(alpha = 0.92f),
-                    start = Offset(size.width * 0.27f, baseY),
-                    end = Offset(size.width * 0.79f, baseY),
-                    strokeWidth = stroke * 0.72f,
-                )
-                drawRect(
-                    color = palette.accent.copy(alpha = 0.90f),
-                    topLeft = Offset(mosqueCenter - domeRadius, baseY - domeRadius * 0.95f),
-                    size = Size(domeRadius * 2f, domeRadius * 0.95f),
-                    style = Stroke(width = stroke * 0.65f),
-                )
-                drawCircle(
-                    color = palette.accent.copy(alpha = 0.92f),
-                    radius = domeRadius,
-                    center = Offset(mosqueCenter, baseY - domeRadius * 0.95f),
-                    style = Stroke(width = stroke * 0.65f),
-                )
-                listOf(size.width * 0.34f, size.width * 0.72f).forEach { x ->
-                    drawLine(
-                        color = palette.accent.copy(alpha = 0.92f),
-                        start = Offset(x, baseY),
-                        end = Offset(x, baseY - size.height * 0.12f),
-                        strokeWidth = stroke * 0.72f,
-                    )
-                    drawCircle(
-                        color = palette.accent.copy(alpha = 0.92f),
-                        radius = stroke * 1.15f,
-                        center = Offset(x, baseY - size.height * 0.12f),
-                    )
-                }
-
-                // Book-spine cue.
-                drawLine(
-                    color = palette.accent.copy(alpha = 0.50f),
-                    start = Offset(size.width * 0.105f, size.height * 0.06f),
-                    end = Offset(size.width * 0.105f, size.height * 0.94f),
-                    strokeWidth = stroke * 0.86f,
-                )
-            }
-
+        Box(
+            modifier = Modifier.fillMaxSize().padding(if (largeCover) 16.dp else 10.dp),
+            contentAlignment = Alignment.Center,
+        ) {
             Text(
                 text = title,
-                color = palette.foreground,
+                color = glassContent(),
                 fontSize = titleSize,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
                 lineHeight = titleSize * 1.08f,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .padding(
-                        start = if (largeCover) 16.dp else 8.dp,
-                        end = if (largeCover) 16.dp else 8.dp,
-                        bottom = height * 0.08f,
-                    ),
             )
         }
     }
@@ -541,7 +351,7 @@ private fun HadithCollectionCard(
             Spacer(Modifier.height(IslamicSpacing.Small))
             Text(
                 text = stringResource(collection.titleRes),
-                color = HadithIvory,
+                color = glassContent(),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
@@ -552,7 +362,7 @@ private fun HadithCollectionCard(
             Spacer(Modifier.height(IslamicSpacing.XXSmall))
             Text(
                 text = stringResource(R.string.hadith_grid_count, collection.hadithCount),
-                color = HadithGold.copy(alpha = 0.92f),
+                color = glassAccent().copy(alpha = 0.92f),
                 fontSize = 10.sp,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
@@ -660,88 +470,85 @@ private fun HadithBookIndexOrPages(
     actions: HadithBookActions,
     modifier: Modifier = Modifier,
 ) {
-    HadithLibraryTheme {
-        LazyColumn(
-            modifier = modifier
-                .fillMaxSize()
-                .background(HadithLibraryBackground),
-            contentPadding = PaddingValues(bottom = IslamicSpacing.Large),
-        ) {
-            item(key = "book-header") { HadithBookHeader(collection) }
-            item(key = "search") {
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = IslamicSpacing.PageHorizontal, vertical = IslamicSpacing.Compact),
-                    shape = RoundedCornerShape(18.dp),
-                    color = HadithLibrarySurfaceRaised,
-                    border = BorderStroke(1.dp, HadithGold.copy(alpha = 0.32f)),
-                ) {
-                    DigitNormalizedOutlinedTextField(
-                        value = state.query,
-                        onValueChange = actions.onQueryChanged,
-                        label = { Text(stringResource(R.string.hadith_search_hint)) },
-                        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-            }
-
-            if (state.query.isBlank() && state.chapter == null) {
-                state.daily?.let { hadith ->
-                    item(key = "daily") {
-                        DailyHadithCard(
-                            hadith = hadith,
-                            bookmarked = hadith.id in state.bookmarkedIds,
-                            onToggleBookmark = { actions.onToggleBookmark(hadith.id) },
-                            onCopied = actions.onCopied,
-                        )
-                    }
-                }
-                item(key = "index-label") {
-                    Text(
-                        text = stringResource(R.string.hadith_book_index),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = HadithGold,
-                        modifier = Modifier.padding(
-                            horizontal = IslamicSpacing.PageHorizontal,
-                            vertical = IslamicSpacing.Medium,
-                        ),
-                    )
-                }
-                itemsIndexed(
-                    items = state.chapters,
-                    key = { _, item -> item.title },
-                ) { index, item ->
-                    HadithChapterRow(
-                        number = index + 1,
-                        chapter = item,
-                        onClick = { actions.onOpenChapter(item) },
-                    )
-                }
-                item(key = "source-notice") { HadithSourceNotice() }
-            } else {
-                item(key = "results-label") {
-                    Text(
-                        text = if (state.query.isBlank()) state.chapter.orEmpty() else stringResource(R.string.hadith_search_hint),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = HadithGold,
-                        modifier = Modifier.padding(
-                            horizontal = IslamicSpacing.PageHorizontal,
-                            vertical = IslamicSpacing.Medium,
-                        ),
-                    )
-                }
-                pagedHadithRows(
-                    state.pagedHadiths,
-                    state.bookmarkedIds,
-                    actions.onToggleBookmark,
-                    actions.onCopied,
+    LazyColumn(
+        modifier = modifier
+            .fillMaxSize(),
+        contentPadding = PaddingValues(bottom = IslamicSpacing.Large),
+    ) {
+        item(key = "book-header") { HadithBookHeader(collection) }
+        item(key = "search") {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = IslamicSpacing.PageHorizontal, vertical = IslamicSpacing.Compact),
+                shape = RoundedCornerShape(LiquidGlassTokens.SmallRadius),
+                color = liquidGlassSurfaceFill(),
+                border = BorderStroke(1.dp, glassBorder()),
+            ) {
+                DigitNormalizedOutlinedTextField(
+                    value = state.query,
+                    onValueChange = actions.onQueryChanged,
+                    label = { Text(stringResource(R.string.hadith_search_hint)) },
+                    leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
+        }
+
+        if (state.query.isBlank() && state.chapter == null) {
+            state.daily?.let { hadith ->
+                item(key = "daily") {
+                    DailyHadithCard(
+                        hadith = hadith,
+                        bookmarked = hadith.id in state.bookmarkedIds,
+                        onToggleBookmark = { actions.onToggleBookmark(hadith.id) },
+                        onCopied = actions.onCopied,
+                    )
+                }
+            }
+            item(key = "index-label") {
+                Text(
+                    text = stringResource(R.string.hadith_book_index),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = glassAccent(),
+                    modifier = Modifier.padding(
+                        horizontal = IslamicSpacing.PageHorizontal,
+                        vertical = IslamicSpacing.Medium,
+                    ),
+                )
+            }
+            itemsIndexed(
+                items = state.chapters,
+                key = { _, item -> item.title },
+            ) { index, item ->
+                HadithChapterRow(
+                    number = index + 1,
+                    chapter = item,
+                    onClick = { actions.onOpenChapter(item) },
+                )
+            }
+            item(key = "source-notice") { HadithSourceNotice() }
+        } else {
+            item(key = "results-label") {
+                Text(
+                    text = if (state.query.isBlank()) state.chapter.orEmpty() else stringResource(R.string.hadith_search_hint),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = glassAccent(),
+                    modifier = Modifier.padding(
+                        horizontal = IslamicSpacing.PageHorizontal,
+                        vertical = IslamicSpacing.Medium,
+                    ),
+                )
+            }
+            pagedHadithRows(
+                state.pagedHadiths,
+                state.bookmarkedIds,
+                actions.onToggleBookmark,
+                actions.onCopied,
+            )
         }
     }
 }
@@ -765,7 +572,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.pagedHadithRows(
             )
             HorizontalDivider(
                 modifier = Modifier.padding(horizontal = IslamicSpacing.PageHorizontal),
-                color = HadithGold.copy(alpha = 0.14f),
+                color = glassAccent().copy(alpha = 0.14f),
             )
         }
     }
@@ -783,19 +590,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.pagedHadithRows(
 
 @Composable
 private fun HadithBookHeader(collection: HadithCollection) {
-    val palette = collection.coverPalette()
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(
-                        palette.background.copy(alpha = 0.96f),
-                        HadithLibraryBackground,
-                    ),
-                ),
-            )
             .padding(
                 start = IslamicSpacing.PageHorizontal,
                 end = IslamicSpacing.PageHorizontal,
@@ -816,7 +613,7 @@ private fun HadithBookHeader(collection: HadithCollection) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(collection.titleRes),
-                    color = HadithIvory,
+                    color = glassContent(),
                     fontSize = 26.sp,
                     lineHeight = 31.sp,
                     fontWeight = FontWeight.Bold,
@@ -825,7 +622,7 @@ private fun HadithBookHeader(collection: HadithCollection) {
                 Text(
                     text = stringResource(collection.descriptionRes),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = HadithIvory.copy(alpha = 0.84f),
+                    color = glassMutedContent(),
                     maxLines = 5,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -864,9 +661,9 @@ private fun HadithStatCard(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(14.dp),
-        color = HadithLibrarySurface.copy(alpha = 0.86f),
-        border = BorderStroke(1.dp, HadithGold.copy(alpha = 0.26f)),
+        shape = RoundedCornerShape(LiquidGlassTokens.SmallRadius),
+        color = liquidGlassSurfaceFill(),
+        border = BorderStroke(1.dp, glassBorder()),
     ) {
         Column(
             modifier = Modifier.padding(horizontal = IslamicSpacing.Small, vertical = IslamicSpacing.Compact),
@@ -874,7 +671,7 @@ private fun HadithStatCard(
         ) {
             Text(
                 text = value,
-                color = HadithGold,
+                color = glassAccent(),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -882,7 +679,7 @@ private fun HadithStatCard(
             Spacer(Modifier.height(IslamicSpacing.XXSmall))
             Text(
                 text = label,
-                color = HadithIvory.copy(alpha = 0.76f),
+                color = glassMutedContent(),
                 style = MaterialTheme.typography.labelSmall,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
@@ -914,9 +711,9 @@ private fun HadithChapterRow(
             .fillMaxWidth()
             .padding(horizontal = IslamicSpacing.PageHorizontal, vertical = IslamicSpacing.XSmall)
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(16.dp),
-        color = HadithLibrarySurface.copy(alpha = 0.92f),
-        border = BorderStroke(1.dp, HadithGold.copy(alpha = 0.22f)),
+        shape = RoundedCornerShape(LiquidGlassTokens.LargeRadius),
+        color = liquidGlassSurfaceFill(),
+        border = BorderStroke(1.dp, glassBorder()),
     ) {
         Row(
             modifier = Modifier.padding(horizontal = IslamicSpacing.Compact, vertical = IslamicSpacing.Compact),
@@ -924,14 +721,14 @@ private fun HadithChapterRow(
         ) {
             Surface(
                 shape = RoundedCornerShape(50),
-                color = HadithGold,
+                color = glassAccent(),
                 modifier = Modifier.size(36.dp),
-                shadowElevation = 3.dp,
+                shadowElevation = 0.dp,
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Text(
                         text = number.toString(),
-                        color = HadithLibraryBackground,
+                        color = glassOnAccent(),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                     )
@@ -943,7 +740,7 @@ private fun HadithChapterRow(
                     text = displayTitle,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = HadithIvory,
+                    color = glassContent(),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -951,13 +748,13 @@ private fun HadithChapterRow(
                 Text(
                     text = stringResource(R.string.hadith_chapter_summary, chapter.hadithCount, range),
                     style = MaterialTheme.typography.bodySmall,
-                    color = HadithIvory.copy(alpha = 0.66f),
+                    color = glassMutedContent(),
                 )
             }
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                 contentDescription = null,
-                tint = HadithGold.copy(alpha = 0.90f),
+                tint = glassAccent().copy(alpha = 0.90f),
             )
         }
     }
@@ -1022,6 +819,15 @@ private fun HadithTimeDropdown(
         androidx.compose.material3.DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
+            modifier = Modifier.border(
+                1.dp,
+                glassBorder(),
+                RoundedCornerShape(LiquidGlassTokens.SmallRadius),
+            ),
+            containerColor = liquidGlassPopupFill(),
+            tonalElevation = 0.dp,
+            shadowElevation = 0.dp,
+            shape = RoundedCornerShape(LiquidGlassTokens.SmallRadius),
         ) {
             options.forEach { minutes ->
                 androidx.compose.material3.DropdownMenuItem(
@@ -1036,8 +842,9 @@ private fun HadithTimeDropdown(
 @Composable
 private fun HadithNotificationPreview(hadith: Hadith?, timeMinutes: Int, enabled: Boolean, use24h: Boolean) {
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(LiquidGlassTokens.LargeRadius),
         color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        border = BorderStroke(1.dp, glassBorder()),
         modifier = Modifier.fillMaxWidth().padding(vertical = IslamicSpacing.Compact).alpha(if (enabled) 1f else 0.45f),
     ) {
         Row(
@@ -1068,18 +875,14 @@ private fun DailyHadithCard(hadith: Hadith, bookmarked: Boolean, onToggleBookmar
             horizontal = IslamicSpacing.PageHorizontal,
             vertical = IslamicSpacing.Compact,
         ),
-        containerColor = HadithLibrarySurfaceRaised,
+        containerColor = liquidGlassSurfaceFill(),
     ) {
         Box {
-            IslamicDecorationCorners(
-                tint = MaterialTheme.colorScheme.tertiary,
-                compact = true,
-            )
             Column {
                 Text(
                     text = stringResource(R.string.hadith_of_the_day),
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    color = glassContent(),
                 )
                 Spacer(Modifier.height(IslamicSpacing.Compact))
                 HadithBody(hadith, bookmarked, onToggleBookmark, onCopied)
@@ -1125,11 +928,15 @@ private fun HadithBody(
     }
     Spacer(Modifier.height(IslamicSpacing.Compact))
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Surface(shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.secondaryContainer) {
+        Surface(
+            shape = MaterialTheme.shapes.small,
+            color = glassSelectedSurface(),
+            border = BorderStroke(1.dp, glassBorder()),
+        ) {
             Text(
                 hadith.grade,
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                color = glassSelectedContent(),
                 modifier = Modifier.padding(horizontal = IslamicSpacing.Small, vertical = IslamicSpacing.XXSmall),
             )
         }

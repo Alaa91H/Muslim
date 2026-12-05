@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">A végére</string>
     <string name="quran_range_whole_surah">Egész szúra</string>
     <string name="quran_range_whole_surah_short">Surah</string>
-    <string name="quran_reader_theme">Olvasási téma</string>
     <string name="quran_recitation_notif_pause">Szünet</string>
     <string name="quran_recitation_notif_paused">Szüneteltetve</string>
     <string name="quran_recitation_notif_play">Játssz</string>

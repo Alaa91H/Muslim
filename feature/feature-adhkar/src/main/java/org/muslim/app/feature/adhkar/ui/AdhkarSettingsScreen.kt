@@ -40,7 +40,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -67,6 +66,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.core.common.lang.AppLanguage
 import org.muslim.app.core.designsystem.IslamicSpacing
+import org.muslim.app.core.ui.theme.GlassExposedDropdownMenu
 import org.muslim.app.core.ui.theme.IslamicCard
 import org.muslim.app.core.ui.theme.IslamicPrimaryButton
 import org.muslim.app.core.ui.theme.IslamicSecondaryButton
@@ -74,6 +74,9 @@ import org.muslim.app.core.ui.theme.MuslimExpandableSection
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimSectionHeader
 import org.muslim.app.core.ui.theme.MuslimSettingsItem
+import org.muslim.app.core.ui.theme.MuslimSplitButton
+import org.muslim.app.core.ui.theme.MuslimSplitButtonOption
+import org.muslim.app.core.ui.theme.MuslimToggleSplitButton
 import org.muslim.app.core.ui.theme.MuslimTopBar
 import org.muslim.app.feature.adhkar.R
 import org.muslim.app.feature.adhkar.data.AdhkarSpeechVoiceOption
@@ -694,80 +697,52 @@ private fun SpeechVoiceDropdown(
     currentVoiceName: String?,
     onSelected: (String?) -> Unit,
 ) {
-    var expanded by remember { mutableStateOf(false) }
     val defaultLabel = stringResource(R.string.adhkar_speech_voice_default)
     val currentVoice = voices.firstOrNull { it.name == currentVoiceName }
     val currentLabel = currentVoice?.label ?: defaultLabel
-
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
-        OutlinedTextField(
-            value = currentLabel,
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(stringResource(R.string.adhkar_speech_voice)) },
-            supportingText = if (currentVoice != null) {
-                {
-                    Text(
-                        text = if (currentVoice.requiresNetwork) {
-                            stringResource(R.string.adhkar_speech_voice_network)
-                        } else {
-                            stringResource(R.string.adhkar_speech_voice_local)
-                        },
-                    )
-                }
-            } else {
-                null
-            },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
-        )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            DropdownMenuItem(
-                text = {
-                    Column {
-                        Text(defaultLabel)
-                        Text(
-                            text = stringResource(R.string.adhkar_speech_voice_default_desc),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                },
-                onClick = {
-                    expanded = false
-                    onSelected(null)
-                },
-            )
-            voices.forEach { voice ->
-                DropdownMenuItem(
-                    text = {
-                        Column {
-                            Text(
-                                text = voice.label,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                text = if (voice.requiresNetwork) {
-                                    stringResource(R.string.adhkar_speech_voice_network)
-                                } else {
-                                    stringResource(R.string.adhkar_speech_voice_local)
-                                },
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    },
-                    onClick = {
-                        expanded = false
-                        onSelected(voice.name)
-                    },
-                )
-            }
+    val supporting = currentVoice?.let { voice ->
+        if (voice.requiresNetwork) {
+            stringResource(R.string.adhkar_speech_voice_network)
+        } else {
+            stringResource(R.string.adhkar_speech_voice_local)
         }
     }
+
+    MuslimSplitButton(
+        title = stringResource(R.string.adhkar_speech_voice),
+        value = currentLabel,
+        supportingText = supporting,
+        menuOptions = buildList {
+            add(
+                MuslimSplitButtonOption(
+                    id = "default",
+                    label = defaultLabel,
+                    selected = currentVoiceName == null,
+                    onClick = { onSelected(null) },
+                ),
+            )
+            voices.forEach { voice ->
+                val suffix = if (voice.requiresNetwork) {
+                    stringResource(R.string.adhkar_speech_voice_network)
+                } else {
+                    stringResource(R.string.adhkar_speech_voice_local)
+                }
+                add(
+                    MuslimSplitButtonOption(
+                        id = voice.name,
+                        label = voice.label + " · " + suffix,
+                        selected = currentVoiceName == voice.name,
+                        onClick = { onSelected(voice.name) },
+                    ),
+                )
+            }
+        },
+        menuContentDescription = stringResource(
+            org.muslim.app.core.ui.R.string.muslim_option_choose,
+        ),
+        openMenuOnPrimaryClick = true,
+        onPrimaryClick = {},
+    )
 }
 
 @Composable
@@ -811,15 +786,11 @@ private fun SwitchRow(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
 ) {
-    MuslimSettingsItem(
+    MuslimToggleSplitButton(
         title = label,
-        onClick = { onCheckedChange(!checked) },
-        trailing = {
-            Switch(
-                checked = checked,
-                onCheckedChange = onCheckedChange,
-            )
-        },
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        modifier = Modifier.padding(vertical = IslamicSpacing.XSmall),
     )
 }
 
@@ -841,30 +812,25 @@ private fun OutlinedButtonFill(content: @Composable () -> Unit) {
     ) { content() }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DurationDropdown(current: Int, onSelected: (Int) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
-        OutlinedTextField(
-            value = stringResource(R.string.adhkar_overlay_duration_value, current),
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(stringResource(R.string.adhkar_overlay_duration)) },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
-        )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            DURATION_OPTIONS.forEach { seconds ->
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.adhkar_overlay_duration_value, seconds)) },
-                    onClick = { expanded = false; onSelected(seconds) },
-                )
-            }
-        }
-    }
+    MuslimSplitButton(
+        title = stringResource(R.string.adhkar_overlay_duration),
+        value = stringResource(R.string.adhkar_overlay_duration_value, current),
+        menuOptions = DURATION_OPTIONS.map { seconds ->
+            MuslimSplitButtonOption(
+                id = seconds.toString(),
+                label = stringResource(R.string.adhkar_overlay_duration_value, seconds),
+                selected = current == seconds,
+                onClick = { onSelected(seconds) },
+            )
+        },
+        menuContentDescription = stringResource(
+            org.muslim.app.core.ui.R.string.muslim_option_choose,
+        ),
+        openMenuOnPrimaryClick = true,
+        onPrimaryClick = {},
+    )
 }
 
 /** One daily reminder slot: toggle + hour/minute pickers. */
@@ -1000,7 +966,7 @@ private fun TimeDropdown(options: List<String>, value: String, onSelected: (Stri
                 .width(88.dp)
                 .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
         )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        GlassExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             options.forEach { option ->
                 DropdownMenuItem(
                     text = { Text(option) },
@@ -1011,100 +977,101 @@ private fun TimeDropdown(options: List<String>, value: String, onSelected: (Stri
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun IntervalDropdown(current: Int, onSelected: (Int) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
-        OutlinedTextField(
-            value = stringResource(R.string.adhkar_periodic_interval_value, current),
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(stringResource(R.string.adhkar_periodic_interval)) },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
-        )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            INTERVAL_OPTIONS.forEach { minutes ->
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.adhkar_periodic_interval_value, minutes)) },
-                    onClick = { expanded = false; onSelected(minutes) },
-                )
-            }
-        }
-    }
+    MuslimSplitButton(
+        title = stringResource(R.string.adhkar_periodic_interval),
+        value = stringResource(R.string.adhkar_periodic_interval_value, current),
+        menuOptions = INTERVAL_OPTIONS.map { minutes ->
+            MuslimSplitButtonOption(
+                id = minutes.toString(),
+                label = stringResource(R.string.adhkar_periodic_interval_value, minutes),
+                selected = current == minutes,
+                onClick = { onSelected(minutes) },
+            )
+        },
+        menuContentDescription = stringResource(
+            org.muslim.app.core.ui.R.string.muslim_option_choose,
+        ),
+        openMenuOnPrimaryClick = true,
+        onPrimaryClick = {},
+    )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CategoryDropdown(current: String?, onSelected: (String?) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
     val currentLabel = current
         ?.let { id -> DhikrCategory.fromId(id).let { stringResource(it.titleRes) } }
         ?: stringResource(R.string.adhkar_periodic_category_random)
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
-        OutlinedTextField(
-            value = currentLabel,
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(stringResource(R.string.adhkar_periodic_category)) },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
-        )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.adhkar_periodic_category_random)) },
-                onClick = { expanded = false; onSelected(null) },
+    MuslimSplitButton(
+        title = stringResource(R.string.adhkar_periodic_category),
+        value = currentLabel,
+        menuOptions = buildList {
+            add(
+                MuslimSplitButtonOption(
+                    id = "random",
+                    label = stringResource(R.string.adhkar_periodic_category_random),
+                    selected = current == null,
+                    onClick = { onSelected(null) },
+                ),
             )
             DhikrCategory.entries.forEach { category ->
-                DropdownMenuItem(
-                    text = { Text(stringResource(category.titleRes)) },
-                    onClick = { expanded = false; onSelected(category.id) },
+                add(
+                    MuslimSplitButtonOption(
+                        id = category.id,
+                        label = stringResource(category.titleRes),
+                        selected = current == category.id,
+                        onClick = { onSelected(category.id) },
+                    ),
                 )
             }
-        }
-    }
+        },
+        menuContentDescription = stringResource(
+            org.muslim.app.core.ui.R.string.muslim_option_choose,
+        ),
+        openMenuOnPrimaryClick = true,
+        onPrimaryClick = {},
+    )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DhikrDropdown(
     allAdhkar: List<Dhikr>,
     current: Long?,
     onSelected: (Long?) -> Unit,
 ) {
-    var expanded by remember { mutableStateOf(false) }
     val currentLabel = allAdhkar.firstOrNull { it.id == current }
         ?.let { dhikr -> dhikr.arabic }
         ?: stringResource(R.string.adhkar_periodic_dhikr_random)
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
-        OutlinedTextField(
-            value = currentLabel,
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(stringResource(R.string.adhkar_periodic_dhikr)) },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
-        )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.adhkar_periodic_dhikr_random)) },
-                onClick = { expanded = false; onSelected(null) },
+    MuslimSplitButton(
+        title = stringResource(R.string.adhkar_periodic_dhikr),
+        value = currentLabel,
+        menuOptions = buildList {
+            add(
+                MuslimSplitButtonOption(
+                    id = "random",
+                    label = stringResource(R.string.adhkar_periodic_dhikr_random),
+                    selected = current == null,
+                    onClick = { onSelected(null) },
+                ),
             )
             allAdhkar.forEach { dhikr ->
-                DropdownMenuItem(
-                    text = { Text(dhikr.arabic, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                    onClick = { expanded = false; onSelected(dhikr.id) },
+                add(
+                    MuslimSplitButtonOption(
+                        id = dhikr.id.toString(),
+                        label = dhikr.arabic,
+                        selected = current == dhikr.id,
+                        onClick = { onSelected(dhikr.id) },
+                    ),
                 )
             }
-        }
-    }
+        },
+        menuContentDescription = stringResource(
+            org.muslim.app.core.ui.R.string.muslim_option_choose,
+        ),
+        openMenuOnPrimaryClick = true,
+        onPrimaryClick = {},
+    )
 }
 
 @Composable

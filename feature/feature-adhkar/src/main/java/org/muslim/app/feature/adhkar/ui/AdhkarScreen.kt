@@ -58,9 +58,11 @@ import org.muslim.app.core.common.lang.AppLanguage
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.core.ui.accessibility.LocalAccessibilityVisuals
 import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.liquidGlassSurfaceFill
 import org.muslim.app.core.ui.theme.IslamicPrimaryButton
 import org.muslim.app.core.ui.theme.IslamicSecondaryButton
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
 import org.muslim.app.core.ui.theme.MuslimEmptyState
 import org.muslim.app.core.ui.theme.MuslimFilterBar
 import org.muslim.app.core.ui.theme.MuslimFilterOption
@@ -206,10 +208,6 @@ private fun AdhkarLibraryBody(
         ReminderMasterSwitch(
             enabled = snapshot.morningEveningReminderEnabled,
             onEnabledChanged = viewModel::setMorningEveningReminderEnabled,
-        )
-        IslamicDecorationDivider(
-            tint = MaterialTheme.colorScheme.tertiary,
-            modifier = Modifier.padding(horizontal = IslamicSpacing.Large),
         )
         Spacer(Modifier.height(IslamicSpacing.Small))
         AdhkarList(
@@ -584,9 +582,9 @@ private fun DhikrCard(
             .fillMaxWidth()
             .padding(horizontal = IslamicSpacing.Medium, vertical = IslamicSpacing.Small),
         containerColor = if (complete) {
-            MaterialTheme.colorScheme.secondaryContainer
+            glassSelectedSurface()
         } else {
-            MaterialTheme.colorScheme.surfaceContainerLow
+            liquidGlassSurfaceFill()
         },
     ) {
         Column {
@@ -644,12 +642,12 @@ private fun DhikrMetadata(dhikr: Dhikr) {
     ) {
         Surface(
             shape = MaterialTheme.shapes.small,
-            color = MaterialTheme.colorScheme.secondaryContainer,
+            color = glassSelectedSurface(),
         ) {
             Text(
                 text = dhikr.source,
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                color = glassSelectedContent(),
                 modifier = Modifier.padding(horizontal = IslamicSpacing.Small, vertical = IslamicSpacing.XSmall),
             )
         }

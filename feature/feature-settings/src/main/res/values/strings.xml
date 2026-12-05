@@ -8,52 +8,11 @@
     <string name="settings_search_empty" tools:ignore="MissingTranslation">لا توجد إعدادات مطابقة</string>
     <string name="settings_back">رجوع</string>
 
-    <string name="settings_section_appearance">المظهر</string>
-    <string name="settings_theme_mode">نمط العرض</string>
-    <string name="settings_theme_system">حسب النظام</string>
-    <string name="settings_theme_light">فاتح</string>
-    <string name="settings_theme_dark">داكن</string>
-    <string name="settings_amoled_black" tools:ignore="MissingTranslation">أسود AMOLED نقي</string>
-    <string name="settings_amoled_black_desc" tools:ignore="MissingTranslation">يجعل خلفيات وأسطح الوضع الداكن سوداء حقيقية (#000000) لتناسب شاشات OLED/AMOLED مع الحفاظ على ألوان الواجهة.</string>
-    <string name="settings_dynamic_color">ألوان ديناميكية</string>
-    <string name="settings_dynamic_color_desc">استخدام ألوان خلفية جهازك (Material You) على أندرويد 12 فأحدث</string>
-    <string name="settings_color_palette">لوحة الألوان</string>
-    <string name="settings_palette_classic">كلاسيكي إسلامي</string>
-    <string name="settings_palette_emerald">زمردي</string>
-    <string name="settings_palette_midnight">ليلي</string>
-    <string name="settings_palette_sand">رملي</string>
-    <string name="settings_palette_royal_blue" tools:ignore="MissingTranslation">أزرق ملكي</string>
-    <string name="settings_palette_turquoise" tools:ignore="MissingTranslation">فيروزي</string>
-    <string name="settings_palette_olive" tools:ignore="MissingTranslation">زيتي</string>
-    <string name="settings_palette_burgundy" tools:ignore="MissingTranslation">عنابي</string>
-    <string name="settings_palette_amethyst" tools:ignore="MissingTranslation">جمشت</string>
-    <string name="settings_palette_copper" tools:ignore="MissingTranslation">نحاسي</string>
-    <string name="settings_palette_slate" tools:ignore="MissingTranslation">أردوازي</string>
-    <string name="settings_palette_sepia" tools:ignore="MissingTranslation">سيبيا</string>
-    <string name="settings_color_palette_desc" tools:ignore="MissingTranslation">اختر هوية لونية متكاملة؛ لكل لوحة نسختان متناسقتان للوضعين الفاتح والداكن.</string>
-    <string name="settings_appearance_preview" tools:ignore="MissingTranslation">معاينة المظهر</string>
-    <string name="settings_dynamic_color_unavailable" tools:ignore="MissingTranslation">الألوان الديناميكية تتطلب أندرويد 12 أو أحدث؛ ستُستخدم لوحة الألوان المختارة بدلاً منها.</string>
-    <string name="settings_card_corners">نعومة زوايا البطاقات</string>
-    <string name="settings_corners_compact">مضغوطة</string>
-    <string name="settings_corners_soft">ناعمة</string>
-    <string name="settings_corners_rounded">دائرية</string>
-    <string name="settings_ornament">الزخرفة الإسلامية</string>
-    <string name="settings_ornament_geometry">هندسية</string>
-    <string name="settings_ornament_arabesque">أرابيسك</string>
-    <string name="settings_ornament_stars">نجوم</string>
-    <string name="settings_ornament_andalusian" tools:ignore="MissingTranslation">أندلسية</string>
-    <string name="settings_ornament_mashrabiya" tools:ignore="MissingTranslation">مشربية</string>
-    <string name="settings_ornament_ottoman" tools:ignore="MissingTranslation">عثمانية</string>
-    <string name="settings_ornament_mushaf" tools:ignore="MissingTranslation">مصحف</string>
-    <string name="settings_ornament_royal" tools:ignore="MissingTranslation">ملكية</string>
-    <string name="settings_ornament_minimal">بسيطة</string>
-    <string name="settings_ornament_intensity" tools:ignore="MissingTranslation">كثافة الزخرفة</string>
-    <string name="settings_ornament_intensity_off" tools:ignore="MissingTranslation">إيقاف</string>
-    <string name="settings_ornament_intensity_subtle" tools:ignore="MissingTranslation">خفيفة</string>
-    <string name="settings_ornament_intensity_balanced" tools:ignore="MissingTranslation">متوازنة</string>
-    <string name="settings_ornament_intensity_rich" tools:ignore="MissingTranslation">غنية</string>
     <string name="settings_reduce_animations">تقليل الحركات</string>
     <string name="settings_reduce_animations_desc">إيقاف الحركات غير الضرورية لتفضيلات إتاحة الوصول</string>
+    <string name="settings_more_options" tools:ignore="MissingTranslation">خيارات إضافية</string>
+    <string name="settings_toggle_on" tools:ignore="MissingTranslation">مفعّل</string>
+    <string name="settings_toggle_off" tools:ignore="MissingTranslation">متوقف</string>
 
     <string name="settings_section_start">الشاشة الافتتاحية</string>
     <string name="settings_start_home">أوقات الصلاة</string>
@@ -345,4 +304,67 @@
     <string name="smart_devices_home_privacy" tools:ignore="MissingTranslation">لا يُرسل افتراضياً شيء. عند التفعيل يرسل التطبيق اسم الصلاة ووقت الحدث فقط؛ لا يرسل الموقع أو الصوت أو إعدادات التطبيق. الرمز يُحفظ محلياً بمفتاح Android Keystore.</string>
     <string name="smart_devices_home_https_hint" tools:ignore="MissingTranslation">يجب أن يكون العنوان HTTPS كاملاً وتتولى خدمتك التحقق من الرمز وتنفيذ التشغيل المنزلي.</string>
     <string name="smart_devices_back" tools:ignore="MissingTranslation">رجوع</string>
+    <!-- Appearance studio: one Liquid Glass language, three brightness modes, curated palettes. -->
+    <string name="appearance_title">المظهر والزجاج</string>
+    <string name="appearance_back">رجوع</string>
+    <string name="appearance_intro">اختر وضع الإضاءة ولون الزجاج ولون التميّز. كل اختيار يُحفظ ويُطبّق على التطبيق كله فوراً، مع بقاء أسطح Liquid Glass ونِسَبها نفسها.</string>
+    <string name="appearance_preview_title">معاينة حيّة</string>
+    <string name="appearance_preview_desc">هذه بطاقة مصغّرة تُظهر الخلفية والزجاج والاختيار والزر بلون التميّز الحالي.</string>
+    <string name="appearance_preview_hero">إسلام</string>
+    <string name="appearance_preview_supporting">هدوء، وضوح، واتساق في كل شاشة.</string>
+    <string name="appearance_preview_today">اليوم</string>
+    <string name="appearance_preview_next">القادمة</string>
+    <string name="appearance_preview_selected">محدد</string>
+    <string name="appearance_preview_unselected">عادي</string>
+    <string name="appearance_preview_action">إجراء أساسي</string>
+    <string name="appearance_preview_time_today">12:45</string>
+    <string name="appearance_preview_time_next">18:20</string>
+    <string name="appearance_preview_sample">نص</string>
+    <string name="appearance_autosave">يُحفظ تلقائياً ويُطبّق فوراً</string>
+    <string name="appearance_mode_title">وضع الإضاءة</string>
+    <string name="appearance_mode_desc">داكن هو الوضع الافتراضي. الفاتح يقلب النص والأسطح، وAMOLED يستخدم أسوداً نقياً لتوفير طاقة الشاشة.</string>
+    <string name="appearance_mode_light">فاتح</string>
+    <string name="appearance_mode_dark">داكن</string>
+    <string name="appearance_mode_amoled">AMOLED</string>
+    <string name="appearance_glass_title">لون الزجاج</string>
+    <string name="appearance_glass_desc">تلوين خفيف للأسطح والحدود والفاصل والاختيار. كل لون يُعرض فوق خلفية الوضع الحالي كما سيظهر فعلاً.</string>
+    <string name="appearance_tint_neutral">محايد</string>
+    <string name="appearance_tint_sea_glass">زجاج بحري</string>
+    <string name="appearance_tint_sapphire">ياقوتي</string>
+    <string name="appearance_tint_amethyst">جمشت</string>
+    <string name="appearance_tint_rose">وردي</string>
+    <string name="appearance_tint_amber">عنبري</string>
+    <string name="appearance_tint_graphite">جرافيت</string>
+    <string name="appearance_tint_ice">جليدي</string>
+    <string name="appearance_glass_calm" tools:ignore="MissingTranslation">زجاج هادئ</string>
+    <string name="appearance_glass_vivid" tools:ignore="MissingTranslation">ألوان زجاج فاقعة</string>
+    <string name="appearance_tint_scarlet" tools:ignore="MissingTranslation">قرمزي</string>
+    <string name="appearance_tint_tangerine" tools:ignore="MissingTranslation">برتقالي</string>
+    <string name="appearance_tint_saffron" tools:ignore="MissingTranslation">ذهبي</string>
+    <string name="appearance_tint_lemon" tools:ignore="MissingTranslation">ليموني</string>
+    <string name="appearance_tint_lime" tools:ignore="MissingTranslation">ليمي</string>
+    <string name="appearance_tint_emerald" tools:ignore="MissingTranslation">زمردي</string>
+    <string name="appearance_tint_jade" tools:ignore="MissingTranslation">يشم</string>
+    <string name="appearance_tint_teal" tools:ignore="MissingTranslation">أزرق مخضر</string>
+    <string name="appearance_tint_cyan" tools:ignore="MissingTranslation">سماوي فاتح</string>
+    <string name="appearance_tint_azure" tools:ignore="MissingTranslation">أزرق سماوي</string>
+    <string name="appearance_tint_cobalt" tools:ignore="MissingTranslation">أزرق كوبالت</string>
+    <string name="appearance_tint_indigo" tools:ignore="MissingTranslation">نيلي</string>
+    <string name="appearance_tint_violet" tools:ignore="MissingTranslation">بنفسجي</string>
+    <string name="appearance_tint_purple" tools:ignore="MissingTranslation">أرجواني</string>
+    <string name="appearance_tint_magenta" tools:ignore="MissingTranslation">ماجنتا</string>
+    <string name="appearance_tint_pink" tools:ignore="MissingTranslation">وردي فاقع</string>
+    <string name="appearance_accent_title">لون التميّز</string>
+    <string name="appearance_accent_desc">يستخدمه الإجراء الأساسي والاختيار والروابط والمؤشرات المهمة. لوحة متناسقة مع الوضع والزجاج الحاليين.</string>
+    <string name="appearance_accent_mint">نعناعي</string>
+    <string name="appearance_accent_turquoise">تركوازي</string>
+    <string name="appearance_accent_sky">سماوي</string>
+    <string name="appearance_accent_indigo">نيلي</string>
+    <string name="appearance_accent_violet">بنفسجي</string>
+    <string name="appearance_accent_rose">وردي</string>
+    <string name="appearance_accent_amber">عنبري</string>
+    <string name="appearance_accent_coral">مرجاني</string>
+    <string name="appearance_reset">إعادة التعيين</string>
+    <string name="appearance_reset_desc">يعيد الوضع الداكن، الزجاج المحايد، واللون النعناعي الافتراضي. لا يمسّ بياناتك أو إعدادات الوصول.</string>
+    <string name="appearance_summary">الوضع، لون الزجاج، ولون التميّز</string>
 </resources>

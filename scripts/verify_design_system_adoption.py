@@ -9,6 +9,9 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 LAYOUT = ROOT / "core/core-ui/src/main/java/org/muslim/app/core/ui/theme/IslamicAppLayout.kt"
 THEME = ROOT / "core/core-ui/src/main/java/org/muslim/app/core/ui/theme/Theme.kt"
+THEME_MODEL = ROOT / "core/core-common/src/main/java/org/muslim/app/core/common/design/MuslimTheme.kt"
+GLASS = ROOT / "core/core-ui/src/main/java/org/muslim/app/core/ui/theme/LiquidGlass.kt"
+SPEC = ROOT / "core/core-common/src/main/java/org/muslim/app/core/common/design/LiquidGlassSpec.kt"
 COMPONENTS = ROOT / "core/core-ui/src/main/java/org/muslim/app/core/ui/theme/IslamicComponents.kt"
 SCREEN_V2 = ROOT / "core/core-ui/src/main/java/org/muslim/app/core/ui/theme/MuslimScreenV2.kt"
 CONTENT_V2 = ROOT / "core/core-ui/src/main/java/org/muslim/app/core/ui/theme/MuslimContentV2.kt"
@@ -35,7 +38,6 @@ PERMISSIONS_SETTINGS = ROOT / "feature/feature-settings/src/main/java/org/muslim
 ABOUT_SETTINGS = ROOT / "feature/feature-settings/src/main/java/org/muslim/app/feature/settings/AboutScreen.kt"
 PRIVACY_SETTINGS = ROOT / "feature/feature-settings/src/main/java/org/muslim/app/feature/settings/PrivacyScreen.kt"
 SMART_DEVICES_SETTINGS = ROOT / "feature/feature-settings/src/main/java/org/muslim/app/feature/settings/SmartDevicesScreen.kt"
-APPEARANCE_SETTINGS = ROOT / "feature/feature-settings/src/main/java/org/muslim/app/feature/settings/AppearanceSettingsContent.kt"
 QIBLA = ROOT / "feature/feature-qibla/src/main/java/org/muslim/app/feature/qibla/ui/QiblaScreen.kt"
 ADHKAR = ROOT / "feature/feature-adhkar/src/main/java/org/muslim/app/feature/adhkar/ui/AdhkarScreen.kt"
 ADHKAR_SETTINGS = ROOT / "feature/feature-adhkar/src/main/java/org/muslim/app/feature/adhkar/ui/AdhkarSettingsScreen.kt"
@@ -52,6 +54,9 @@ def require(condition: bool, message: str) -> None:
 def main() -> None:
     layout = LAYOUT.read_text(encoding="utf-8")
     theme = THEME.read_text(encoding="utf-8")
+    theme_model = THEME_MODEL.read_text(encoding="utf-8")
+    glass = GLASS.read_text(encoding="utf-8")
+    spec = SPEC.read_text(encoding="utf-8")
     components = COMPONENTS.read_text(encoding="utf-8")
     screen_v2 = SCREEN_V2.read_text(encoding="utf-8")
     content_v2 = CONTENT_V2.read_text(encoding="utf-8")
@@ -82,10 +87,46 @@ def main() -> None:
         "fun MuslimSection",
         "fun MuslimGroup",
         "fun MuslimSettingsItem",
+        "fun MuslimSplitButton",
         "fun MuslimStatusChip",
         "fun MuslimInlineMessage",
     ):
         require(component_name in content_v2, f"UI/UX V2 content primitive missing: {component_name}")
+    require("fun muslimSettingsFieldColor" in content_v2, "opaque settings field helper is required")
+    require("containerColor = fieldColor" in content_v2, "split-button value menu must use the opaque field color")
+    require("settingsFieldArgb" in theme_model, "settings field must be a resolved palette role")
+    require("private fun settingsSurface(" in theme_model, "settings field surface must stay opaque")
+    require("fun glassSettingsFieldColor()" in glass, "settings field must use the semantic palette helper")
+    require("fun GlassAlertDialog" in interaction_v2, "dialogs must use the shared glass dialog wrapper")
+    require(
+        "containerColor = liquidGlassPopupFill()" in interaction_v2,
+        "the shared dialog wrapper must render the opaque popup fill",
+    )
+    require(
+        "fun ExposedDropdownMenuBoxScope.GlassExposedDropdownMenu" in interaction_v2,
+        "exposed dropdown menus must use the shared glass menu wrapper",
+    )
+    raw_exposed_menu_files = [
+        str(path.relative_to(ROOT))
+        for path in ROOT.rglob("*.kt")
+        if path != INTERACTION_V2
+        and re.search(r"(?<![\w.])ExposedDropdownMenu\(", path.read_text(encoding="utf-8", errors="ignore"))
+    ]
+    require(
+        not raw_exposed_menu_files,
+        f"raw ExposedDropdownMenu call sites must use GlassExposedDropdownMenu: {raw_exposed_menu_files}",
+    )
+    require(
+        "modifier.border(1.dp, glassControlBorder(), shape)" in interaction_v2,
+        "glass dialogs must draw the stronger semantic border",
+    )
+    raw_dialog_files = []
+    for path in ROOT.rglob("*.kt"):
+        if "build" in path.parts or path.name == "MuslimInteractionV2.kt":
+            continue
+        if re.search(r"(?<![\w.])AlertDialog\(", path.read_text(encoding="utf-8", errors="ignore")):
+            raw_dialog_files.append(str(path.relative_to(ROOT)))
+    require(not raw_dialog_files, f"raw AlertDialog call sites must use GlassAlertDialog: {raw_dialog_files}")
     for component_name in (
         "fun MuslimProgressHeader",
         "fun MuslimMetric",
@@ -148,8 +189,10 @@ def main() -> None:
         "More hub must use a shared adaptive screen/content shell",
     )
     require(
-        "MuslimSettingsItem" in more_source,
-        "More hub must use the shared V2 settings/navigation row",
+        "LazyVerticalGrid" in more_source
+        and "MoreEntryCard" in more_source
+        and "IslamicCard" in more_source,
+        "More hub must use the shared two-column card grid",
     )
     home = HOME.read_text(encoding="utf-8")
     location = LOCATION.read_text(encoding="utf-8")
@@ -169,7 +212,6 @@ def main() -> None:
     about_settings = ABOUT_SETTINGS.read_text(encoding="utf-8")
     privacy_settings = PRIVACY_SETTINGS.read_text(encoding="utf-8")
     smart_devices_settings = SMART_DEVICES_SETTINGS.read_text(encoding="utf-8")
-    appearance_settings = APPEARANCE_SETTINGS.read_text(encoding="utf-8")
     qibla = QIBLA.read_text(encoding="utf-8")
     adhkar = ADHKAR.read_text(encoding="utf-8")
     adhkar_settings = ADHKAR_SETTINGS.read_text(encoding="utf-8")
@@ -364,18 +406,6 @@ def main() -> None:
         and "IslamicSecondaryButton" in SETTINGS.read_text(encoding="utf-8"),
         "Main settings update actions must use shared primary/secondary actions",
     )
-    require(
-        raw_material_component.search(appearance_settings) is None,
-        "Appearance settings must use shared selectable cards instead of raw Material cards",
-    )
-    require(
-        appearance_settings.count("IslamicSelectableCard") >= 2,
-        "Appearance palette and corner previews must use IslamicSelectableCard",
-    )
-    require(
-        "IslamicSpacing" in appearance_settings,
-        "Appearance settings must use the shared spacing scale",
-    )
 
     for source, label in (
         (qibla, "Qibla"),
@@ -404,6 +434,50 @@ def main() -> None:
         and "IslamicSecondaryButton" in adhkar_settings
         and "IslamicCard" in adhkar_settings,
         "Adhkar settings must use shared cards and actions",
+    )
+
+    # Transparency policy: ordinary feature/app surfaces must not paint Material
+    # container roles or transparent clickable cards. The documented exceptions
+    # below are preview/picker/navigation layers whose transparency is composited
+    # by a dedicated opaque or glass parent.
+    container_role = re.compile(
+        r"MaterialTheme\.colorScheme\.(?:on)?(?:primary|secondary|tertiary)Container\b"
+    )
+    transparent_exceptions = {
+        "feature/feature-settings/src/main/java/org/muslim/app/feature/settings/AppearanceScreen.kt",
+        "feature/feature-adhkar/src/main/java/org/muslim/app/feature/adhkar/ui/HsvColorPicker.kt",
+        "feature/feature-quran/src/main/java/org/muslim/app/feature/quran/ui/QuranReaderScreen.kt",
+        "app/src/main/java/org/muslim/app/ui/MuslimApp.kt",
+    }
+    raw_card = re.compile(r"(?<![A-Za-z0-9_.])Card\(")
+    native_button_exceptions = {
+        "feature/feature-prayer-times/src/main/java/org/muslim/app/feature/prayertimes/notifications/AdhanAlarmActivity.kt",
+    }
+    policy_violations: list[str] = []
+    for root_dir in (ROOT / "feature", ROOT / "app" / "src" / "main" / "java"):
+        for path in root_dir.rglob("*.kt"):
+            if "build" in path.parts:
+                continue
+            source_text = path.read_text(encoding="utf-8", errors="ignore")
+            relative = str(path.relative_to(ROOT)).replace("\\", "/")
+            if container_role.search(source_text):
+                policy_violations.append(f"{relative}: Material container role")
+            if raw_card.search(source_text):
+                policy_violations.append(f"{relative}: raw Card surface")
+            if (
+                relative not in native_button_exceptions
+                and raw_material_component.search(source_text)
+            ):
+                policy_violations.append(f"{relative}: raw Material button")
+            if (
+                relative not in transparent_exceptions
+                and "Color.Transparent" in source_text
+            ):
+                policy_violations.append(f"{relative}: transparent surface")
+    require(
+        not policy_violations,
+        "transparency policy violations (use glass tokens or document an allowlist entry): "
+        + ", ".join(policy_violations),
     )
 
     print("Adaptive design-system, shared states, and token adoption verified.")

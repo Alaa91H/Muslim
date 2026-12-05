@@ -3,6 +3,7 @@ package org.muslim.app
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.setContent
@@ -19,23 +20,30 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.muslim.app.crash.AppError
 import org.muslim.app.crash.AppErrorBus
 import org.muslim.app.crash.CrashLogStore
 import org.muslim.app.core.notifications.NotificationChannels
 import org.muslim.app.core.permissions.AppPermission
 import org.muslim.app.core.permissions.PermissionManager
+import org.muslim.app.core.common.design.MuslimThemeConfig
+import org.muslim.app.core.common.design.resolveThemePalette
 import org.muslim.app.core.datastore.AppPreferencesRepository
 import org.muslim.app.core.datastore.prayer.PrayerSettingsRepository
 import org.muslim.app.feature.prayertimes.notifications.AdhanScheduler
 import org.muslim.app.feature.prayertimes.notifications.NextAdhanService
 import org.muslim.app.feature.prayertimes.widget.refreshPrayerTimesWidgets
+import org.muslim.app.feature.tasbih.widget.refreshMisbahaWidgets
 import org.muslim.app.feature.settings.locale.withAppLocale
 import org.muslim.app.feature.settings.update.UpdateCheckScheduler
 import org.muslim.app.ui.MuslimApp
+import org.muslim.app.ui.systemBarStyle
 import org.muslim.app.cast.QuranCastPlayback
 import org.muslim.app.cast.QuranCastPlaybackCallbacks
 import org.muslim.app.cast.CastReceiverConfig
@@ -129,7 +137,16 @@ class MainActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        val initialPalette = resolveThemePalette(
+            appPreferencesRepository.readThemeConfigSync(),
+            appPreferencesRepository.readHighContrastSync(),
+        )
+        setTheme(if (initialPalette.isLight) R.style.Theme_Muslim_Light else R.style.Theme_Muslim)
+        window.setBackgroundDrawable(ColorDrawable(initialPalette.backgroundArgb))
+        enableEdgeToEdge(
+            statusBarStyle = initialPalette.systemBarStyle(),
+            navigationBarStyle = initialPalette.systemBarStyle(),
+        )
         castPlayback = createCastPlayback()
 
         // Surface the persisted fatal crash (from the auto-relaunch) once.
@@ -148,15 +165,25 @@ class MainActivity : FragmentActivity() {
             // Re-anchor the optional update check to the persisted cadence
             // (daily/weekly/monthly) — or cancel it when the user turned it off.
             val prefs = appPreferencesRepository.preferences.first()
-            if (prefs.updateCheckEnabled) {
-                UpdateCheckScheduler.schedule(applicationContext, prefs.updateCheckFrequency)
-            } else {
-                UpdateCheckScheduler.cancel(applicationContext)
+            withContext(Dispatchers.IO) {
+                if (prefs.updateCheckEnabled) {
+                    UpdateCheckScheduler.schedule(applicationContext, prefs.updateCheckFrequency)
+                } else {
+                    UpdateCheckScheduler.cancel(applicationContext)
+                }
             }
         }
-        // Every app open refreshes the widget (fresh countdown for the user).
+        // Keep both widgets on the live palette. The first emission also gives
+        // every app open a fresh countdown; later emissions are appearance edits.
         lifecycleScope.launch {
-            refreshPrayerTimesWidgets(applicationContext)
+            var lastAppearance: Pair<MuslimThemeConfig, Boolean>? = null
+            appPreferencesRepository.preferences.collect { preferences ->
+                val appearance = preferences.themeConfig to preferences.accessibilityHighContrast
+                if (appearance == lastAppearance) return@collect
+                lastAppearance = appearance
+                refreshPrayerTimesWidgets(applicationContext)
+                refreshMisbahaWidgets(applicationContext)
+            }
         }
         targetRoute.value = routeFromIntent(intent)
         val castPayloadSink: (QuranCastPayload?) -> Unit = { payload ->
@@ -284,9 +311,13 @@ class MainActivity : FragmentActivity() {
 
     /** Re-reads the persisted fatal crash and shows the elegant error dialog once. */
     private fun showPreviousCrashIfAny() {
-        val report = CrashLogStore.readLatest(this) ?: return
-        CrashLogStore.clear(this)
-        AppErrorBus.show(AppError(detail = report, fatal = true))
+        lifecycleScope.launch(Dispatchers.IO) {
+            val report = CrashLogStore.readLatest(this@MainActivity) ?: return@launch
+            CrashLogStore.clear(this@MainActivity)
+            withContext(Dispatchers.Main.immediate) {
+                AppErrorBus.show(AppError(detail = report, fatal = true))
+            }
+        }
     }
 
     /**

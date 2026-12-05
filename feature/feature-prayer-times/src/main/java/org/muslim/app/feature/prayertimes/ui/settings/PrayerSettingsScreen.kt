@@ -9,7 +9,6 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
@@ -23,6 +22,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Alarm
@@ -35,24 +35,15 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -79,10 +70,14 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.core.designsystem.IslamicIconSize
 import org.muslim.app.core.designsystem.IslamicSpacing
+import org.muslim.app.core.ui.theme.GlassAlertDialog
 import org.muslim.app.core.ui.theme.IslamicCard
 import org.muslim.app.core.ui.theme.IslamicPrimaryButton
 import org.muslim.app.core.ui.theme.IslamicSecondaryButton
 import org.muslim.app.core.ui.theme.MuslimBottomSheet
+import org.muslim.app.core.ui.theme.MuslimSplitButton
+import org.muslim.app.core.ui.theme.MuslimSplitButtonOption
+import org.muslim.app.core.ui.theme.MuslimToggleSplitButton
 import org.muslim.app.feature.prayertimes.R
 import org.muslim.app.core.common.prayer.AdhanSoundOption
 import org.muslim.app.core.common.prayer.BundledAdhanSound
@@ -154,12 +149,33 @@ fun PrayerSettingsScreen(
         }
 
         SectionHeader(stringResource(R.string.settings_asr))
-        RadioRow(stringResource(R.string.settings_asr_standard), settings.asrMethod == AsrMethod.Standard) {
-            viewModel.setAsrMethod(AsrMethod.Standard)
-        }
-        RadioRow(stringResource(R.string.settings_asr_hanafi), settings.asrMethod == AsrMethod.Hanafi) {
-            viewModel.setAsrMethod(AsrMethod.Hanafi)
-        }
+        MuslimSplitButton(
+            title = stringResource(R.string.settings_asr),
+            value = stringResource(
+                if (settings.asrMethod == AsrMethod.Standard) R.string.settings_asr_standard
+                else R.string.settings_asr_hanafi,
+            ),
+            menuOptions = listOf(
+                MuslimSplitButtonOption(
+                    id = "standard",
+                    label = stringResource(R.string.settings_asr_standard),
+                    selected = settings.asrMethod == AsrMethod.Standard,
+                    onClick = { viewModel.setAsrMethod(AsrMethod.Standard) },
+                ),
+                MuslimSplitButtonOption(
+                    id = "hanafi",
+                    label = stringResource(R.string.settings_asr_hanafi),
+                    selected = settings.asrMethod == AsrMethod.Hanafi,
+                    onClick = { viewModel.setAsrMethod(AsrMethod.Hanafi) },
+                ),
+            ),
+            menuContentDescription = stringResource(
+                org.muslim.app.core.ui.R.string.muslim_option_choose,
+            ),
+            openMenuOnPrimaryClick = true,
+            onPrimaryClick = {},
+            modifier = Modifier.padding(vertical = IslamicSpacing.XSmall),
+        )
 
         SectionHeader(stringResource(R.string.settings_high_lat))
         HighLatitudeDropdown(settings.highLatitudeRule) { viewModel.setHighLatitudeRule(it) }
@@ -783,28 +799,13 @@ private fun SectionHeader(text: String) {
 }
 
 @Composable
-private fun RadioRow(label: String, selected: Boolean, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RadioButton(selected = selected, onClick = onClick)
-        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 8.dp))
-    }
-}
-
-@Composable
 private fun SwitchRow(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
-    }
+    MuslimToggleSplitButton(
+        title = label,
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        modifier = Modifier.padding(vertical = IslamicSpacing.XSmall),
+    )
 }
 
 @Composable
@@ -977,6 +978,28 @@ internal fun AdhanCustomizeDialog(
             R.string.settings_adhan_customize_title,
             stringResource(prayerLabelRes(prayer)),
         ),
+        fillHeight = true,
+        footer = {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(
+                    IslamicSpacing.Small,
+                ),
+            ) {
+                IslamicSecondaryButton(
+                    onClick = actions.onDismiss,
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(stringResource(R.string.settings_adhan_cancel))
+                }
+                IslamicPrimaryButton(
+                    onClick = { actions.onConfirm(selection) },
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(stringResource(R.string.settings_adhan_confirm))
+                }
+            }
+        },
     ) {
         Box(modifier = Modifier.heightIn(max = maximumContentHeight)) {
             AdhanCustomizationFields(
@@ -986,25 +1009,6 @@ internal fun AdhanCustomizeDialog(
                 onPreview = actions.onPreview,
                 onLiveVolume = actions.onLiveVolume,
             )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(
-                IslamicSpacing.Small,
-            ),
-        ) {
-            IslamicSecondaryButton(
-                onClick = actions.onDismiss,
-                modifier = Modifier.weight(1f),
-            ) {
-                Text(stringResource(R.string.settings_adhan_cancel))
-            }
-            IslamicPrimaryButton(
-                onClick = { actions.onConfirm(selection) },
-                modifier = Modifier.weight(1f),
-            ) {
-                Text(stringResource(R.string.settings_adhan_confirm))
-            }
         }
     }
 }
@@ -1056,13 +1060,23 @@ private fun AdhanAlertTypeSection(
     onSelected: (AdhanSoundOption) -> Unit,
 ) {
     DialogSectionTitle(R.string.settings_adhan_alert_type, compact)
-    AdhanSoundOption.entries.forEach { option ->
-        RadioRow(
-            label = stringResource(adhanOptionLabelRes(option)),
-            selected = selected == option,
-            onClick = { onSelected(option) },
-        )
-    }
+    MuslimSplitButton(
+        title = stringResource(R.string.settings_adhan_alert_type),
+        value = stringResource(adhanOptionLabelRes(selected)),
+        menuOptions = AdhanSoundOption.entries.map { option ->
+            MuslimSplitButtonOption(
+                id = option.name,
+                label = stringResource(adhanOptionLabelRes(option)),
+                selected = selected == option,
+                onClick = { onSelected(option) },
+            )
+        },
+        menuContentDescription = stringResource(
+            org.muslim.app.core.ui.R.string.muslim_option_choose,
+        ),
+        openMenuOnPrimaryClick = true,
+        onPrimaryClick = {},
+    )
 }
 
 @Composable
@@ -1087,31 +1101,26 @@ private fun BundledAdhanSoundSection(
     onSelected: (BundledAdhanSound) -> Unit,
     onPreview: (BundledAdhanSound) -> Unit,
 ) {
-    var expanded by remember { mutableStateOf(false) }
     DialogSectionTitle(R.string.settings_adhan_sound_choice, compact)
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(modifier = Modifier.weight(1f)) {
-            IslamicSecondaryButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(bundledSoundLabelRes(selected)))
-            }
-            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                BundledAdhanSound.entries.forEach { sound ->
-                    DropdownMenuItem(
-                        text = { Text(stringResource(bundledSoundLabelRes(sound))) },
-                        leadingIcon = { RadioButton(selected = selected == sound, onClick = null) },
-                        trailingIcon = {
-                            IconButton(onClick = { onPreview(sound) }) {
-                                Icon(Icons.Filled.PlayArrow, stringResource(R.string.settings_listen))
-                            }
-                        },
-                        onClick = {
-                            onSelected(sound)
-                            expanded = false
-                        },
-                    )
-                }
-            }
-        }
+        MuslimSplitButton(
+            title = stringResource(R.string.settings_adhan_sound_choice),
+            value = stringResource(bundledSoundLabelRes(selected)),
+            menuOptions = BundledAdhanSound.entries.map { sound ->
+                MuslimSplitButtonOption(
+                    id = sound.name,
+                    label = stringResource(bundledSoundLabelRes(sound)),
+                    selected = selected == sound,
+                    onClick = { onSelected(sound) },
+                )
+            },
+            menuContentDescription = stringResource(
+                org.muslim.app.core.ui.R.string.muslim_option_choose,
+            ),
+            openMenuOnPrimaryClick = true,
+            onPrimaryClick = {},
+            modifier = Modifier.weight(1f),
+        )
         IconButton(onClick = { onPreview(selected) }) {
             Icon(Icons.Filled.PlayArrow, stringResource(R.string.settings_listen))
         }
@@ -1163,7 +1172,7 @@ private fun DialogSectionTitle(
     Text(
         text = stringResource(labelRes),
         style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
+        color = MaterialTheme.colorScheme.onSurface,
     )
 }
 
@@ -1290,122 +1299,101 @@ private fun ExactAlarmButton() {
  */
 private val SUNNI_METHODS: List<CalculationMethod> = CalculationMethod.entries
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun MethodDropdown(
     current: CalculationMethod,
     onSelected: (CalculationMethod) -> Unit,
 ) {
-    var expanded by remember { mutableStateOf(false) }
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
-        OutlinedTextField(
-            value = stringResource(methodLabelRes(current)),
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(stringResource(R.string.settings_method)) },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
-        )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            SUNNI_METHODS.forEach { method ->
-                DropdownMenuItem(
-                    text = { Text(stringResource(methodLabelRes(method))) },
-                    onClick = {
-                        expanded = false
-                        onSelected(method)
-                    },
-                )
-            }
-        }
-    }
+    MuslimSplitButton(
+        title = stringResource(R.string.settings_method),
+        value = stringResource(methodLabelRes(current)),
+        menuOptions = SUNNI_METHODS.map { method ->
+            MuslimSplitButtonOption(
+                id = method.name,
+                label = stringResource(methodLabelRes(method)),
+                selected = current == method,
+                onClick = { onSelected(method) },
+            )
+        },
+        menuContentDescription = stringResource(
+            org.muslim.app.core.ui.R.string.muslim_option_choose,
+        ),
+        openMenuOnPrimaryClick = true,
+        onPrimaryClick = {},
+    )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun HighLatitudeDropdown(current: HighLatitudeRule, onSelected: (HighLatitudeRule) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
-        OutlinedTextField(
-            value = stringResource(highLatLabelRes(current)),
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(stringResource(R.string.settings_high_lat)) },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
-        )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            HighLatitudeRule.entries.forEach { rule ->
-                DropdownMenuItem(
-                    text = { Text(stringResource(highLatLabelRes(rule))) },
-                    onClick = { expanded = false; onSelected(rule) },
-                )
-            }
-        }
-    }
+    MuslimSplitButton(
+        title = stringResource(R.string.settings_high_lat),
+        value = stringResource(highLatLabelRes(current)),
+        menuOptions = HighLatitudeRule.entries.map { rule ->
+            MuslimSplitButtonOption(
+                id = rule.name,
+                label = stringResource(highLatLabelRes(rule)),
+                selected = current == rule,
+                onClick = { onSelected(rule) },
+            )
+        },
+        menuContentDescription = stringResource(
+            org.muslim.app.core.ui.R.string.muslim_option_choose,
+        ),
+        openMenuOnPrimaryClick = true,
+        onPrimaryClick = {},
+    )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ReminderDropdown(current: Int, onSelected: (Int) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
     val options = listOf(0, 5, 10, 15, 30)
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
-        OutlinedTextField(
-            value = if (current == 0) stringResource(R.string.settings_reminder_off)
-            else stringResource(R.string.settings_reminder_minutes, current),
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(stringResource(R.string.settings_reminder)) },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
-        )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            options.forEach { minutes ->
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            if (minutes == 0) stringResource(R.string.settings_reminder_off)
-                            else stringResource(R.string.settings_reminder_minutes, minutes)
-                        )
-                    },
-                    onClick = { expanded = false; onSelected(minutes) },
-                )
-            }
-        }
-    }
+    MuslimSplitButton(
+        title = stringResource(R.string.settings_reminder),
+        value = if (current == 0) {
+            stringResource(R.string.settings_reminder_off)
+        } else {
+            stringResource(R.string.settings_reminder_minutes, current)
+        },
+        menuOptions = options.map { minutes ->
+            MuslimSplitButtonOption(
+                id = minutes.toString(),
+                label = if (minutes == 0) {
+                    stringResource(R.string.settings_reminder_off)
+                } else {
+                    stringResource(R.string.settings_reminder_minutes, minutes)
+                },
+                selected = current == minutes,
+                onClick = { onSelected(minutes) },
+            )
+        },
+        menuContentDescription = stringResource(
+            org.muslim.app.core.ui.R.string.muslim_option_choose,
+        ),
+        openMenuOnPrimaryClick = true,
+        onPrimaryClick = {},
+    )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DndDurationDropdown(current: Int, onSelected: (Int) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
     val options = listOf(10, 15, 20, 30, 45, 60)
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
-        OutlinedTextField(
-            value = stringResource(R.string.settings_dnd_minutes, current),
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(stringResource(R.string.settings_dnd_duration)) },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
-        )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            options.forEach { minutes ->
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.settings_dnd_minutes, minutes)) },
-                    onClick = { expanded = false; onSelected(minutes) },
-                )
-            }
-        }
-    }
+    MuslimSplitButton(
+        title = stringResource(R.string.settings_dnd_duration),
+        value = stringResource(R.string.settings_dnd_minutes, current),
+        menuOptions = options.map { minutes ->
+            MuslimSplitButtonOption(
+                id = minutes.toString(),
+                label = stringResource(R.string.settings_dnd_minutes, minutes),
+                selected = current == minutes,
+                onClick = { onSelected(minutes) },
+            )
+        },
+        menuContentDescription = stringResource(
+            org.muslim.app.core.ui.R.string.muslim_option_choose,
+        ),
+        openMenuOnPrimaryClick = true,
+        onPrimaryClick = {},
+    )
 }
 
 @Composable
@@ -1531,7 +1519,7 @@ private fun DownloadSoundDialog(
     onConfirm: (String) -> Unit,
 ) {
     var url by remember { mutableStateOf("") }
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.settings_sound_dialog_title, stringResource(prayerLabelRes(prayer)))) },
         text = {

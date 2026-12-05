@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">برای پایان دادن</string>
     <string name="quran_range_whole_surah">سوره کامل</string>
     <string name="quran_range_whole_surah_short">سوره</string>
-    <string name="quran_reader_theme">موضوع خواندن</string>
     <string name="quran_recitation_notif_pause">مکث کنید</string>
     <string name="quran_recitation_notif_paused">مکث کرد</string>
     <string name="quran_recitation_notif_play">بازی کنید</string>

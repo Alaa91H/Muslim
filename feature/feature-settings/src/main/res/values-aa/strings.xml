@@ -99,8 +99,6 @@
     <string name="settings_about">Muslim Caagiida.</string>
     <string name="settings_about_desc">Mabla, idini kee radmooma</string>
     <string name="settings_back">Wadirih</string>
-    <string name="settings_dynamic_color">milallaagimiyyi bisu</string>
-    <string name="settings_dynamic_color_desc">isi gidaar warkatih bisittet doqaysim ( uwwayti atu) Andirooyidul 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Engelo</string>
     <string name="settings_language_system">maknay sugte</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Animeeshin daggos</string>
     <string name="settings_reduce_animations_desc">Gufneh faxxiime sinni angoyya alif</string>
     <string name="settings_section_about">wagittam</string>
-    <string name="settings_section_appearance">Weelo</string>
     <string name="settings_section_data">Oyti kee cankiinu</string>
     <string name="settings_section_language">Af</string>
     <string name="settings_section_prayer">Dooqaa kee Adhaana</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Ossotinah</string>
     <string name="settings_start_qibla">qibla</string>
     <string name="settings_start_quran">Kur\'aan</string>
-    <string name="settings_theme_dark">Dite</string>
-    <string name="settings_theme_light">Diifu</string>
-    <string name="settings_theme_mode">ximmo</string>
-    <string name="settings_theme_system">Seerat</string>
     <string name="settings_title">guddaaqa</string>
     <string name="settings_section_time_format">Wakti cibta</string>
     <string name="settings_time_12">12-saaqata (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Cabiyyi gali birowseril fak</string>
     <string name="settings_section_managers">Xiiniseenit kee idinitte</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">alif</string>
     <string name="settings_search_clear">Qado goranah</string>
     <string name="settings_updates_last_successful">Illacaboh cubbusso: %1$s</string>
 </resources>

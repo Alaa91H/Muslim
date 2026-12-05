@@ -39,3 +39,6 @@ release.keystore
 # Python QA bytecode
 __pycache__/
 *.pyc
+
+# Local build toolchain (portable JDK 17)
+.toolchain/

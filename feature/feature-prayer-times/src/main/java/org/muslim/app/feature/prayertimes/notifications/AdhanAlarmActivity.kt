@@ -4,8 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
-import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -19,7 +18,15 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.view.WindowCompat
+import dagger.hilt.EntryPoint
+import dagger.hilt.InstallIn
+import dagger.hilt.android.EntryPointAccessors
+import dagger.hilt.components.SingletonComponent
+import org.muslim.app.core.common.design.MuslimThemePalette
+import org.muslim.app.core.common.design.resolveThemePalette
 import org.muslim.app.core.common.prayer.Prayer
+import org.muslim.app.core.datastore.AppPreferencesRepository
 import org.muslim.app.feature.prayertimes.R
 import org.muslim.app.feature.prayertimes.ui.prayerLabelRes
 
@@ -107,29 +114,34 @@ class AdhanAlarmActivity : Activity() {
             ?.let { runCatching { Prayer.valueOf(it) }.getOrNull() }
             ?: Prayer.Fajr
 
-        val accent = getColor(R.color.adhan_accent)
+        val palette = currentPalette()
+        @Suppress("DEPRECATION")
+        window.statusBarColor = palette.backgroundArgb
+        @Suppress("DEPRECATION")
+        window.navigationBarColor = palette.backgroundArgb
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = palette.isLight
+            isAppearanceLightNavigationBars = palette.isLight
+        }
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
             layoutDirection = ViewGroup.LAYOUT_DIRECTION_LOCALE
             setPadding(dp(32), dp(48), dp(32), dp(48))
-            background = GradientDrawable(
-                GradientDrawable.Orientation.TOP_BOTTOM,
-                intArrayOf(accent, Color.rgb(8, 25, 22)),
-            )
+            background = ColorDrawable(palette.backgroundArgb)
         }
 
         root.addView(TextView(this).apply {
             text = getString(R.string.adhan_notification_title)
             gravity = Gravity.CENTER
-            setTextColor(Color.WHITE)
+            setTextColor(palette.onBackgroundArgb)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
         }, matchWrap())
 
         root.addView(TextView(this).apply {
             text = getString(prayerLabelRes(prayer))
             gravity = Gravity.CENTER
-            setTextColor(Color.WHITE)
+            setTextColor(palette.onBackgroundArgb)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 38f)
             setPadding(0, dp(12), 0, dp(10))
         }, matchWrap())
@@ -140,7 +152,7 @@ class AdhanAlarmActivity : Activity() {
                 getString(prayerLabelRes(prayer)),
             )
             gravity = Gravity.CENTER
-            setTextColor(Color.argb(220, 255, 255, 255))
+            setTextColor(palette.mutedContentArgb)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
             setPadding(0, 0, 0, dp(32))
         }, matchWrap())
@@ -149,8 +161,8 @@ class AdhanAlarmActivity : Activity() {
             text = getString(R.string.adhan_notification_stop)
             isAllCaps = false
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
-            setTextColor(accent)
-            backgroundTintList = ColorStateList.valueOf(Color.WHITE)
+            setTextColor(palette.onAccentArgb)
+            backgroundTintList = ColorStateList.valueOf(palette.accentArgb)
             minHeight = dp(56)
             setPadding(dp(28), 0, dp(28), 0)
             setOnClickListener { stopAdhanAndClose() }
@@ -160,6 +172,17 @@ class AdhanAlarmActivity : Activity() {
         ))
 
         setContentView(root)
+    }
+
+    private fun currentPalette(): MuslimThemePalette {
+        val repository = EntryPointAccessors.fromApplication(
+            applicationContext,
+            AppearanceEntryPoint::class.java,
+        ).appPreferencesRepository()
+        return resolveThemePalette(
+            repository.readThemeConfigSync(),
+            repository.readHighContrastSync(),
+        )
     }
 
     private fun stopAdhanAndClose() {
@@ -178,6 +201,12 @@ class AdhanAlarmActivity : Activity() {
             value.toFloat(),
             resources.displayMetrics,
         ).toInt()
+
+    @EntryPoint
+    @InstallIn(SingletonComponent::class)
+    interface AppearanceEntryPoint {
+        fun appPreferencesRepository(): AppPreferencesRepository
+    }
 
     companion object {
         private const val EXTRA_PRAYER = "extra_prayer"

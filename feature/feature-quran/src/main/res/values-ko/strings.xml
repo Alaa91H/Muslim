@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">끝내려면</string>
     <string name="quran_range_whole_surah">전체 수라</string>
     <string name="quran_range_whole_surah_short">수라</string>
-    <string name="quran_reader_theme">독서주제</string>
     <string name="quran_recitation_notif_pause">일시중지</string>
     <string name="quran_recitation_notif_paused">일시중지됨</string>
     <string name="quran_recitation_notif_play">플레이</string>

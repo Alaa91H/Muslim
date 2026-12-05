@@ -106,9 +106,11 @@ class WearCompanionPublisher @Inject constructor(
             tasbihCount = inputs.tasbih.count,
             tasbihTarget = inputs.tasbih.target,
             syncedAtEpochMillis = inputs.nowMillis,
-            ornamentStyle = inputs.preferences.ornamentStyle,
-            ornamentIntensity = inputs.preferences.ornamentIntensity,
             languageTag = resolvedLanguageTag(inputs.preferences.languageCode),
+            themeMode = inputs.preferences.themeMode.storageKey,
+            glassTint = inputs.preferences.glassTint.storageKey,
+            accentColor = inputs.preferences.accentColor.storageKey,
+            highContrast = inputs.preferences.accessibilityHighContrast,
         )
         if (!snapshot.isValid()) return
 
@@ -120,9 +122,11 @@ class WearCompanionPublisher @Inject constructor(
             dataMap.putInt(WearSyncContract.KEY_TASBIH_COUNT, snapshot.tasbihCount)
             dataMap.putInt(WearSyncContract.KEY_TASBIH_TARGET, snapshot.tasbihTarget)
             dataMap.putLong(WearSyncContract.KEY_SYNCED_AT, snapshot.syncedAtEpochMillis)
-            dataMap.putString(WearSyncContract.KEY_ORNAMENT_STYLE, snapshot.ornamentStyle.name)
-            dataMap.putString(WearSyncContract.KEY_ORNAMENT_INTENSITY, snapshot.ornamentIntensity.name)
             dataMap.putString(WearSyncContract.KEY_LANGUAGE_TAG, snapshot.languageTag.orEmpty())
+            dataMap.putString(WearSyncContract.KEY_THEME_MODE, snapshot.themeMode.orEmpty())
+            dataMap.putString(WearSyncContract.KEY_GLASS_TINT, snapshot.glassTint.orEmpty())
+            dataMap.putString(WearSyncContract.KEY_ACCENT_COLOR, snapshot.accentColor.orEmpty())
+            dataMap.putBoolean(WearSyncContract.KEY_HIGH_CONTRAST, snapshot.highContrast)
         }.asPutDataRequest().setUrgent()
 
         runCatching {

@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -24,8 +23,8 @@ import androidx.compose.material3.MaterialTheme
 import org.muslim.app.core.designsystem.IslamicIconSize
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.MuslimToggleSplitButton
 import org.muslim.app.core.ui.theme.MuslimAppScaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -94,6 +93,14 @@ fun AccessibilityScreen(
                 )
             }
             item {
+                AccessibilityToggleCard(
+                    title = stringResource(R.string.settings_reduce_animations),
+                    description = stringResource(R.string.settings_reduce_animations_desc),
+                    checked = preferences.reduceAnimations,
+                    onCheckedChange = viewModel::setReduceAnimations,
+                )
+            }
+            item {
                 VoiceNavigationCard(
                     enabled = preferences.voiceNavigationEnabled,
                     onEnabledChange = viewModel::setVoiceNavigationEnabled,
@@ -127,10 +134,11 @@ private fun TalkBackCard() {
 private fun VoiceNavigationCard(enabled: Boolean, onEnabledChange: (Boolean) -> Unit) {
     IslamicCard {
         Column {
-            ToggleHeader(
+            MuslimToggleSplitButton(
                 title = stringResource(R.string.accessibility_voice_title),
                 checked = enabled,
                 onCheckedChange = onEnabledChange,
+                modifier = Modifier.fillMaxWidth(),
             )
             Text(stringResource(R.string.accessibility_voice_desc), style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.size(IslamicSpacing.Small))
@@ -194,7 +202,7 @@ private fun SupportCard() {
 
 @Composable
 private fun InfoCard(title: String, body: String) {
-    IslamicCard(containerColor = MaterialTheme.colorScheme.secondaryContainer) {
+    IslamicCard {
         Column {
             Icon(Icons.Filled.Info, contentDescription = null)
             Spacer(Modifier.size(IslamicSpacing.Small))
@@ -211,25 +219,13 @@ private fun AccessibilityToggleCard(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
 ) {
-    IslamicCard {
-        Column {
-            ToggleHeader(title, checked, onCheckedChange)
-            Text(description, style = MaterialTheme.typography.bodyMedium)
-        }
-    }
-}
-
-@Composable
-private fun ToggleHeader(title: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
-    androidx.compose.foundation.layout.Row(modifier = Modifier.fillMaxWidth()) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.weight(1f).semantics { heading() },
-        )
-        Spacer(Modifier.width(IslamicSpacing.Small))
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
-    }
+    MuslimToggleSplitButton(
+        title = title,
+        supportingText = description,
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 @Composable

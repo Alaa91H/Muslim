@@ -62,8 +62,9 @@ import org.muslim.app.core.common.lang.AppLanguage
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.core.common.text.Digits
 import org.muslim.app.core.ui.theme.IslamicCard
-import org.muslim.app.core.ui.theme.IslamicDecorationBand
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.liquidGlassSurfaceFill
 import org.muslim.app.core.ui.theme.IslamicPrimaryButton
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimSectionHeader
@@ -143,10 +144,6 @@ fun IslamicFinanceScreen(
         },
     ) {
         Column(Modifier.fillMaxSize()) {
-            IslamicDecorationBand(
-                tint = MaterialTheme.colorScheme.tertiary,
-                compact = true,
-            )
             MuslimSegmentedControl(
                 options = listOf(
                     stringResource(R.string.finance_tab_transactions),
@@ -159,10 +156,6 @@ fun IslamicFinanceScreen(
                     horizontal = IslamicSpacing.PageHorizontal,
                     vertical = IslamicSpacing.Small,
                 ),
-            )
-            IslamicDecorationDivider(
-                tint = MaterialTheme.colorScheme.tertiary,
-                modifier = Modifier.padding(horizontal = IslamicSpacing.PageHorizontal),
             )
             when (FinanceTab.entries[selectedTab]) {
                 FinanceTab.Transactions -> TransactionsContent(isArabic = isArabic)
@@ -205,9 +198,9 @@ private fun TransactionsGuideCard(guide: TransactionsGuide, isArabic: Boolean) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth().clickable { expanded = !expanded },
         containerColor = if (expanded) {
-            MaterialTheme.colorScheme.surfaceContainerLow
+            glassSelectedSurface()
         } else {
-            MaterialTheme.colorScheme.surface
+            liquidGlassSurfaceFill()
         },
     ) {
         Column {
@@ -492,7 +485,7 @@ private fun DebtReminderAndNotesFields(draft: DebtDraft, onDraftChange: (DebtDra
 private fun DebtSummaryCard(state: IslamicFinanceUiState, formatter: NumberFormat) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.primaryContainer,
+        containerColor = glassSelectedSurface(),
     ) {
         Column {
             DebtSummaryRows(stringResource(R.string.finance_debt_summary_receivable), state.receivableByCurrency, formatter)
@@ -518,15 +511,15 @@ private fun DebtSummaryRows(label: String, amounts: Map<String, Double>, formatt
 private fun DebtCard(entry: DebtEntry, formatter: NumberFormat, onDelete: () -> Unit) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = liquidGlassSurfaceFill(),
     ) {
         Row(verticalAlignment = Alignment.Top) {
-            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
+            Surface(shape = CircleShape, color = glassSelectedSurface()) {
                 Icon(
                     if (entry.direction == DebtDirection.Receivable) Icons.AutoMirrored.Filled.TrendingUp else Icons.Filled.AccountBalanceWallet,
                     contentDescription = null,
                     modifier = Modifier.padding(9.dp).size(20.dp),
-                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                    tint = glassSelectedContent(),
                 )
             }
             Spacer(Modifier.width(12.dp))
@@ -554,10 +547,10 @@ private fun DebtCard(entry: DebtEntry, formatter: NumberFormat, onDelete: () -> 
 private fun FinanceIntroCard(icon: ImageVector, title: String, text: String) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.primaryContainer,
+        containerColor = glassSelectedSurface(),
     ) {
         Row(verticalAlignment = Alignment.Top) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
+            Icon(icon, contentDescription = null, tint = glassSelectedContent(), modifier = Modifier.size(28.dp))
             Spacer(Modifier.width(12.dp))
             Column {
                 Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)

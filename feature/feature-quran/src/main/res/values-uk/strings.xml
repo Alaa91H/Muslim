@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">До кінця</string>
     <string name="quran_range_whole_surah">Ціла сура</string>
     <string name="quran_range_whole_surah_short">Сура</string>
-    <string name="quran_reader_theme">Тема читання</string>
     <string name="quran_recitation_notif_pause">Пауза</string>
     <string name="quran_recitation_notif_paused">Призупинено</string>
     <string name="quran_recitation_notif_play">грати</string>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="muslim_option_on">مفعّل</string>
+    <string name="muslim_option_off">متوقف</string>
+    <string name="muslim_option_choose">اختيار القيمة</string>
+</resources>

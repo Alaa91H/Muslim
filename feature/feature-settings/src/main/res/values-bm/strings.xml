@@ -99,8 +99,6 @@
     <string name="settings_about">Silamɛ ko la</string>
     <string name="settings_about_desc">Version, license ani sariyakolow</string>
     <string name="settings_back">Kɔfɛ</string>
-    <string name="settings_dynamic_color">Kulɛri dinamiki</string>
-    <string name="settings_dynamic_color_desc">Baara kɛ ni i ka wallpaper kulɛriw ye (Material You) Android 12+ kan</string>
     <string name="settings_language_arabic">العربية ye</string>
     <string name="settings_language_english">Bamanankan</string>
     <string name="settings_language_system">Sistɛmu ka default</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Animatɛriw dɔgɔya</string>
     <string name="settings_reduce_animations_desc">Lamaga min tɛ nafama ye, o bali walasa ka se ka sɔrɔ</string>
     <string name="settings_section_about">Ko la</string>
-    <string name="settings_section_appearance">Yecogo</string>
     <string name="settings_section_data">Donanw &amp; danbekow</string>
     <string name="settings_section_language">Kanko</string>
     <string name="settings_section_prayer">Delili &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Ka tɛmɛ o kan</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Kuranɛ</string>
-    <string name="settings_theme_dark">Dibi donna</string>
-    <string name="settings_theme_light">Yeelen</string>
-    <string name="settings_theme_mode">Barokun</string>
-    <string name="settings_theme_system">Sistɛmu (Système) ye</string>
     <string name="settings_title">Segin-ka-bɔnyew</string>
     <string name="settings_section_time_format">Waati cogoya</string>
     <string name="settings_time_12">Lɛrɛ 12 (Sɔgɔma/H)</string>
@@ -184,20 +177,6 @@
     <string name="update_open_releases">Aw bɛ bɔko ɲɛ da wuli navigatɛri kɔnɔ</string>
     <string name="settings_section_managers">Ɲɛmɔgɔyaso &amp; Permis</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
     <string name="settings_search_clear">Ɲini jɛlen</string>
     <string name="settings_updates_last_successful">Sɛgɛsɛgɛli laban: %1$s</string>
 </resources>

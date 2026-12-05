@@ -1,30 +1,11 @@
 package org.muslim.app.core.datastore
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Test
 
 class AppPreferencesTest {
 
     private val default = AppPreferences.DEFAULT_MORE_SECTION_ORDER
-
-    @Test
-    fun `AMOLED black is opt in by default`() {
-        assertFalse(AppPreferences().amoledBlack)
-    }
-
-    @Test
-    fun `decoration defaults are balanced geometric`() {
-        val preferences = AppPreferences()
-        assertEquals(
-            org.muslim.app.core.common.appearance.AppOrnamentStyle.Geometry,
-            preferences.ornamentStyle,
-        )
-        assertEquals(
-            org.muslim.app.core.common.appearance.OrnamentIntensity.Balanced,
-            preferences.ornamentIntensity,
-        )
-    }
 
     @Test
     fun `null or blank raw order falls back to default`() {

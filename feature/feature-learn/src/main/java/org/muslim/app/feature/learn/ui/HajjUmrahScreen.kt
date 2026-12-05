@@ -16,7 +16,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.CheckCircle
@@ -29,8 +28,6 @@ import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -58,8 +55,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.muslim.app.core.common.lang.AppLanguage
 import org.muslim.app.core.designsystem.IslamicSpacing
+import org.muslim.app.core.ui.theme.IslamicCard
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimTopBar
+import org.muslim.app.core.ui.theme.glassAccent
+import org.muslim.app.core.ui.theme.glassContent
+import org.muslim.app.core.ui.theme.glassOnAccent
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.liquidGlassSurfaceFill
 import org.muslim.app.feature.learn.R
 import org.muslim.app.feature.learn.domain.HajjCategory
 import org.muslim.app.feature.learn.domain.HajjStep
@@ -209,18 +213,17 @@ private fun CategoryHub(
 }
 
         item {
-            Card(
+            IslamicCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                ),
+                containerColor = glassSelectedSurface(),
+                contentPadding = PaddingValues(0.dp),
             ) {
                 Text(
                     text = stringResource(R.string.hajj_intro),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    color = glassSelectedContent(),
                     modifier = Modifier.padding(16.dp),
                 )
 
@@ -230,17 +233,15 @@ private fun CategoryHub(
 }
 
         item {
-            Card(
+            IslamicCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 6.dp)
                     .clickable { onOpenCalculator()
 }
 ,
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                ),
-                shape = RoundedCornerShape(16.dp),
+                containerColor = glassSelectedSurface(),
+                contentPadding = PaddingValues(0.dp),
             ) {
                 Row(
                     modifier = Modifier.padding(14.dp),
@@ -248,12 +249,12 @@ private fun CategoryHub(
                 ) {
                     Surface(
                         shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primaryContainer,
+                        color = glassAccent(),
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Calculate,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            tint = glassOnAccent(),
                             modifier = Modifier.padding(10.dp).size(22.dp),
                         )
 
@@ -269,7 +270,7 @@ private fun CategoryHub(
                         Text(
                             text = stringResource(R.string.hajj_calc_entry_subtitle),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = glassSelectedContent().copy(alpha = 0.85f),
                         )
                         Spacer(Modifier.height(2.dp))
                         if (showEnglishFallback) {
@@ -277,7 +278,7 @@ private fun CategoryHub(
                                 text = stringResource(R.string.hajj_calc_entry_subtitle_en),
                                 style = MaterialTheme.typography.bodySmall,
                                 fontStyle = FontStyle.Italic,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+                                color = glassSelectedContent().copy(alpha = 0.8f),
                             )
 
 }
@@ -295,17 +296,15 @@ private fun CategoryHub(
 }
 
         item {
-            Card(
+            IslamicCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 6.dp)
                     .clickable { onOpenSacredMap()
 }
 ,
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                ),
-                shape = RoundedCornerShape(16.dp),
+                containerColor = glassSelectedSurface(),
+                contentPadding = PaddingValues(0.dp),
             ) {
                 Row(
                     modifier = Modifier.padding(14.dp),
@@ -313,12 +312,12 @@ private fun CategoryHub(
                 ) {
                     Surface(
                         shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primaryContainer,
+                        color = glassAccent(),
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Map,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            tint = glassOnAccent(),
                             modifier = Modifier.padding(10.dp).size(22.dp),
                         )
 
@@ -334,7 +333,7 @@ private fun CategoryHub(
                         Text(
                             text = stringResource(R.string.hajj_map_subtitle),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = glassSelectedContent().copy(alpha = 0.85f),
                         )
                         Spacer(Modifier.height(2.dp))
                         if (showEnglishFallback) {
@@ -342,7 +341,7 @@ private fun CategoryHub(
                                 text = stringResource(R.string.hajj_map_subtitle),
                                 style = MaterialTheme.typography.bodySmall,
                                 fontStyle = FontStyle.Italic,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+                                color = glassSelectedContent().copy(alpha = 0.8f),
                             )
 
 }
@@ -360,14 +359,12 @@ private fun CategoryHub(
 }
 
         item {
-            Card(
+            IslamicCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 6.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                ),
-                shape = RoundedCornerShape(16.dp),
+                containerColor = glassSelectedSurface(),
+                contentPadding = PaddingValues(0.dp),
             ) {
                 Row(
                     modifier = Modifier.padding(14.dp),
@@ -375,12 +372,12 @@ private fun CategoryHub(
                 ) {
                     Surface(
                         shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primaryContainer,
+                        color = glassAccent(),
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Notifications,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            tint = glassOnAccent(),
                             modifier = Modifier.padding(10.dp).size(22.dp),
                         )
 
@@ -396,7 +393,7 @@ private fun CategoryHub(
                         Text(
                             text = stringResource(R.string.hajj_companion_subtitle),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = glassSelectedContent().copy(alpha = 0.85f),
                         )
                         if (showEnglishFallback) {
                             Spacer(Modifier.height(2.dp))
@@ -404,7 +401,7 @@ private fun CategoryHub(
                                 text = stringResource(R.string.hajj_companion_subtitle_en),
                                 style = MaterialTheme.typography.bodySmall,
                                 fontStyle = FontStyle.Italic,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+                                color = glassSelectedContent().copy(alpha = 0.8f),
                             )
 
 }
@@ -428,17 +425,14 @@ private fun CategoryHub(
         items(HajjUmrahContent.CATEGORIES, key = { it.id
 }
 ) { category ->
-            Card(
+            IslamicCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 6.dp)
                     .clickable { onOpen(category)
 }
 ,
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                ),
-                shape = RoundedCornerShape(16.dp),
+                contentPadding = PaddingValues(0.dp),
             ) {
                 Row(
                     modifier = Modifier.padding(14.dp),
@@ -446,12 +440,12 @@ private fun CategoryHub(
                 ) {
                     Surface(
                         shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primaryContainer,
+                        color = glassAccent(),
                     ) {
                         Icon(
                             imageVector = categoryIcons[category.iconKey] ?: Icons.Filled.Info,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            tint = glassOnAccent(),
                             modifier = Modifier.padding(10.dp).size(22.dp),
                         )
 
@@ -553,7 +547,7 @@ private fun TopicList(
                 leadingContent = {
                     Surface(
                         shape = CircleShape,
-                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        color = glassAccent(),
                     ) {
                         Box(
                             modifier = Modifier.size(36.dp),
@@ -563,7 +557,7 @@ private fun TopicList(
                                 text = topic.steps.size.toString(),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                color = glassSelectedContent(),
                             )
 
 }
@@ -649,7 +643,11 @@ private fun TopicDetail(
 }
 
 
-        itemsIndexed(topic.steps) { index, step ->
+        itemsIndexed(
+            items = topic.steps,
+            key = { index, _ -> "${topic.id}:$index" },
+            contentType = { _, _ -> "hajj_step" },
+        ) { index, step ->
             StepCard(
                 index = index,
                 step = step,
@@ -665,27 +663,25 @@ private fun TopicDetail(
 
         topic.notes?.let { notes ->
             item {
-                Card(
+                IslamicCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    ),
-                    shape = RoundedCornerShape(16.dp),
-                ) {
+                    containerColor = glassSelectedSurface(),
+                    contentPadding = PaddingValues(0.dp),
+                    ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
                             text = stringResource(R.string.hajj_notes),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            color = glassSelectedContent(),
                         )
                         Spacer(Modifier.height(6.dp))
                         Text(
                             text = notes,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            color = glassSelectedContent(),
                         )
                         if (showEnglishFallback) {
                             topic.notesEn?.let { notesEn ->
@@ -694,7 +690,7 @@ private fun TopicDetail(
                                     text = notesEn,
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontStyle = FontStyle.Italic,
-                                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f),
+                                    color = glassSelectedContent().copy(alpha = 0.85f),
                                 )
 
 }
@@ -726,14 +722,11 @@ private fun HajjLearningMetadataCard(
 ) {
     val estimatedMinutes = maxOf(6, topic.steps.size * 4)
 
-    Card(
-        modifier = Modifier
+    IslamicCard(
+                modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-        ),
-        shape = RoundedCornerShape(16.dp),
+        contentPadding = PaddingValues(0.dp),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
@@ -767,21 +760,19 @@ private fun HajjLearningMetadataCard(
 
 @Composable
 private fun ProgressHeader(total: Int, done: Int) {
-    Card(
-        modifier = Modifier
+    IslamicCard(
+                modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-        ),
-        shape = RoundedCornerShape(16.dp),
+        containerColor = glassSelectedSurface(),
+        contentPadding = PaddingValues(0.dp),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = stringResource(R.string.hajj_progress, done, total),
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                color = glassSelectedContent(),
             )
             Spacer(Modifier.height(8.dp))
             LinearProgressIndicator(
@@ -816,28 +807,18 @@ private fun StepCard(
     onCheckedChange: (Boolean) -> Unit,
     showEnglishFallback: Boolean,
 ) {
-    Card(
-        modifier = Modifier
+    IslamicCard(
+                modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 6.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (checked) {
-                MaterialTheme.colorScheme.surfaceVariant
-
-}
- else {
-                MaterialTheme.colorScheme.surface
-
-}
-,
-        ),
-        shape = RoundedCornerShape(16.dp),
+        containerColor = if (checked) glassSelectedSurface() else liquidGlassSurfaceFill(),
+        contentPadding = PaddingValues(0.dp),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Surface(
                     shape = CircleShape,
-                    color = MaterialTheme.colorScheme.primaryContainer,
+                    color = glassAccent(),
                 ) {
                     Box(
                         modifier = Modifier.size(32.dp),
@@ -847,7 +828,7 @@ private fun StepCard(
                             text = (index + 1).toString(),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            color = glassOnAccent(),
                         )
 
 }
@@ -933,7 +914,7 @@ private fun StepCard(
                 SectionText(
                     label = stringResource(R.string.hajj_section_why),
                     text = why,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    contentColor = glassContent(),
                 )
                 if (showEnglishFallback) {
                     step.whyEn?.let { whyEn ->
@@ -942,7 +923,7 @@ private fun StepCard(
                             label = stringResource(R.string.hajj_section_why_en),
                             text = whyEn,
                             italic = true,
-                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                            contentColor = glassContent(),
                         )
 
 }
@@ -961,7 +942,7 @@ private fun StepCard(
                 SectionText(
                     label = stringResource(R.string.hajj_section_say),
                     text = say,
-                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                    contentColor = glassContent(),
                 )
                 if (showEnglishFallback) {
                     step.sayEn?.let { sayEn ->
@@ -970,7 +951,7 @@ private fun StepCard(
                             label = stringResource(R.string.hajj_section_say_en),
                             text = sayEn,
                             italic = true,
-                            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                            contentColor = glassContent(),
                         )
 
 }

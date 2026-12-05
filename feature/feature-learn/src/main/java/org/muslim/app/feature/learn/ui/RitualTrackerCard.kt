@@ -10,8 +10,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -23,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import org.muslim.app.core.ui.theme.IslamicCard
 import org.muslim.app.feature.learn.R
 import org.muslim.app.feature.learn.domain.RitualCounter
 
@@ -34,9 +33,9 @@ fun RitualTrackerCard(
     onSaiChanged: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(
+    IslamicCard(
         modifier = modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
     ) {
         Column(
             modifier = Modifier.padding(14.dp),

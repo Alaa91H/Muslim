@@ -7,11 +7,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
-import androidx.glance.Image
-import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
 import androidx.glance.action.clickable
@@ -41,13 +38,14 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.flow.first
+import org.muslim.app.core.common.design.MuslimThemePalette
+import org.muslim.app.core.common.design.resolveThemePalette
+import org.muslim.app.core.common.design.LiquidGlassSpec
 import org.muslim.app.feature.prayertimes.R
 import org.muslim.app.core.datastore.AppPreferencesRepository
 import org.muslim.app.core.datastore.prayer.PrayerSettingsRepository
 import org.muslim.app.core.common.prayer.Prayer
 import org.muslim.app.core.common.prayer.PrayerTimesCalculator
-import org.muslim.app.core.ui.theme.WidgetOrnamentSpec
-import org.muslim.app.core.ui.theme.widgetOrnamentSpec
 
 /**
  * Home-screen widget (Glance) showing the next prayer and a live countdown,
@@ -73,17 +71,17 @@ class PrayerTimesWidget : GlanceAppWidget() {
         val settings = entryPoint.settingsRepository().settings.first()
         val appPreferences = entryPoint.appPreferencesRepository().preferences.first()
         val use24h = appPreferences.timeFormat24h
-        val ornament = widgetOrnamentSpec(
-            style = appPreferences.ornamentStyle,
-            intensity = appPreferences.ornamentIntensity,
-        )
+        val colors = resolveThemePalette(
+            config = appPreferences.themeConfig,
+            highContrast = appPreferences.accessibilityHighContrast,
+        ).widgetPalette().toWidgetColors()
         val data = PrayerTimesWidgetData.compute(
             settings = settings,
             calculator = entryPoint.calculator(),
             nowMillis = System.currentTimeMillis(),
         )
         provideContent {
-            WidgetRoot(data, use24h, ornament)
+            WidgetRoot(data, use24h, colors)
         }
     }
 
@@ -120,13 +118,52 @@ interface PrayerTimesWidgetEntryPoint {
     fun appPreferencesRepository(): AppPreferencesRepository
 }
 
-// ---- Colors (deep-green Muslim surface + mint accent, see Color.kt) ----
+// ---- Liquid Glass widget palette: resolved from the same preferences as the app ----
 
-private val WidgetBg = ColorProvider(Color(0xFF00513E))
-private val WidgetOnBg = ColorProvider(Color(0xFFFFFFFF))
-private val WidgetAccent = ColorProvider(Color(0xFF9EF2D2))
-private val WidgetMuted = ColorProvider(Color(0xFFB2CCC0))
-private val WidgetHighlight = ColorProvider(Color(0x33FFFFFF))
+/** Pure colour mapping so the widget can be tested without a Glance host. */
+internal data class WidgetPalette(
+    val backgroundArgb: Int,
+    val glassArgb: Int,
+    val borderArgb: Int,
+    val onBackgroundArgb: Int,
+    val accentArgb: Int,
+    val mutedArgb: Int,
+    val highlightArgb: Int,
+    val selectedContentArgb: Int,
+)
+
+internal fun MuslimThemePalette.widgetPalette(): WidgetPalette = WidgetPalette(
+    backgroundArgb = backgroundArgb,
+    glassArgb = surfaceFillArgb,
+    borderArgb = surfaceBorderArgb,
+    onBackgroundArgb = onBackgroundArgb,
+    accentArgb = accentArgb,
+    mutedArgb = mutedContentArgb,
+    highlightArgb = selectedFillArgb,
+    selectedContentArgb = selectedContentArgb,
+)
+
+private data class WidgetColors(
+    val background: ColorProvider,
+    val glass: ColorProvider,
+    val border: ColorProvider,
+    val onBackground: ColorProvider,
+    val accent: ColorProvider,
+    val muted: ColorProvider,
+    val highlight: ColorProvider,
+    val selectedContent: ColorProvider,
+)
+
+private fun WidgetPalette.toWidgetColors(): WidgetColors = WidgetColors(
+    background = ColorProvider(Color(backgroundArgb)),
+    glass = ColorProvider(Color(glassArgb)),
+    border = ColorProvider(Color(borderArgb)),
+    onBackground = ColorProvider(Color(onBackgroundArgb)),
+    accent = ColorProvider(Color(accentArgb)),
+    muted = ColorProvider(Color(mutedArgb)),
+    highlight = ColorProvider(Color(highlightArgb)),
+    selectedContent = ColorProvider(Color(selectedContentArgb)),
+)
 
 private val PrayerNames = listOf(Prayer.Fajr, Prayer.Dhuhr, Prayer.Asr, Prayer.Maghrib, Prayer.Isha)
 
@@ -136,65 +173,63 @@ private val PrayerNames = listOf(Prayer.Fajr, Prayer.Dhuhr, Prayer.Asr, Prayer.M
 private fun WidgetRoot(
     data: PrayerTimesWidgetData,
     use24h: Boolean,
-    ornament: WidgetOrnamentSpec?,
+    colors: WidgetColors,
 ) {
     val size = LocalSize.current
+    val compact = size.width < 150.dp || size.height < 150.dp
     val openApp = PrayerTimesWidget.openAppIntent(LocalContext.current)
-    val modifier = GlanceModifier
+    val outer = GlanceModifier
         .fillMaxSize()
-        .background(WidgetBg)
-        .padding(12.dp)
+        .background(colors.background)
         .then(if (openApp != null) GlanceModifier.clickable(actionStartActivity(openApp)) else GlanceModifier)
+        .padding(if (compact) 6.dp else 10.dp)
 
-    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        WidgetOrnamentAccent(
-            ornament = ornament,
-            compact = size.width < 150.dp,
-        )
-        if (!data.hasLocation) {
-            NoLocationContent()
-        } else if (size.height >= 200.dp) {
-            LargeContent(data, use24h)
-        } else if (size.width >= 150.dp) {
-            MediumContent(data, use24h)
-        } else {
-            CompactContent(data, use24h)
+    Column(modifier = outer, horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            modifier = GlanceModifier
+                .fillMaxSize()
+                .background(colors.border)
+                .cornerRadius(LiquidGlassSpec.LargeRadiusDp.dp)
+                .padding(1.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Column(
+                modifier = GlanceModifier
+                    .fillMaxSize()
+                    .background(colors.glass)
+                    .cornerRadius((LiquidGlassSpec.LargeRadiusDp - 1).dp)
+                    .padding(if (compact) 8.dp else 12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                if (!data.hasLocation) {
+                    NoLocationContent(colors)
+                } else if (size.height >= 200.dp) {
+                    LargeContent(data, use24h, colors)
+                } else if (size.width >= 150.dp) {
+                    MediumContent(data, use24h, colors)
+                } else {
+                    CompactContent(data, use24h, colors)
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun WidgetOrnamentAccent(
-    ornament: WidgetOrnamentSpec?,
-    compact: Boolean,
-) {
-    if (ornament == null) return
-    Image(
-        provider = ImageProvider(ornament.drawableRes),
-        contentDescription = null,
-        colorFilter = ColorFilter.tint(
-            ColorProvider(Color(0xFFB49A62).copy(alpha = ornament.tintAlpha)),
-        ),
-        modifier = GlanceModifier.size(if (compact) 9.dp else 13.dp),
-    )
-    Spacer(GlanceModifier.height(if (compact) 1.dp else 3.dp))
-}
-
-@Composable
-private fun NoLocationContent() {
+private fun NoLocationContent(colors: WidgetColors) {
     val context = LocalContext.current
     Column(verticalAlignment = Alignment.CenterVertically, modifier = GlanceModifier.fillMaxSize()) {
         Text(
             text = context.getString(R.string.widget_no_location_title),
             style = TextStyle(
-                fontSize = 15.sp, fontWeight = FontWeight.Bold, color = WidgetOnBg, textAlign = TextAlign.Center,
+                fontSize = 15.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, textAlign = TextAlign.Center,
             ),
             maxLines = 2,
         )
         Spacer(GlanceModifier.height(4.dp))
         Text(
             text = context.getString(R.string.widget_no_location_hint),
-            style = TextStyle(fontSize = 11.sp, color = WidgetMuted, textAlign = TextAlign.Center),
+            style = TextStyle(fontSize = 11.sp, color = colors.muted, textAlign = TextAlign.Center),
             maxLines = 2,
         )
     }
@@ -203,25 +238,25 @@ private fun NoLocationContent() {
 // ---- Compact (110×110): next prayer name, time, countdown ----
 
 @Composable
-private fun CompactContent(data: PrayerTimesWidgetData, use24h: Boolean) {
+private fun CompactContent(data: PrayerTimesWidgetData, use24h: Boolean, colors: WidgetColors) {
     val context = LocalContext.current
     Column(verticalAlignment = Alignment.CenterVertically, modifier = GlanceModifier.fillMaxSize()) {
         Text(
             text = data.nextPrayer?.let { context.getString(prayerNameRes(it)) }
                 ?: context.getString(R.string.widget_no_times),
-            style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Bold, color = WidgetOnBg, textAlign = TextAlign.Center),
+            style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, textAlign = TextAlign.Center),
+            maxLines = 1,
+        )
+        Spacer(GlanceModifier.height(1.dp))
+        Text(
+            text = data.nextPrayerAt?.let { TimeFormats.short(it, use24h) } ?: "—",
+            style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.accent, textAlign = TextAlign.Center),
             maxLines = 1,
         )
         Spacer(GlanceModifier.height(2.dp))
         Text(
-            text = data.nextPrayerAt?.let { TimeFormats.short(it, use24h) } ?: "—",
-            style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Bold, color = WidgetAccent, textAlign = TextAlign.Center),
-            maxLines = 1,
-        )
-        Spacer(GlanceModifier.height(4.dp))
-        Text(
             text = formatCountdown(data.countdownSeconds),
-            style = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.Bold, color = WidgetOnBg, textAlign = TextAlign.Center),
+            style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, textAlign = TextAlign.Center),
             maxLines = 1,
         )
     }
@@ -230,19 +265,19 @@ private fun CompactContent(data: PrayerTimesWidgetData, use24h: Boolean) {
 // ---- Medium (180×180): adds location + a compact five-times grid ----
 
 @Composable
-private fun MediumContent(data: PrayerTimesWidgetData, use24h: Boolean) {
+private fun MediumContent(data: PrayerTimesWidgetData, use24h: Boolean, colors: WidgetColors) {
     val context = LocalContext.current
     Column(modifier = GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
         Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = context.getString(R.string.widget_next_prayer),
-                style = TextStyle(fontSize = 11.sp, color = WidgetMuted),
+                style = TextStyle(fontSize = 11.sp, color = colors.muted),
                 maxLines = 1,
                 modifier = GlanceModifier.defaultWeight(),
             )
             Text(
                 text = data.locationName,
-                style = TextStyle(fontSize = 11.sp, color = WidgetMuted, textAlign = TextAlign.End),
+                style = TextStyle(fontSize = 11.sp, color = colors.muted, textAlign = TextAlign.End),
                 maxLines = 1,
             )
         }
@@ -250,67 +285,67 @@ private fun MediumContent(data: PrayerTimesWidgetData, use24h: Boolean) {
         Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = data.nextPrayer?.let { context.getString(prayerNameRes(it)) } ?: "—",
-                style = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold, color = WidgetOnBg),
+                style = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.onBackground),
                 maxLines = 1,
                 modifier = GlanceModifier.defaultWeight(),
             )
             Text(
                 text = data.nextPrayerAt?.let { TimeFormats.short(it, use24h) } ?: "—",
-                style = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.Bold, color = WidgetAccent),
+                style = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.Bold, color = colors.accent),
                 maxLines = 1,
             )
         }
         Spacer(GlanceModifier.height(4.dp))
         Text(
             text = formatCountdown(data.countdownSeconds),
-            style = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.Bold, color = WidgetOnBg),
+            style = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.Bold, color = colors.onBackground),
             maxLines = 1,
         )
         Spacer(GlanceModifier.height(8.dp))
-        PrayerTimesGrid(data, use24h)
+        PrayerTimesGrid(data, use24h, colors)
     }
 }
 
 // ---- Large (250×250): full table with the next prayer highlighted ----
 
 @Composable
-private fun LargeContent(data: PrayerTimesWidgetData, use24h: Boolean) {
+private fun LargeContent(data: PrayerTimesWidgetData, use24h: Boolean, colors: WidgetColors) {
     val context = LocalContext.current
     Column(modifier = GlanceModifier.fillMaxSize()) {
         Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = GlanceModifier.defaultWeight()) {
                 Text(
                     text = context.getString(R.string.widget_next_prayer),
-                    style = TextStyle(fontSize = 12.sp, color = WidgetMuted),
+                    style = TextStyle(fontSize = 12.sp, color = colors.muted),
                     maxLines = 1,
                 )
                 Spacer(GlanceModifier.height(2.dp))
                 Text(
                     text = data.nextPrayer?.let { context.getString(prayerNameRes(it)) } ?: "—",
-                    style = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.Bold, color = WidgetOnBg),
+                    style = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.Bold, color = colors.onBackground),
                     maxLines = 1,
                 )
             }
             Column(horizontalAlignment = Alignment.End) {
                 Text(
                     text = data.nextPrayerAt?.let { TimeFormats.short(it, use24h) } ?: "—",
-                    style = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold, color = WidgetAccent),
+                    style = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold, color = colors.accent),
                     maxLines = 1,
                 )
                 Spacer(GlanceModifier.height(2.dp))
                 Text(
                     text = formatCountdown(data.countdownSeconds),
-                    style = TextStyle(fontSize = 22.sp, fontWeight = FontWeight.Bold, color = WidgetOnBg),
+                    style = TextStyle(fontSize = 22.sp, fontWeight = FontWeight.Bold, color = colors.onBackground),
                     maxLines = 1,
                 )
             }
         }
         Spacer(GlanceModifier.height(14.dp))
-        PrayerTimesTable(data, use24h)
+        PrayerTimesTable(data, use24h, colors)
         Spacer(GlanceModifier.height(8.dp))
         Text(
             text = data.locationName,
-            style = TextStyle(fontSize = 11.sp, color = WidgetMuted, textAlign = TextAlign.End),
+            style = TextStyle(fontSize = 11.sp, color = colors.muted, textAlign = TextAlign.End),
             maxLines = 1,
             modifier = GlanceModifier.fillMaxWidth(),
         )
@@ -321,17 +356,17 @@ private fun LargeContent(data: PrayerTimesWidgetData, use24h: Boolean) {
 
 /** Compact two-row grid of today's five times (used by the medium size). */
 @Composable
-private fun PrayerTimesGrid(data: PrayerTimesWidgetData, use24h: Boolean) {
+private fun PrayerTimesGrid(data: PrayerTimesWidgetData, use24h: Boolean, colors: WidgetColors) {
     val context = LocalContext.current
     Column(modifier = GlanceModifier.fillMaxWidth()) {
-        PrayerTimesGridRow(context, data, use24h, PrayerNames.subList(0, 3))
+        PrayerTimesGridRow(context, data, use24h, PrayerNames.subList(0, 3), colors)
         Spacer(GlanceModifier.height(4.dp))
-        PrayerTimesGridRow(context, data, use24h, PrayerNames.subList(3, 5))
+        PrayerTimesGridRow(context, data, use24h, PrayerNames.subList(3, 5), colors)
     }
 }
 
 @Composable
-private fun PrayerTimesGridRow(context: Context, data: PrayerTimesWidgetData, use24h: Boolean, prayers: List<Prayer>) {
+private fun PrayerTimesGridRow(context: Context, data: PrayerTimesWidgetData, use24h: Boolean, prayers: List<Prayer>, colors: WidgetColors) {
     Row(modifier = GlanceModifier.fillMaxWidth()) {
         prayers.forEach { prayer ->
             Column(
@@ -340,12 +375,12 @@ private fun PrayerTimesGridRow(context: Context, data: PrayerTimesWidgetData, us
             ) {
                 Text(
                     text = context.getString(prayerNameRes(prayer)),
-                    style = TextStyle(fontSize = 10.sp, color = WidgetMuted),
+                    style = TextStyle(fontSize = 10.sp, color = colors.muted),
                     maxLines = 1,
                 )
                 Text(
                     text = data.times[prayer]?.let { TimeFormats.short(it, use24h) } ?: "—",
-                    style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium, color = WidgetOnBg),
+                    style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium, color = colors.onBackground),
                     maxLines = 1,
                 )
             }
@@ -355,7 +390,7 @@ private fun PrayerTimesGridRow(context: Context, data: PrayerTimesWidgetData, us
 
 /** Full five-row table, highlighting the next prayer (used by the large size). */
 @Composable
-private fun PrayerTimesTable(data: PrayerTimesWidgetData, use24h: Boolean) {
+private fun PrayerTimesTable(data: PrayerTimesWidgetData, use24h: Boolean, colors: WidgetColors) {
     val context = LocalContext.current
     Column(modifier = GlanceModifier.fillMaxWidth()) {
         PrayerNames.forEach { prayer ->
@@ -364,7 +399,7 @@ private fun PrayerTimesTable(data: PrayerTimesWidgetData, use24h: Boolean) {
                 modifier = GlanceModifier
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp, vertical = 6.dp)
-                    .then(if (isNext) GlanceModifier.background(WidgetHighlight).cornerRadius(8.dp) else GlanceModifier),
+                    .then(if (isNext) GlanceModifier.background(colors.highlight).cornerRadius(8.dp) else GlanceModifier),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -372,7 +407,7 @@ private fun PrayerTimesTable(data: PrayerTimesWidgetData, use24h: Boolean) {
                     style = TextStyle(
                         fontSize = 14.sp,
                         fontWeight = if (isNext) FontWeight.Bold else FontWeight.Normal,
-                        color = if (isNext) WidgetOnBg else WidgetMuted,
+                        color = if (isNext) colors.selectedContent else colors.muted,
                     ),
                     maxLines = 1,
                     modifier = GlanceModifier.defaultWeight(),
@@ -382,7 +417,7 @@ private fun PrayerTimesTable(data: PrayerTimesWidgetData, use24h: Boolean) {
                     style = TextStyle(
                         fontSize = 14.sp,
                         fontWeight = if (isNext) FontWeight.Bold else FontWeight.Normal,
-                        color = if (isNext) WidgetAccent else WidgetOnBg,
+                        color = if (isNext) colors.selectedContent else colors.onBackground,
                     ),
                     maxLines = 1,
                 )

@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">အဆုံးသတ်ရန်</string>
     <string name="quran_range_whole_surah">စူရဟ်တစ်ခုလုံး</string>
     <string name="quran_range_whole_surah_short">စူရဟ်</string>
-    <string name="quran_reader_theme">စာဖတ်ခြင်း ဆောင်ပုဒ်</string>
     <string name="quran_recitation_notif_pause">ခဏရပ်ပါ။</string>
     <string name="quran_recitation_notif_paused">ရပ်ထားသည်။</string>
     <string name="quran_recitation_notif_play">ကစားပါ။</string>

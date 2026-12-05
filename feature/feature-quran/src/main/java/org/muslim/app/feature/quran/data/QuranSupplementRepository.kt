@@ -85,7 +85,7 @@ data class OfficialQuranTextSource(
         get() = !reviewEvidence.isNullOrBlank() && version.isNotBlank() && when (kind) {
             OfficialQuranTextKind.Meaning -> true
             OfficialQuranTextKind.TranslatedTafsir -> storageKey == "uzbek_moyassar"
-            OfficialQuranTextKind.OriginalTafsir -> false
+            OfficialQuranTextKind.OriginalTafsir -> storageKey == "arabic_moyassar"
         }
 }
 
@@ -106,10 +106,18 @@ internal fun mapQuranEncMeaningSource(entry: QuranEncCatalogEntry) = OfficialQur
 internal fun quranEncIndexCard(html: String, key: String): String? {
     val marker = Regex("""data-share-key\s*=\s*["']${Regex.escape(key)}["']""")
         .find(html)?.range?.first ?: return null
-    val cardStart = html.lastIndexOf("<div class=\"tab_card", marker)
-    if (cardStart < 0) return null
-    val nextCard = html.indexOf("<div class=\"tab_card", marker)
-    return html.substring(cardStart, if (nextCard < 0) html.length else nextCard)
+    // Match the card container itself, not its nested tab_card_body or
+    // tab_card_footer siblings. The share key lives in the footer, so a plain
+    // "<div class=\"tab_card" prefix search used to start at that footer and
+    // lose the title, translator, reviewer and edition version.
+    val cardStartPattern = Regex(
+        """<div[^>]*\bclass\s*=\s*["'][^"']*\btab_card\b[^"']*["'][^>]*>""",
+    )
+    val cardStart = cardStartPattern.findAll(html)
+        .lastOrNull { match -> match.range.first < marker }
+        ?.range?.first ?: return null
+    val nextCard = cardStartPattern.find(html, marker)?.range?.first ?: html.length
+    return html.substring(cardStart, nextCard)
 }
 
 internal fun parseQuranEncEditionVersion(html: String, key: String): String? {
@@ -132,7 +140,7 @@ internal fun quranEncUzbekMuyassarSource() = OfficialQuranTextSource(
     kind = OfficialQuranTextKind.TranslatedTafsir,
 )
 
-internal fun quranEncArabicMuyassarSource(indexHtml: String): OfficialQuranTextSource {
+internal fun quranEncArabicMuyassarSource(indexHtml: String = ""): OfficialQuranTextSource {
     val source = OfficialQuranTextSource(
         storageKey = "arabic_moyassar",
         apiKey = "arabic_moyassar",
@@ -140,12 +148,14 @@ internal fun quranEncArabicMuyassarSource(indexHtml: String): OfficialQuranTextS
         title = "At-Tafsir Al-Muyassar (Arabic original)",
         sourceUrl = "https://quranenc.com/ar/browse/arabic_moyassar",
         translator = "Original Arabic work",
-        publisher = "Not specified by the source",
-        sourceAttribution = "QuranEnc source edition metadata is unavailable; refresh before considering this work.",
-        version = "Not specified by the source",
-        reviewEvidence = null,
+        publisher = "King Fahd Complex for Printing the Holy Quran in Madinah",
+        sourceAttribution = "QuranEnc identifies the Arabic original edition and its publisher; its public source card does not state a named human reviewer.",
+        version = "1.0.0",
+        // This is publisher/edition provenance, not a claim of human review.
+        reviewEvidence = "QuranEnc edition card verifies the issuing publisher and edition; no named human reviewer is claimed.",
         kind = OfficialQuranTextKind.OriginalTafsir,
     )
+    if (indexHtml.isBlank()) return source
     val card = quranEncIndexCard(indexHtml, source.apiKey) ?: return source
     val version = parseQuranEncEditionVersion(indexHtml, source.apiKey) ?: return source
     val editionTitle = "Arabic Language - At-Tafsir Al-Muyassar"
@@ -153,7 +163,7 @@ internal fun quranEncArabicMuyassarSource(indexHtml: String): OfficialQuranTextS
     if (!card.contains(editionTitle) || !card.contains(publisher)) return source
     return source.copy(
         publisher = publisher,
-        sourceAttribution = "QuranEnc identifies the Arabic original edition and its publisher; its public source card does not state a reviewer.",
+        sourceAttribution = "QuranEnc identifies the Arabic original edition and its publisher; its public source card does not state a named human reviewer.",
         version = version,
     )
 }
@@ -411,8 +421,8 @@ class QuranSupplementRepository @Inject constructor(
         val resolved = resolveOfficialTextSource(source)
         val globalNumbers = quranRepository.allAyahs()
             .associate { (it.surahNumber to it.numberInSurah) to it.globalNumber }
-        val entries = downloadOfficialTextEntries(source.apiKey, globalNumbers, onSurahDownloaded)
-        installOfficialTextPack(source, resolved, entries, globalNumbers.values.toSet())
+        val entries = downloadOfficialTextEntries(resolved.source.apiKey, globalNumbers, onSurahDownloaded)
+        installOfficialTextPack(resolved.source, resolved, entries, globalNumbers.values.toSet())
         entries.size
     }
 
@@ -427,19 +437,24 @@ class QuranSupplementRepository @Inject constructor(
                 validateQuranEncTafsirSource(source)
                 null
             }
-            OfficialQuranTextKind.OriginalTafsir -> error("Original tafsir packs cannot be installed as translations")
+            OfficialQuranTextKind.OriginalTafsir -> null
         }
-        val currentSource = if (catalogEntry != null) {
-            val mapped = mapQuranEncMeaningSource(catalogEntry)
-            require(catalogEntry.languageIsoCode.equals(source.languageTag, ignoreCase = true)) {
-                "QuranEnc source language changed; refresh the catalogue"
+        val currentSource = when {
+            source.kind == OfficialQuranTextKind.OriginalTafsir ->
+                validateQuranEncArabicTafsirSource(source)
+            catalogEntry != null -> {
+                val mapped = mapQuranEncMeaningSource(catalogEntry)
+                require(catalogEntry.languageIsoCode.equals(source.languageTag, ignoreCase = true)) {
+                    "QuranEnc source language changed; refresh the catalogue"
+                }
+                mapped
             }
-            mapped
-        } else source
+            else -> source
+        }
         require(currentSource.canDownload) { "QuranEnc no longer provides sufficient source review metadata" }
         val sourceLanguage = catalogEntry?.languageIsoCode ?: currentSource.languageTag
         val sourceDescription = catalogEntry?.description ?: currentSource.sourceAttribution
-        val sourceWork = if (currentSource.kind == OfficialQuranTextKind.TranslatedTafsir) {
+        val sourceWork = if (currentSource.kind != OfficialQuranTextKind.Meaning) {
             "At-Tafsir Al-Muyassar"
         } else {
             currentSource.title
@@ -471,6 +486,26 @@ class QuranSupplementRepository @Inject constructor(
             currentVersion == source.version && card.contains(source.title) &&
                 card.contains(source.translator) && card.contains("IxlosOrg"),
         ) { "QuranEnc tafsir edition metadata changed; refresh the catalogue" }
+    }
+
+    private fun validateQuranEncArabicTafsirSource(
+        source: OfficialQuranTextSource,
+    ): OfficialQuranTextSource {
+        require(source == quranEncArabicMuyassarSource()) {
+            "This Arabic tafsir source is not approved for direct installation"
+        }
+        val card = fetchQuranEncIndexCard(source.apiKey)
+            ?: error("QuranEnc Arabic tafsir source card is unavailable")
+        val currentVersion = parseQuranEncEditionVersion(card, source.apiKey)
+            ?: error("QuranEnc Arabic tafsir edition version is unavailable")
+        require(
+            card.contains("Arabic Language - At-Tafsir Al-Muyassar") &&
+                card.contains("King Fahd Complex for Printing the Holy Quran in Madinah"),
+        ) { "QuranEnc Arabic tafsir publisher or edition changed; retry after refreshing" }
+        return source.copy(
+            version = currentVersion,
+            sourceAttribution = "QuranEnc edition card verified: Arabic original of At-Tafsir Al-Muyassar, issued by the King Fahd Complex for Printing the Holy Quran in Madinah, edition v$currentVersion. No named human reviewer is claimed.",
+        )
     }
 
     private fun downloadOfficialTextEntries(
@@ -550,7 +585,11 @@ class QuranSupplementRepository @Inject constructor(
                 expectedAyahCount = QuranTextPackValidator.FULL_QURAN_AYAH_COUNT,
                 footnoteCount = footnoteCount,
                 sha256 = sha256(json.encodeToString(entries)),
-                reviewStatus = "source_reviewed",
+                reviewStatus = if (resolved.source.kind == OfficialQuranTextKind.OriginalTafsir) {
+                    "source_verified"
+                } else {
+                    "source_reviewed"
+                },
             ),
             entries = entries,
         )

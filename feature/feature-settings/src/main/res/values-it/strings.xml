@@ -99,8 +99,6 @@
     <string name="settings_about">A proposito di musulmani</string>
     <string name="settings_about_desc">Versione, licenza e principi</string>
     <string name="settings_back">Indietro</string>
-    <string name="settings_dynamic_color">Colore dinamico</string>
-    <string name="settings_dynamic_color_desc">Usa i colori dello sfondo (Material You) su Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Inglese</string>
     <string name="settings_language_system">Predefinito del sistema</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Riduci le animazioni</string>
     <string name="settings_reduce_animations_desc">Disabilita i movimenti non essenziali per l\'accessibilità</string>
     <string name="settings_section_about">Circa</string>
-    <string name="settings_section_appearance">Aspetto</string>
     <string name="settings_section_data">Dati e privacy</string>
     <string name="settings_section_language">Lingua</string>
     <string name="settings_section_prayer">Preghiera e Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Di più</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Corano</string>
-    <string name="settings_theme_dark">Buio</string>
-    <string name="settings_theme_light">Luce</string>
-    <string name="settings_theme_mode">Tema</string>
-    <string name="settings_theme_system">Sistema</string>
     <string name="settings_title">Impostazioni</string>
     <string name="settings_section_time_format">Formato ora</string>
     <string name="settings_time_12">12 ore (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Aprire la pagina delle versioni nel browser</string>
     <string name="settings_section_managers">Gestori e autorizzazioni</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Spento</string>
     <string name="settings_search_clear">Cancella ricerca</string>
     <string name="settings_updates_last_successful">Ultimo controllo: %1$s</string>
 </resources>

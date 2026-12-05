@@ -3,7 +3,6 @@ package org.muslim.app.feature.scholarlibrary.ui
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -36,11 +35,7 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.Highlight
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -48,7 +43,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -71,7 +65,14 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.feature.scholarlibrary.R
+import org.muslim.app.core.ui.theme.GlassAlertDialog
+import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.glassMutedContent
+import org.muslim.app.core.ui.theme.IslamicPrimaryButton
+import org.muslim.app.core.ui.theme.IslamicSecondaryButton
 import org.muslim.app.core.ui.theme.MuslimAdaptiveScreen
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.liquidGlassSurfaceFill
 import org.muslim.app.core.ui.theme.MuslimMenuAction
 import org.muslim.app.core.ui.theme.MuslimOverflowMenu
 import org.muslim.app.core.ui.theme.MuslimScreen
@@ -593,8 +594,9 @@ private fun LazyListScope.studyActivityItems(
 ) {
     val summary = state.studyActivitySummary
     item {
-        Card(
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        IslamicCard(
+            contentPadding = PaddingValues(0.dp),
+            containerColor = glassSelectedSurface(),
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
@@ -618,7 +620,7 @@ private fun LazyListScope.studyActivityItems(
                         summary.study.dueCards,
                     ),
                 )
-                Button(onClick = onOpenReviewCenter) {
+                IslamicPrimaryButton(onClick = onOpenReviewCenter) {
                     Text(stringResource(R.string.scholar_library_open_review_center))
                 }
             }
@@ -639,7 +641,7 @@ private fun LazyListScope.studySessionItems(
     items(sessions, key = { "session_${it.id}" }) { session ->
         val pathTitle = state.studyPaths.firstOrNull { it.id == session.pathId }?.title ?: session.pathId
         val bookTitle = state.books.firstOrNull { it.id == session.bookId }?.title ?: session.bookId
-        Card {
+        IslamicCard(contentPadding = PaddingValues(0.dp)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(pathTitle, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 Text(bookTitle, style = MaterialTheme.typography.bodyMedium)
@@ -653,7 +655,7 @@ private fun LazyListScope.studySessionItems(
                 )
                 when (session.status) {
                     ScholarStudySessionStatus.InProgress -> {
-                        Button(onClick = { onOpenSession(session.pathId) }) {
+                        IslamicPrimaryButton(onClick = { onOpenSession(session.pathId) }) {
                             Text(stringResource(R.string.scholar_library_resume_session))
                         }
                     }
@@ -685,7 +687,10 @@ private fun LazyListScope.studyReviewItems(
 ) {
     val dueCards = state.flashcards.filter { it.card.dueAtEpochMillis <= System.currentTimeMillis() }
     item {
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+        IslamicCard(
+            contentPadding = PaddingValues(0.dp),
+            containerColor = glassSelectedSurface(),
+        ) {
             Column(Modifier.padding(16.dp)) {
                 Text(
                     stringResource(R.string.scholar_library_review_title),
@@ -740,7 +745,7 @@ private fun LazyListScope.studyMasteryItems(state: ScholarLibraryUiState) {
         return
     }
     items(state.categoryMastery, key = { "mastery_${it.category.name}" }) { mastery ->
-        Card {
+        IslamicCard(contentPadding = PaddingValues(0.dp)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 Text(
                     mastery.category.label,
@@ -775,7 +780,7 @@ private fun LazyListScope.studyBookmarkItems(
         return
     }
     items(state.bookmarks, key = { it.bookmark.passageId }) { bookmark ->
-        Card {
+        IslamicCard(contentPadding = PaddingValues(0.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -804,7 +809,10 @@ private fun LazyListScope.studyHighlightItems(
         return
     }
     items(state.highlights, key = { it.highlight.id }) { highlight ->
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
+        IslamicCard(
+            contentPadding = PaddingValues(0.dp),
+            containerColor = glassSelectedSurface(),
+        ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     highlight.highlight.quote,
@@ -836,7 +844,7 @@ private fun LazyListScope.studyNoteItems(
         return
     }
     items(state.notes, key = { it.note.id }) { note ->
-        Card {
+        IslamicCard(contentPadding = PaddingValues(0.dp)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(note.note.text, style = MaterialTheme.typography.bodyLarge)
                 CitationLabel(note.citation)
@@ -859,7 +867,10 @@ private fun LibraryIntroCard(
     onImport: () -> Unit,
     onOpenStudyDesk: () -> Unit,
 ) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+    IslamicCard(
+        contentPadding = PaddingValues(0.dp),
+        containerColor = glassSelectedSurface(),
+    ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.AutoMirrored.Filled.LibraryBooks, contentDescription = null, modifier = Modifier.size(28.dp))
@@ -871,12 +882,12 @@ private fun LibraryIntroCard(
             }
             Text(stringResource(R.string.scholar_library_license_boundary), style = MaterialTheme.typography.bodySmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = onImport) {
+                IslamicSecondaryButton(onClick = onImport) {
                     Icon(Icons.Filled.Download, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.scholar_library_import_pack))
                 }
-                Button(onClick = onOpenStudyDesk) {
+                IslamicPrimaryButton(onClick = onOpenStudyDesk) {
                     Icon(Icons.Filled.FlashOn, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.scholar_library_study_desk))
@@ -892,7 +903,11 @@ private fun BookCard(
     progress: ScholarReadingProgress? = null,
     onClick: () -> Unit,
 ) {
-    Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+    IslamicCard(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(0.dp),
+        onClick = onClick,
+    ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
@@ -929,7 +944,7 @@ private fun BookCard(
 
 @Composable
 private fun BookMetadataCard(book: ScholarBook) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+    IslamicCard(contentPadding = PaddingValues(0.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(book.author, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             book.subtitle?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
@@ -978,13 +993,10 @@ private fun PassageCard(
     onToggleHighlight: () -> Unit = {},
     onMarkStudied: () -> Unit = {},
 ) {
-    Card(
+    IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        colors = if (isHighlighted) {
-            CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
-        } else {
-            CardDefaults.cardColors()
-        },
+        contentPadding = PaddingValues(0.dp),
+        containerColor = if (isHighlighted) glassSelectedSurface() else liquidGlassSurfaceFill(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(passage.chapter, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
@@ -995,17 +1007,17 @@ private fun PassageCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    OutlinedButton(onClick = onAddNote) {
+                    IslamicSecondaryButton(onClick = onAddNote) {
                         Icon(Icons.AutoMirrored.Filled.NoteAdd, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
                         Text(stringResource(R.string.scholar_library_add_note))
                     }
-                    OutlinedButton(onClick = onAddFlashcard) {
+                    IslamicSecondaryButton(onClick = onAddFlashcard) {
                         Icon(Icons.Filled.Add, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
                         Text(stringResource(R.string.scholar_library_add_flashcard))
                     }
-                    OutlinedButton(onClick = onToggleBookmark) {
+                    IslamicSecondaryButton(onClick = onToggleBookmark) {
                         Icon(
                             if (isBookmarked) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
                             contentDescription = null,
@@ -1018,7 +1030,7 @@ private fun PassageCard(
                             ),
                         )
                     }
-                    OutlinedButton(onClick = onToggleHighlight) {
+                    IslamicSecondaryButton(onClick = onToggleHighlight) {
                         Icon(Icons.Filled.Highlight, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
                         Text(
@@ -1028,7 +1040,7 @@ private fun PassageCard(
                             ),
                         )
                     }
-                    OutlinedButton(onClick = onMarkStudied) {
+                    IslamicSecondaryButton(onClick = onMarkStudied) {
                         Icon(Icons.Filled.Check, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
                         Text(stringResource(R.string.scholar_library_mark_studied))
@@ -1059,7 +1071,10 @@ private fun FlashcardCard(
     onRate: (ScholarReviewRating) -> Unit,
     onDelete: () -> Unit,
 ) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
+    IslamicCard(
+        contentPadding = PaddingValues(0.dp),
+        containerColor = glassSelectedSurface(),
+    ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(card.card.front, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             if (showAnswer) {
@@ -1079,18 +1094,18 @@ private fun FlashcardCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    OutlinedButton(onClick = { onRate(ScholarReviewRating.Again) }) {
+                    IslamicSecondaryButton(onClick = { onRate(ScholarReviewRating.Again) }) {
                         Text(stringResource(R.string.scholar_library_rating_again))
                     }
-                    OutlinedButton(onClick = { onRate(ScholarReviewRating.Hard) }) {
+                    IslamicSecondaryButton(onClick = { onRate(ScholarReviewRating.Hard) }) {
                         Text(stringResource(R.string.scholar_library_rating_hard))
                     }
-                    Button(onClick = { onRate(ScholarReviewRating.Good) }) {
+                    IslamicPrimaryButton(onClick = { onRate(ScholarReviewRating.Good) }) {
                         Icon(Icons.Filled.Check, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
                         Text(stringResource(R.string.scholar_library_rating_good))
                     }
-                    OutlinedButton(onClick = { onRate(ScholarReviewRating.Easy) }) {
+                    IslamicSecondaryButton(onClick = { onRate(ScholarReviewRating.Easy) }) {
                         Text(stringResource(R.string.scholar_library_rating_easy))
                     }
                     IconButton(onClick = onDelete) {
@@ -1101,7 +1116,7 @@ private fun FlashcardCard(
                     }
                 }
             } else {
-                Button(onClick = onReveal) { Text(stringResource(R.string.scholar_library_show_answer)) }
+                IslamicPrimaryButton(onClick = onReveal) { Text(stringResource(R.string.scholar_library_show_answer)) }
             }
         }
     }
@@ -1116,7 +1131,7 @@ private fun TextEntryDialog(
     onConfirm: (String) -> Unit,
 ) {
     var text by remember { mutableStateOf("") }
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = { OutlinedTextField(value = text, onValueChange = { text = it }, label = { Text(label) }, modifier = Modifier.fillMaxWidth()) },
@@ -1129,7 +1144,7 @@ private fun TextEntryDialog(
 private fun FlashcardDialog(onDismiss: () -> Unit, onConfirm: (String, String) -> Unit) {
     var front by remember { mutableStateOf("") }
     var back by remember { mutableStateOf("") }
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.scholar_library_add_flashcard)) },
         text = {
@@ -1154,10 +1169,12 @@ private fun SectionLabel(text: String) {
 
 @Composable
 private fun EmptyState(text: String) {
-    Text(
-        text,
-        modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant).padding(16.dp),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
+    IslamicCard(contentPadding = PaddingValues(0.dp)) {
+        Text(
+            text,
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            style = MaterialTheme.typography.bodyMedium,
+            color = glassMutedContent(),
+        )
+    }
 }

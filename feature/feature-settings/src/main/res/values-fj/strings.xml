@@ -99,8 +99,6 @@
     <string name="settings_about">Me baleta na Musolomani</string>
     <string name="settings_about_desc">Vakadewa, laiseni kei na ivakavuvuli</string>
     <string name="settings_back">Lesu tale</string>
-    <string name="settings_dynamic_color">Roka kaukauwa</string>
-    <string name="settings_dynamic_color_desc">Vakayagataka na nomu roka ni pepa (Iyaya O iko) ena Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Vakavalagi</string>
     <string name="settings_language_system">Na ivakarau ni ivakarau</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Vakalailaitaka na veivakamarautaki</string>
     <string name="settings_reduce_animations_desc">Vakacacana na toso sega ni bibi me baleta na rawati</string>
     <string name="settings_section_about">Me baleta</string>
-    <string name="settings_section_appearance">Kena irairai</string>
     <string name="settings_section_data">Itukutuku kei na veika vakaitaukei</string>
     <string name="settings_section_language">Vosa</string>
     <string name="settings_section_prayer">Masu kei na Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Levu cake</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Koran</string>
-    <string name="settings_theme_dark">Butobuto</string>
-    <string name="settings_theme_light">Rarama</string>
-    <string name="settings_theme_mode">Ulutaga</string>
-    <string name="settings_theme_system">Sistema</string>
     <string name="settings_title">Tuvatuva</string>
     <string name="settings_section_time_format">Na ituvatuva ni gauna</string>
     <string name="settings_time_12">12-auwa (Mataka/yakavi)</string>
@@ -184,20 +177,6 @@
     <string name="update_open_releases">Dolava na tabana ni veivakagalalataki ena barausa .</string>
     <string name="settings_section_managers">Manidia &amp; Veivakadonui</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
     <string name="settings_search_clear">Vakasavasavataka na vakasaqaqara</string>
     <string name="settings_updates_last_successful">iOtioti ni jeke: %1$s.</string>
 </resources>

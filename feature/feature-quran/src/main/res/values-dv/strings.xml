@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">ނިންމާލަން</string>
     <string name="quran_range_whole_surah">މުޅި ސޫރަތެވެ</string>
     <string name="quran_range_whole_surah_short">ސޫރަތެވެ</string>
-    <string name="quran_reader_theme">ކިޔެވުމުގެ ތީމް</string>
     <string name="quran_recitation_notif_pause">މަޑުޖައްސާލާށެވެ</string>
     <string name="quran_recitation_notif_paused">މަޑުޖައްސާލިއެވެ</string>
     <string name="quran_recitation_notif_play">ކުޅެން</string>

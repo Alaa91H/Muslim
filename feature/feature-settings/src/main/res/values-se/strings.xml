@@ -99,8 +99,6 @@
     <string name="settings_about">Muslimaid birra</string>
     <string name="settings_about_desc">Veršuvdna, liseansa ja prinsihpat</string>
     <string name="settings_back">Ruovttoluotta</string>
-    <string name="settings_dynamic_color">Dynámalaš ivdni</string>
-    <string name="settings_dynamic_color_desc">Geavat iežat tapehta ivnniid (Material You) Android 12+:s</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">eaŋgalasgiella</string>
     <string name="settings_language_system">Systema standárda</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Unnida animašuvnnaid</string>
     <string name="settings_reduce_animations_desc">Deaktivere ii-dárbbašlaš lihkadusa olámuttosvuođa dihte</string>
     <string name="settings_section_about">Birra</string>
-    <string name="settings_section_appearance">Čájáhus</string>
     <string name="settings_section_data">Dieđut ja persovnnalašvuohta</string>
     <string name="settings_section_language">Giella</string>
     <string name="settings_section_prayer">Rohkos ja Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Eanet</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Korana</string>
-    <string name="settings_theme_dark">Divrras</string>
-    <string name="settings_theme_light">Čuovga</string>
-    <string name="settings_theme_mode">Fáddá</string>
-    <string name="settings_theme_system">Systema</string>
     <string name="settings_title">Ásahusat</string>
     <string name="settings_section_time_format">Áigehápmi</string>
     <string name="settings_time_12">12-diimmu (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Rahpat almmuhansiiddu neahttačujuhusas</string>
     <string name="settings_section_managers">Jođiheaddjit ja lobit</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Heaittihuvvon</string>
     <string name="settings_search_clear">Buhtte ohcama</string>
     <string name="settings_updates_last_successful">Maŋimuš dárkkisteapmi: %1$s</string>
 </resources>

@@ -99,8 +99,6 @@
     <string name="settings_about">เกี่ยวกับมุสลิม</string>
     <string name="settings_about_desc">เวอร์ชัน ใบอนุญาต และหลักการ</string>
     <string name="settings_back">กลับ</string>
-    <string name="settings_dynamic_color">สีแบบไดนามิก</string>
-    <string name="settings_dynamic_color_desc">ใช้สีวอลเปเปอร์ของคุณ (Material You) บน Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">อังกฤษ</string>
     <string name="settings_language_system">ค่าเริ่มต้นของระบบ</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">ลดภาพเคลื่อนไหว</string>
     <string name="settings_reduce_animations_desc">ปิดการใช้งานการเคลื่อนไหวที่ไม่จำเป็นสำหรับการเข้าถึง</string>
     <string name="settings_section_about">เกี่ยวกับ</string>
-    <string name="settings_section_appearance">ลักษณะที่ปรากฏ</string>
     <string name="settings_section_data">ข้อมูลและความเป็นส่วนตัว</string>
     <string name="settings_section_language">ภาษา</string>
     <string name="settings_section_prayer">คำอธิษฐานและอาซาน</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">เพิ่มเติม</string>
     <string name="settings_start_qibla">กิบลัต</string>
     <string name="settings_start_quran">อัลกุรอาน</string>
-    <string name="settings_theme_dark">มืด</string>
-    <string name="settings_theme_light">เบา</string>
-    <string name="settings_theme_mode">ธีม</string>
-    <string name="settings_theme_system">ระบบ</string>
     <string name="settings_title">การตั้งค่า</string>
     <string name="settings_section_time_format">รูปแบบเวลา</string>
     <string name="settings_time_12">12 ชั่วโมง (เช้า/บ่าย)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">เปิดหน้าเผยแพร่ในเบราว์เซอร์</string>
     <string name="settings_section_managers">ผู้จัดการและการอนุญาต</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">ปิด</string>
     <string name="settings_search_clear">ล้างการค้นหา</string>
     <string name="settings_updates_last_successful">ตรวจสอบครั้งล่าสุด: %1$s</string>
     <string name="accessibility_title">ศูนย์การเข้าถึง</string>

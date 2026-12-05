@@ -1,6 +1,7 @@
 package org.muslim.app.feature.quran.ui
 
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -11,16 +12,80 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
-import org.muslim.app.feature.quran.data.OfficialQuranTextKind
 import org.muslim.app.feature.quran.data.OfficialQuranTextSource
 import org.muslim.app.feature.quran.data.QuranCastSupplementSelector
 import org.muslim.app.feature.quran.data.QuranCastSupplements
 import org.muslim.app.feature.quran.data.QuranPrefsRepository
 import org.muslim.app.feature.quran.data.QuranSupplementRepository
+import org.muslim.app.feature.quran.data.quranEncArabicMuyassarSource
+import org.muslim.app.feature.quran.data.quranEncUzbekMuyassarSource
 import org.muslim.app.feature.quran.domain.Ayah
 import org.muslim.app.feature.quran.domain.TafsirEntry
 import org.muslim.app.feature.quran.domain.selectQuranTextLanguage
+
+/**
+ * The one tafsir source the reader offers for a given UI language. Arabic is
+ * the default; Uzbek is selected only for an Uzbek interface. UI and tests use
+ * this pure function so the choice is never reimplemented in a screen.
+ */
+internal fun recommendedTafsirSource(appLanguage: String): OfficialQuranTextSource =
+    if (appLanguage.substringBefore('-').equals("uz", ignoreCase = true)) {
+        quranEncUzbekMuyassarSource()
+    } else {
+        quranEncArabicMuyassarSource()
+    }
+
+/** The only source the current interface may display; legacy packs stay hidden. */
+internal fun visibleTafsirSource(appLanguage: String, installed: List<String>): String? =
+    recommendedTafsirSource(appLanguage).storageKey.takeIf { it in installed }
+
+/** A tap wins until the matching persisted value arrives. */
+internal fun effectiveSupplementEnabled(persisted: Boolean, pending: Boolean?): Boolean =
+    pending ?: persisted
+
+/** Single-source state consumed by the one-button install sheet and reader. */
+data class QuranTafsirUiState(
+    val sourceTitle: String = "",
+    val sourceLanguageTag: String = "ar",
+    val attribution: String = "",
+    val sourceUrl: String = "",
+    val installed: Boolean = false,
+    val enabled: Boolean = false,
+    val downloading: Boolean = false,
+    val completedSurahs: Int = 0,
+    val error: String? = null,
+)
+
+/** Pure projection of the one-source install state, kept testable off-device. */
+internal fun resolveTafsirUiState(
+    appLanguage: String,
+    installed: List<String>,
+    enabled: Boolean,
+    download: QuranReaderTafsirDownloadState,
+): QuranTafsirUiState {
+    val source = recommendedTafsirSource(appLanguage)
+    val activeDownload = download.downloading?.takeIf { it.storageKey == source.storageKey }
+    val completed = download.completedSource?.takeIf { it.storageKey == source.storageKey }
+    return QuranTafsirUiState(
+        sourceTitle = source.title,
+        sourceLanguageTag = source.languageTag,
+        attribution = source.sourceAttribution,
+        sourceUrl = source.sourceUrl,
+        installed = source.storageKey in installed || completed != null,
+        enabled = if (source.storageKey in installed) enabled else completed != null,
+        downloading = activeDownload != null,
+        completedSurahs = when {
+            activeDownload != null -> download.completedSurahs
+            completed != null -> 114
+            else -> 0
+        },
+        error = download.error
+            ?.takeIf { download.failedSource?.storageKey == source.storageKey }
+            ?.takeUnless { source.storageKey in installed },
+    )
+}
 
 private data class QuranSupplementRequest(
     val ayah: Ayah?,
@@ -37,7 +102,7 @@ private data class QuranCastSupplementRequest(
     val appLanguage: String,
 )
 
-/** Owns Quran meaning/tafsir catalog state, source selection and pack installation actions. */
+/** Owns the single tafsir source, its one-button install state and visibility. */
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
 internal class QuranSupplementController(
     private val repository: QuranSupplementRepository,
@@ -48,6 +113,25 @@ internal class QuranSupplementController(
 ) {
     private val appLanguage = MutableStateFlow(java.util.Locale.getDefault().language)
 
+    /** Optimistic switch value so the panel opens/closes on tap, not after DataStore. */
+    private val pendingSupplementEnabled = MutableStateFlow<Boolean?>(null)
+
+    val supplementEnabled: StateFlow<Boolean> = combine(
+        preferences.supplementEnabled,
+        pendingSupplementEnabled,
+    ) { persisted, pending -> effectiveSupplementEnabled(persisted, pending) }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5_000), false)
+
+    init {
+        scope.launch {
+            preferences.supplementEnabled.collect { persisted ->
+                if (pendingSupplementEnabled.value == persisted) {
+                    pendingSupplementEnabled.value = null
+                }
+            }
+        }
+    }
+
     fun setAppLanguage(language: String) {
         appLanguage.value = language.ifBlank { java.util.Locale.getDefault().toLanguageTag() }
     }
@@ -56,16 +140,19 @@ internal class QuranSupplementController(
         .stateIn(scope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     private val effectiveSelectedTafsirSource = combine(
-        preferences.selectedTafsirSource,
         installedTafsirSources,
-    ) { requested, installed -> requested?.takeIf { it in installed } ?: installed.firstOrNull() }
-        .stateIn(scope, SharingStarted.WhileSubscribed(5_000), null)
+        appLanguage,
+    ) { installed, language ->
+        // Only the language's one recommended source is visible. A legacy Uzbek
+        // pack must not leak into an Arabic/English reader while Arabic installs.
+        visibleTafsirSource(language, installed)
+    }.stateIn(scope, SharingStarted.WhileSubscribed(5_000), null)
 
     val selectedTafsirSource: StateFlow<String?> = effectiveSelectedTafsirSource
 
     val supplements: StateFlow<QuranReaderSupplementUi> = combine(
         supplementAyah,
-        preferences.supplementEnabled,
+        supplementEnabled,
         preferences.supplementLanguage,
         appLanguage,
         effectiveSelectedTafsirSource,
@@ -77,7 +164,7 @@ internal class QuranSupplementController(
 
     val castSupplements: StateFlow<QuranCastSupplements> = combine(
         playingGlobalAyah,
-        preferences.supplementEnabled,
+        supplementEnabled,
         preferences.supplementLanguage,
         appLanguage,
     ) { globalAyah, enabled, language, currentAppLanguage ->
@@ -108,86 +195,71 @@ internal class QuranSupplementController(
         }
         .stateIn(scope, SharingStarted.WhileSubscribed(5_000), QuranCastSupplements())
 
-    val installedSupplementPacks = repository.observeInstalledTextPacks()
-        .stateIn(scope, SharingStarted.WhileSubscribed(5_000), emptyList())
-
-    val supplementEnabled: StateFlow<Boolean> = preferences.supplementEnabled
-        .stateIn(scope, SharingStarted.WhileSubscribed(5_000), false)
-
     val supplementLanguage: StateFlow<String> = preferences.supplementLanguage
         .stateIn(scope, SharingStarted.WhileSubscribed(5_000), QuranPrefsRepository.AUTO_LANGUAGE)
 
     private val _tafsirDownloadState = MutableStateFlow(QuranReaderTafsirDownloadState())
     val tafsirDownloadState: StateFlow<QuranReaderTafsirDownloadState> = _tafsirDownloadState.asStateFlow()
 
-    private val _textPackImportState = MutableStateFlow(QuranTextPackImportState())
-    val textPackImportState: StateFlow<QuranTextPackImportState> = _textPackImportState.asStateFlow()
+    /** Exactly one source, one install state and one visibility switch. */
+    val tafsirUiState: StateFlow<QuranTafsirUiState> = combine(
+        appLanguage,
+        installedTafsirSources,
+        supplementEnabled,
+        _tafsirDownloadState,
+    ) { language, installed, enabled, download ->
+        resolveTafsirUiState(language, installed, enabled, download)
+    }.stateIn(scope, SharingStarted.WhileSubscribed(5_000), QuranTafsirUiState())
 
-    private val _officialTextSources = MutableStateFlow<List<OfficialQuranTextSource>>(emptyList())
-    val officialTextSources: StateFlow<List<OfficialQuranTextSource>> = _officialTextSources.asStateFlow()
-
-    /** Only installed, validated packs may be selected as the display language. */
-    val availableSupplementLanguages: StateFlow<List<String>> = repository.observeLanguages()
-        .stateIn(scope, SharingStarted.WhileSubscribed(5_000), emptyList())
-
-    /** Catalogue languages are discovery filters, not proof that content is installed. */
-    val availableCatalogueLanguages: StateFlow<List<String>> = _officialTextSources
-        .combine(repository.observeLanguages()) { sources, installed ->
-            (sources.map(OfficialQuranTextSource::languageTag) + installed).distinct().sorted()
+    /** Starts the one supported download immediately; no picker or catalog dialog. */
+    fun installRecommendedTafsir() {
+        if (_tafsirDownloadState.value.downloading != null) return
+        val source = recommendedTafsirSource(appLanguage.value)
+        if (source.storageKey in installedTafsirSources.value) {
+            setSupplementEnabled(true)
+            return
         }
-        .stateIn(scope, SharingStarted.WhileSubscribed(5_000), emptyList())
-
-    fun importTextPack(contents: String) = scope.launch {
-        _textPackImportState.value = QuranTextPackImportState(importing = true)
-        runCatching { repository.installContentPack(contents) }
-            .onSuccess { count -> _textPackImportState.value = QuranTextPackImportState(installedCount = count) }
-            .onFailure { error ->
-                _textPackImportState.value = QuranTextPackImportState(error = error.message ?: "Pack validation failed")
-            }
-    }
-
-    fun importTextPackFailure(message: String) {
-        _textPackImportState.value = QuranTextPackImportState(error = message)
-    }
-
-    fun refreshOfficialTextSources(languageTag: String) = scope.launch {
-        runCatching { repository.listOfficialSources(languageTag) }
-            .onSuccess { _officialTextSources.value = it }
-            .onFailure { _tafsirDownloadState.value = QuranReaderTafsirDownloadState(error = it.message) }
-    }
-
-    fun setSelectedTafsirSource(source: String?) = scope.launch {
-        preferences.setSelectedTafsirSource(source)
-    }
-
-    fun downloadOfficialText(source: OfficialQuranTextSource) = scope.launch {
-        _tafsirDownloadState.value = QuranReaderTafsirDownloadState(downloading = source, completedSurahs = 0)
-        runCatching {
-            repository.downloadOfficialText(source) { completedSurahs ->
+        scope.launch {
+            _tafsirDownloadState.value = QuranReaderTafsirDownloadState(
+                downloading = source,
+                completedSurahs = 0,
+            )
+            runCatching {
+                repository.downloadOfficialText(source) { completedSurahs ->
+                    _tafsirDownloadState.value = QuranReaderTafsirDownloadState(
+                        downloading = source,
+                        completedSurahs = completedSurahs,
+                    )
+                }
+            }.onSuccess {
+                preferences.setSelectedTafsirSource(source.storageKey)
+                preferences.setSupplementLanguage(source.languageTag)
+                setSupplementEnabled(true)
                 _tafsirDownloadState.value = QuranReaderTafsirDownloadState(
-                    downloading = source,
-                    completedSurahs = completedSurahs,
+                    completedSource = source,
+                    completedSurahs = 114,
+                )
+            }.onFailure { error ->
+                _tafsirDownloadState.value = QuranReaderTafsirDownloadState(
+                    failedSource = source,
+                    error = error.message ?: "Tafsir download failed",
                 )
             }
-        }.onSuccess {
-            if (source.kind != OfficialQuranTextKind.Meaning) {
-                preferences.setSelectedTafsirSource(source.storageKey)
-            }
-            // Make a successfully installed pack visible immediately instead
-            // of leaving it filtered out by the previous app-language choice.
-            preferences.setSupplementLanguage(source.languageTag)
-            _tafsirDownloadState.value = QuranReaderTafsirDownloadState(
-                completedSource = source,
-                completedSurahs = 114,
-            )
-        }.onFailure { error ->
-            _tafsirDownloadState.value = QuranReaderTafsirDownloadState(error = error.message ?: "Download failed")
         }
     }
 
-    fun setSupplementEnabled(enabled: Boolean) = scope.launch { preferences.setSupplementEnabled(enabled) }
-
-    fun setSupplementLanguage(language: String) = scope.launch { preferences.setSupplementLanguage(language) }
+    fun setSupplementEnabled(enabled: Boolean) {
+        pendingSupplementEnabled.value = enabled
+        scope.launch {
+            runCatching { preferences.setSupplementEnabled(enabled) }
+                .onFailure { error ->
+                    if (error is CancellationException) throw error
+                    if (pendingSupplementEnabled.value == enabled) {
+                        pendingSupplementEnabled.value = null
+                    }
+                }
+        }
+    }
 
     private fun observeAyahSupplements(request: QuranSupplementRequest) = with(request) {
         if (ayah == null || !enabled) {
@@ -203,10 +275,12 @@ internal class QuranSupplementController(
                     language
                 }
                 val matchingTranslations = selectQuranTextLanguage(translations, resolvedLanguage) { it.language }
-                val matchingTafsir = selectQuranTextLanguage(tafsir, resolvedLanguage) { it.language }
+                // With one selected tafsir source, its language is authoritative;
+                // the UI language filters meanings, never the tafsir itself.
+                val matchingTafsir = tafsir.filterSelectedSource(tafsirSource)
                 QuranReaderSupplementUi(
                     translations = matchingTranslations,
-                    tafsir = matchingTafsir.filterSelectedSource(tafsirSource),
+                    tafsir = matchingTafsir,
                 )
             }
         }

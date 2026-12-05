@@ -99,8 +99,6 @@
     <string name="settings_about">مسلمان کے بارے میں</string>
     <string name="settings_about_desc">ورژن، لائسنس اور اصول</string>
     <string name="settings_back">پیچھے</string>
-    <string name="settings_dynamic_color">متحرک رنگ</string>
-    <string name="settings_dynamic_color_desc">Android 12+ پر اپنے وال پیپر کے رنگ (مٹیریل یو) استعمال کریں۔</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">انگریزی</string>
     <string name="settings_language_system">سسٹم ڈیفالٹ</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">متحرک تصاویر کو کم کریں۔</string>
     <string name="settings_reduce_animations_desc">رسائی کے لیے غیر ضروری حرکت کو غیر فعال کریں۔</string>
     <string name="settings_section_about">کے بارے میں</string>
-    <string name="settings_section_appearance">ظاہری شکل</string>
     <string name="settings_section_data">ڈیٹا اور رازداری</string>
     <string name="settings_section_language">زبان</string>
     <string name="settings_section_prayer">نماز اور اذان</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">مزید</string>
     <string name="settings_start_qibla">قبلہ</string>
     <string name="settings_start_quran">قرآن</string>
-    <string name="settings_theme_dark">اندھیرا</string>
-    <string name="settings_theme_light">روشنی</string>
-    <string name="settings_theme_mode">تھیم</string>
-    <string name="settings_theme_system">سسٹم</string>
     <string name="settings_title">ترتیبات</string>
     <string name="settings_section_time_format">وقت کی شکل</string>
     <string name="settings_time_12">12 گھنٹے (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">براؤزر میں ریلیز کا صفحہ کھولیں۔</string>
     <string name="settings_section_managers">مینیجرز اور اجازتیں۔</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">آف</string>
     <string name="settings_search_clear">تلاش صاف کریں۔</string>
     <string name="settings_updates_last_successful">آخری چیک: %1$s</string>
 </resources>

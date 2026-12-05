@@ -1,6 +1,5 @@
 package org.muslim.app.core.ui.theme
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -14,7 +13,6 @@ import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import org.muslim.app.core.designsystem.IslamicLayout
@@ -31,7 +29,7 @@ data class MuslimMotionPreferences(
 
 val LocalMuslimMotionPreferences = staticCompositionLocalOf { MuslimMotionPreferences() }
 
-/** Shared app shell; set liquidGlassEnabled false for the Quran reader. */
+/** Shared app shell. There is no alternate decorated/glass mode. */
 @Composable
 fun MuslimAppScaffold(
     modifier: Modifier = Modifier,
@@ -40,59 +38,25 @@ fun MuslimAppScaffold(
     snackbarHost: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
     contentWindowInsets: WindowInsets = ScaffoldDefaults.contentWindowInsets,
-    liquidGlassEnabled: Boolean = true,
     content: @Composable (PaddingValues) -> Unit,
 ) {
-    val alreadyInGlassScope = LocalLiquidGlassMode.current
     val scaffoldContent: @Composable () -> Unit = {
-        Box(modifier = Modifier.fillMaxSize()) {
-            if (LocalLiquidGlassMode.current) {
-                Scaffold(
-                    modifier = Modifier.fillMaxSize(),
-                    containerColor = Color.Transparent,
-                    contentColor = MaterialTheme.colorScheme.onBackground,
-                    topBar = topBar,
-                    bottomBar = bottomBar,
-                    snackbarHost = snackbarHost,
-                    floatingActionButton = floatingActionButton,
-                    contentWindowInsets = contentWindowInsets,
-                    content = content,
-                )
-            } else {
-                Box(
-                    modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
-                ) {
-                    IslamicDecorationLayer(modifier = Modifier.fillMaxSize())
-                    Scaffold(
-                        modifier = Modifier.fillMaxSize(),
-                        containerColor = Color.Transparent,
-                        contentColor = MaterialTheme.colorScheme.onBackground,
-                        topBar = topBar,
-                        bottomBar = bottomBar,
-                        snackbarHost = snackbarHost,
-                        floatingActionButton = floatingActionButton,
-                        contentWindowInsets = contentWindowInsets,
-                        content = content,
-                    )
-                }
-            }
+        MuslimAmbientBackground(modifier = Modifier.fillMaxSize()) {
+            Scaffold(
+                modifier = Modifier.fillMaxSize(),
+                containerColor = androidx.compose.ui.graphics.Color.Transparent,
+                contentColor = MaterialTheme.colorScheme.onBackground,
+                topBar = topBar,
+                bottomBar = bottomBar,
+                snackbarHost = snackbarHost,
+                floatingActionButton = floatingActionButton,
+                contentWindowInsets = contentWindowInsets,
+                content = content,
+            )
         }
     }
 
-    if (alreadyInGlassScope) {
-        Box(modifier = modifier.fillMaxSize()) { scaffoldContent() }
-    } else {
-        LiquidGlassScreen(
-            modifier = modifier,
-            enabled = liquidGlassEnabled,
-        ) {
-            if (LocalLiquidGlassMode.current) {
-                scaffoldContent()
-            } else {
-                Box(modifier = modifier.fillMaxSize()) { scaffoldContent() }
-            }
-        }
-    }
+    Box(modifier = modifier.fillMaxSize()) { scaffoldContent() }
 }
 
 @Composable

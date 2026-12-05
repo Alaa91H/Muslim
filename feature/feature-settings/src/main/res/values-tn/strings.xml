@@ -99,8 +99,6 @@
     <string name="settings_about">Ka Momoseleme</string>
     <string name="settings_about_desc">Mofuta, laesense le melaometheo</string>
     <string name="settings_back">Morago</string>
-    <string name="settings_dynamic_color">Mmala o o fetofetogang</string>
-    <string name="settings_dynamic_color_desc">Dirisa mebala ya gago ya setshwantsho sa lebota (Selo sa gago) mo Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Setswana</string>
     <string name="settings_language_system">Thulaganyetsoruri ya tsamaiso</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Fokotsa dipopae</string>
     <string name="settings_reduce_animations_desc">Thibela motsamao o o seng botlhokwa wa phitlhelelo</string>
     <string name="settings_section_about">Ka ga</string>
-    <string name="settings_section_appearance">Tebego</string>
     <string name="settings_section_data">Tshedimosetso le polokodiphiri</string>
     <string name="settings_section_language">Puo</string>
     <string name="settings_section_prayer">Thapelo le Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Tse dingwe</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Quran</string>
-    <string name="settings_theme_dark">Lefifi</string>
-    <string name="settings_theme_light">Lesedi</string>
-    <string name="settings_theme_mode">Setlhogo</string>
-    <string name="settings_theme_system">Tsamaiso</string>
     <string name="settings_title">Diseting</string>
     <string name="settings_section_time_format">Fomete ya nako</string>
     <string name="settings_time_12">Diura di le 12 (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Bula tsebe ya ditokololo mo sebatling</string>
     <string name="settings_section_managers">Batsamaisi le Ditetlelelo</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Tima</string>
     <string name="settings_search_clear">Phimola patlo</string>
     <string name="settings_updates_last_successful">Tlhotlhomiso ya bofelo: %1$s.</string>
     <string name="accessibility_title">Lefelo la Phitlhelelo</string>

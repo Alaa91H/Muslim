@@ -43,24 +43,21 @@ object IslamicIconSize {
     val Hero = 48.dp
 }
 
-/** Calm surfaces favour generous corners and subtle outlines over heavy shadows.
- *  Card 20 dp / Large 24 dp give the app its quiet, premium roundness without
- *  feeling bubbly; Small 12 dp is reserved for chips and markers.
- */
+/** Legacy shape aliases now mirror the fixed Liquid Glass radii (26/22dp). */
 object IslamicRadius {
-    val Small = 12.dp
+    val Small = 22.dp
     val AyahMarker = 16.dp
-    val Card = 20.dp
-    val Large = 24.dp
+    val Card = 26.dp
+    val Large = 26.dp
     val Pill = 100.dp
 }
 
-/** Elevation values are intentionally restrained for a reading-first interface. */
+/** No elevation is permitted on Liquid Glass components. */
 object IslamicElevation {
     val None = 0.dp
-    val Resting = 1.dp
-    val Raised = 3.dp
-    val Floating = 6.dp
+    val Resting = 0.dp
+    val Raised = 0.dp
+    val Floating = 0.dp
 }
 
 /** Motion durations for small, non-distracting state changes. */
@@ -163,5 +160,4 @@ object IslamicContentAlpha {
     const val Secondary = 0.78f
     const val Muted = 0.60f
     const val Disabled = 0.38f
-    const val SubtleDecoration = 0.12f
 }

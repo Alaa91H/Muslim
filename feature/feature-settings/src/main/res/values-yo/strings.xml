@@ -99,8 +99,6 @@
     <string name="settings_about">Nipa Musulumi</string>
     <string name="settings_about_desc">Version, iwe-ašẹ ati awọn agbekale</string>
     <string name="settings_back">Pada</string>
-    <string name="settings_dynamic_color">Àwọ̀ ìmúdàgba</string>
-    <string name="settings_dynamic_color_desc">Lo awọn awọ iṣẹṣọ ogiri rẹ (ohun elo Iwọ) lori Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">English</string>
     <string name="settings_language_system">Aiyipada eto</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Din awọn ohun idanilaraya</string>
     <string name="settings_reduce_animations_desc">Pa išipopada ti ko ṣe pataki fun iraye si</string>
     <string name="settings_section_about">Nipa</string>
-    <string name="settings_section_appearance">Ifarahan</string>
     <string name="settings_section_data">Data &amp; asiri</string>
     <string name="settings_section_language">Ede</string>
     <string name="settings_section_prayer">Adura &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Die e sii</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Al-Qur’an</string>
-    <string name="settings_theme_dark">Dudu</string>
-    <string name="settings_theme_light">Imọlẹ</string>
-    <string name="settings_theme_mode">Akori</string>
-    <string name="settings_theme_system">Eto</string>
     <string name="settings_title">Eto</string>
     <string name="settings_section_time_format">Aago kika</string>
     <string name="settings_time_12">Wakati 12 (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Ṣii oju-iwe idasilẹ ni ẹrọ aṣawakiri</string>
     <string name="settings_section_managers">Awọn alakoso &amp; Awọn igbanilaaye</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Paa</string>
     <string name="settings_search_clear">Ko wiwa kuro</string>
     <string name="settings_updates_last_successful">Ayẹwo ikẹhin: %1$s</string>
 </resources>

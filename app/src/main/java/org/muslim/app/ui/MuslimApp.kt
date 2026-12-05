@@ -1,20 +1,32 @@
 package org.muslim.app.ui
 
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.LocalActivity
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Explore
@@ -23,12 +35,6 @@ import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.NightsStay
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
-import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,12 +44,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination
@@ -63,18 +74,22 @@ import kotlinx.coroutines.delay
 import org.muslim.app.BuildConfig
 import org.muslim.app.R
 import org.muslim.app.crash.CrashReportDialog
+import org.muslim.app.core.common.design.resolveThemePalette
 import org.muslim.app.core.common.prayer.Prayer
-import org.muslim.app.core.datastore.AppThemeMode
 import org.muslim.app.core.designsystem.IslamicLayout
-import org.muslim.app.core.ui.theme.AppTheme
 import org.muslim.app.core.ui.theme.LiquidGlassScreen
-import org.muslim.app.core.ui.theme.LocalLiquidGlassMode
+import org.muslim.app.core.ui.theme.glassBorder
+import org.muslim.app.core.ui.theme.glassCardSheenBrush
+import org.muslim.app.core.ui.theme.glassContent
+import org.muslim.app.core.ui.theme.glassSurfaceFill
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
 import org.muslim.app.core.ui.theme.MuslimAppScaffold
+import org.muslim.app.core.ui.theme.MuslimGlassTheme
 import org.muslim.app.feature.prayertimes.ui.home.MonthlyPrayerScreen
 import org.muslim.app.feature.prayertimes.ui.home.HomeScreen
 import org.muslim.app.feature.prayertimes.ui.location.LocationScreen
 import org.muslim.app.feature.prayertimes.ui.settings.PrayerSettingsScreen
-import org.muslim.app.feature.prayertimes.widget.refreshPrayerTimesWidgets
 import org.muslim.app.feature.adhkar.ui.AdhkarScreen
 import org.muslim.app.feature.hadith.ui.HadithScreen
 import org.muslim.app.feature.learn.domain.LearningFeatureDestination
@@ -103,6 +118,7 @@ import org.muslim.app.feature.scholarlibrary.ui.ScholarStudyPathScreen
 import org.muslim.app.feature.scholarlibrary.ui.ScholarStudySessionScreen
 import org.muslim.app.feature.settings.AccessibilityScreen
 import org.muslim.app.feature.settings.AboutScreen
+import org.muslim.app.feature.settings.AppearanceScreen
 import org.muslim.app.feature.settings.NotificationSettingsScreen
 import org.muslim.app.feature.settings.PermissionsScreen
 import org.muslim.app.feature.settings.PrivacyScreen
@@ -110,7 +126,6 @@ import org.muslim.app.feature.settings.SettingsScreen
 import org.muslim.app.feature.settings.SmartDevicesScreen
 import org.muslim.app.feature.settings.update.UpdateScreen
 import org.muslim.app.feature.tasbih.ui.TasbihScreen
-import org.muslim.app.feature.tasbih.widget.refreshMisbahaWidgets
 import org.muslim.app.feature.finance.ui.IslamicFinanceScreen
 import org.muslim.app.feature.zakat.ui.ZakatScreen
 
@@ -145,39 +160,132 @@ private fun PrimaryNavigationBar(
     currentDestination: NavDestination?,
     onNavigate: (String) -> Unit,
 ) {
-    val glass = LocalLiquidGlassMode.current
     Surface(
-        color = if (glass) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer,
-        tonalElevation = if (glass) 0.dp else 1.dp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        shape = RoundedCornerShape(26.dp),
+        color = glassSurfaceFill(),
+        contentColor = glassContent(),
+        border = BorderStroke(1.dp, glassBorder()),
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp,
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-            val slotWidth = maxWidth / visibleTabs.size.toFloat()
-            val compactTabs = slotWidth < 92.dp
-            val iconSize = if (compactTabs) 21.dp else 24.dp
-            val labelStyle = if (compactTabs) MaterialTheme.typography.labelSmall else MaterialTheme.typography.labelMedium
-            NavigationBar(containerColor = Color.Transparent, tonalElevation = 0.dp) {
-                visibleTabs.forEach { tab ->
-                    NavigationBarItem(
-                        selected = currentDestination?.hierarchy?.any { it.route == tab.route } == true,
-                        onClick = { onNavigate(tab.route) },
-                        icon = {
-                            Icon(imageVector = tab.icon, contentDescription = null, modifier = Modifier.size(iconSize))
-                        },
-                        label = {
-                            Text(text = stringResource(tab.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis, style = labelStyle)
-                        },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                            selectedTextColor = MaterialTheme.colorScheme.onSurface,
-                            indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        ),
-                    )
+            val tabCount = visibleTabs.size.coerceAtLeast(1)
+            val compactTabs = maxWidth / tabCount < 88.dp
+            Box {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .background(glassCardSheenBrush()),
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 64.dp)
+                        .padding(horizontal = 6.dp, vertical = if (compactTabs) 4.dp else 6.dp)
+                        .selectableGroup(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    visibleTabs.forEach { tab ->
+                        PrimaryNavigationTab(
+                            tab = tab,
+                            selected = currentDestination?.hierarchy?.any { it.route == tab.route } == true,
+                            compact = compactTabs,
+                            modifier = Modifier.weight(1f),
+                            onClick = { onNavigate(tab.route) },
+                        )
+                    }
                 }
             }
         }
     }
+}
+
+private data class NavigationTabMetrics(
+    val minHeight: Dp,
+    val iconSize: Dp,
+    val verticalPadding: Dp,
+)
+
+private fun navigationTabMetrics(compact: Boolean, rail: Boolean, dense: Boolean) = NavigationTabMetrics(
+    minHeight = when {
+        dense -> 48.dp
+        rail -> 56.dp
+        else -> 52.dp
+    },
+    iconSize = when {
+        dense -> 18.dp
+        compact && !rail -> 20.dp
+        else -> 24.dp
+    },
+    verticalPadding = if (dense) 2.dp else if (rail || !compact) 6.dp else 4.dp,
+)
+
+@Composable
+private fun PrimaryNavigationTab(
+    tab: Tab,
+    selected: Boolean,
+    compact: Boolean,
+    rail: Boolean = false,
+    dense: Boolean = false,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
+    val contentColor = navigationContentColor(selected)
+    val twoLineLabel = (rail || compact) && !dense
+    val metrics = navigationTabMetrics(compact = compact, rail = rail, dense = dense)
+    Column(
+        modifier = modifier
+            .heightIn(min = metrics.minHeight)
+            .clip(RoundedCornerShape(18.dp))
+            .background(if (selected) glassSelectedSurface() else Color.Transparent)
+            .selectable(
+                selected = selected,
+                onClick = onClick,
+                role = Role.Tab,
+            )
+            .padding(
+                horizontal = if (rail) 0.dp else 2.dp,
+                vertical = metrics.verticalPadding,
+            ),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(
+            imageVector = tab.icon,
+            contentDescription = null,
+            tint = contentColor,
+            modifier = Modifier.size(metrics.iconSize),
+        )
+        Spacer(Modifier.height(2.dp))
+        Text(
+            text = stringResource(tab.labelRes),
+            maxLines = if (twoLineLabel) 2 else 1,
+            softWrap = twoLineLabel,
+            textAlign = TextAlign.Center,
+            color = contentColor,
+            style = navigationLabelStyle(compact = compact, rail = rail, dense = dense),
+        )
+    }
+}
+
+@Composable
+private fun navigationContentColor(selected: Boolean) = if (selected) {
+    glassSelectedContent()
+} else {
+    MaterialTheme.colorScheme.onSurfaceVariant
+}
+
+@Composable
+private fun navigationLabelStyle(compact: Boolean, rail: Boolean, dense: Boolean) = when {
+    dense -> MaterialTheme.typography.labelSmall.copy(lineHeight = 12.sp)
+    compact && !rail -> MaterialTheme.typography.labelSmall.copy(lineHeight = 13.sp)
+    compact || rail -> MaterialTheme.typography.labelSmall
+    else -> MaterialTheme.typography.labelMedium
 }
 
 @Composable
@@ -186,38 +294,65 @@ private fun PrimaryNavigationRail(
     currentDestination: NavDestination?,
     onNavigate: (String) -> Unit,
 ) {
-    val glass = LocalLiquidGlassMode.current
-    Surface(
-        modifier = Modifier.fillMaxHeight(),
-        color = if (glass) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer,
-        tonalElevation = if (glass) 0.dp else 1.dp,
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxHeight()
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .padding(horizontal = 10.dp, vertical = 14.dp),
+        contentAlignment = Alignment.Center,
     ) {
-        NavigationRail(containerColor = Color.Transparent) {
-            visibleTabs.forEach { tab ->
-                NavigationRailItem(
-                    selected = currentDestination?.hierarchy?.any { it.route == tab.route } == true,
-                    onClick = { onNavigate(tab.route) },
-                    icon = { Icon(imageVector = tab.icon, contentDescription = null, modifier = Modifier.size(24.dp)) },
-                    label = {
-                        Text(text = stringResource(tab.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium)
-                    },
-                    alwaysShowLabel = true,
-                    colors = NavigationRailItemDefaults.colors(
-                        selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                        selectedTextColor = MaterialTheme.colorScheme.onSurface,
-                        indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
-                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    ),
+        val dense = maxHeight < 360.dp
+        Surface(
+            modifier = Modifier
+                .width(if (dense) 96.dp else 88.dp)
+                .fillMaxHeight(),
+            shape = RoundedCornerShape(26.dp),
+            color = glassSurfaceFill(),
+            contentColor = glassContent(),
+            border = BorderStroke(1.dp, glassBorder()),
+            tonalElevation = 0.dp,
+            shadowElevation = 0.dp,
+        ) {
+            Box {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .background(glassCardSheenBrush()),
                 )
+                Column(
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .padding(if (dense) 6.dp else 8.dp)
+                        .selectableGroup(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(
+                        if (dense) 6.dp else 8.dp,
+                        Alignment.CenterVertically,
+                    ),
+                ) {
+                    visibleTabs.forEach { tab ->
+                        PrimaryNavigationTab(
+                            tab = tab,
+                            selected = currentDestination?.hierarchy?.any { it.route == tab.route } == true,
+                            compact = false,
+                            rail = true,
+                            dense = dense,
+                            modifier = Modifier.fillMaxWidth(),
+                            onClick = { onNavigate(tab.route) },
+                        )
+                    }
+                }
             }
         }
     }
 }
 
+
 private const val READER_ROUTE = "quran/reader"
 private const val BOOKMARKS_ROUTE = "quran/bookmarks"
 private const val SETTINGS_ROUTE = "settings"
+private const val APPEARANCE_ROUTE = "settings/appearance"
 private const val ACCESSIBILITY_ROUTE = "accessibility"
 private const val SMART_DEVICES_ROUTE = "settings/smart-devices"
 private const val PRAYER_SETTINGS_ROUTE = "settings/prayer"
@@ -268,11 +403,6 @@ fun MuslimApp(
     val isRamadan = RamadanNavigation.isRamadan(today, hijriAdjustment)
     val visibleTabs = tabsForRamadan(isRamadan)
 
-    LaunchedEffect(preferences.ornamentStyle, preferences.ornamentIntensity) {
-        refreshPrayerTimesWidgets(context)
-        refreshMisbahaWidgets(context)
-    }
-
     LaunchedEffect(initialRoute) {
         if (initialRoute != "home") {
             navController.navigate(initialRoute) {
@@ -282,41 +412,30 @@ fun MuslimApp(
         }
     }
 
-    val darkTheme = when (preferences.themeMode) {
-        AppThemeMode.System -> isSystemInDarkTheme()
-        AppThemeMode.Light -> false
-        AppThemeMode.Dark -> true
-    }
-
     val activity = LocalActivity.current as? ComponentActivity
-    AppTheme(
-        darkTheme = darkTheme,
-        dynamicColor = preferences.dynamicColor,
-        amoledBlack = preferences.amoledBlack,
+    val themeConfig = preferences.themeConfig
+    val palette = remember(themeConfig, preferences.accessibilityHighContrast) {
+        resolveThemePalette(themeConfig, preferences.accessibilityHighContrast)
+    }
+    MuslimGlassTheme(
+        config = themeConfig,
         highContrast = preferences.accessibilityHighContrast,
         accessibilityReadingMode = preferences.accessibilityReadingMode,
         reduceAnimations = preferences.reduceAnimations,
-        colorPalette = preferences.colorPalette,
-        cardCornerStyle = preferences.cardCornerStyle,
-        ornamentStyle = preferences.ornamentStyle,
-        ornamentIntensity = preferences.ornamentIntensity,
     ) {
         val backStackEntry by navController.currentBackStackEntryAsState()
         val currentDestination = backStackEntry?.destination
         val onPrimaryTab = visibleTabs.any { currentDestination?.route == it.route }
-        val readerRoute = currentDestination?.route?.startsWith("$READER_ROUTE/") == true
-        val glassEnabled = !readerRoute && !preferences.accessibilityHighContrast && !preferences.accessibilityReadingMode
-
-        LaunchedEffect(activity, darkTheme, glassEnabled) {
-            val style = if (glassEnabled) {
-                SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
-            } else {
-                SystemBarStyle.auto(
-                    android.graphics.Color.TRANSPARENT,
-                    android.graphics.Color.TRANSPARENT,
-                ) { darkTheme }
-            }
-            activity?.enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+        LaunchedEffect(activity, palette) {
+            // Platform-owned windows (MediaRouter, choosers) inherit this
+            // activity theme; Compose colours themselves come from the palette.
+            activity?.setTheme(
+                if (palette.isLight) R.style.Theme_Muslim_Light else R.style.Theme_Muslim,
+            )
+            activity?.enableEdgeToEdge(
+                statusBarStyle = palette.systemBarStyle(),
+                navigationBarStyle = palette.systemBarStyle(),
+            )
         }
 
         val navigatePrimaryTab: (String) -> Unit = { route ->
@@ -327,7 +446,7 @@ fun MuslimApp(
             }
         }
 
-        LiquidGlassScreen(enabled = glassEnabled) {
+        LiquidGlassScreen {
             BoxWithConstraints(modifier = modifier.fillMaxSize()) {
                 val adaptiveSpec = IslamicLayout.adaptiveSpec(maxWidth)
                 val showNavigationRail = adaptiveSpec.preferNavigationRail && onPrimaryTab
@@ -342,7 +461,6 @@ fun MuslimApp(
 
                     MuslimAppScaffold(
                         modifier = Modifier.weight(1f),
-                        liquidGlassEnabled = glassEnabled,
                         floatingActionButton = {
                             if (preferences.voiceNavigationEnabled) {
                                 VoiceNavigationButton(onTarget = { target ->
@@ -456,6 +574,7 @@ fun MuslimApp(
                                     onOpenPrivacy = { navController.navigate(PRIVACY_ROUTE) },
                                     onOpenMoreOrder = { navController.navigate(MORE_ORDER_ROUTE) },
                                     onOpenUpdates = { navController.navigate(UPDATE_ROUTE) },
+                                    onOpenAppearance = { navController.navigate(APPEARANCE_ROUTE) },
                                     onOpenAccessibility = { navController.navigate(ACCESSIBILITY_ROUTE) },
                                     onOpenSmartDevices = { navController.navigate(SMART_DEVICES_ROUTE) },
                                     onOpenDownloads = { navController.navigate(QURAN_DOWNLOADS_ROUTE) },
@@ -463,6 +582,7 @@ fun MuslimApp(
                                     onLanguageChanged = onLanguageChanged,
                                 )
                             }
+                            composable(APPEARANCE_ROUTE) { AppearanceScreen(onBack = { navController.popBackStack() }) }
                             composable(ACCESSIBILITY_ROUTE) { AccessibilityScreen(onBack = { navController.popBackStack() }) }
                             composable(SMART_DEVICES_ROUTE) { SmartDevicesScreen(onBack = { navController.popBackStack() }) }
                             composable(MORE_ORDER_ROUTE) { MoreOrderScreen(onBack = { navController.popBackStack() }) }

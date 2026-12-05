@@ -99,8 +99,6 @@
     <string name="settings_about">درباره مسلمان</string>
     <string name="settings_about_desc">نسخه، مجوز و اصول</string>
     <string name="settings_back">برگشت</string>
-    <string name="settings_dynamic_color">رنگ پویا</string>
-    <string name="settings_dynamic_color_desc">از رنگ‌های کاغذدیواری خود (Material You) در Android 12 و بالاتر استفاده کنید</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">انگلیسی</string>
     <string name="settings_language_system">پیش فرض سیستم</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">انیمیشن ها را کاهش دهید</string>
     <string name="settings_reduce_animations_desc">حرکت غیر ضروری را برای دسترسی غیرفعال کنید</string>
     <string name="settings_section_about">درباره</string>
-    <string name="settings_section_appearance">ظاهر</string>
     <string name="settings_section_data">داده ها و حریم خصوصی</string>
     <string name="settings_section_language">زبان</string>
     <string name="settings_section_prayer">نماز و اذان</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">بیشتر</string>
     <string name="settings_start_qibla">قبله</string>
     <string name="settings_start_quran">قرآن</string>
-    <string name="settings_theme_dark">تاریک</string>
-    <string name="settings_theme_light">نور</string>
-    <string name="settings_theme_mode">موضوع</string>
-    <string name="settings_theme_system">سیستم</string>
     <string name="settings_title">تنظیمات</string>
     <string name="settings_section_time_format">فرمت زمان</string>
     <string name="settings_time_12">12 ساعت (صبح/ظهر)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">صفحه انتشار را در مرورگر باز کنید</string>
     <string name="settings_section_managers">مدیران و مجوزها</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">خاموش</string>
     <string name="settings_search_clear">جستجو را پاک کنید</string>
     <string name="settings_updates_last_successful">آخرین بررسی: %1$s</string>
     <string name="accessibility_title">مرکز دسترسی</string>

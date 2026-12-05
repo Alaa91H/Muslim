@@ -99,8 +99,6 @@
     <string name="settings_about">Musulmán rehegua</string>
     <string name="settings_about_desc">Versión, licencia ha principio-kuéra</string>
     <string name="settings_back">Ojevy jey</string>
-    <string name="settings_dynamic_color">Color dinámico rehegua</string>
-    <string name="settings_dynamic_color_desc">Eipuru nde fondo de pantalla (Material You) Android 12+-pe</string>
     <string name="settings_language_arabic">العربية rehegua</string>
     <string name="settings_language_english">Guarani guarani</string>
     <string name="settings_language_system">Sistema ñepyrũrã</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Omboguejy umi animación</string>
     <string name="settings_reduce_animations_desc">Embogue movimiento ndahaꞌeiva esencial ojeike hag̃ua</string>
     <string name="settings_section_about">Rehegua</string>
-    <string name="settings_section_appearance">Apariencia rehegua</string>
     <string name="settings_section_data">Datos &amp; privacidad rehegua</string>
     <string name="settings_section_language">Ñe’ẽ</string>
     <string name="settings_section_prayer">Ñembo\'e &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Hetave mba’e</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Corán rehegua</string>
-    <string name="settings_theme_dark">Pytũmby</string>
-    <string name="settings_theme_light">Tesapeha</string>
-    <string name="settings_theme_mode">Tema rehegua</string>
-    <string name="settings_theme_system">Sistema rehegua</string>
     <string name="settings_title">Ñemboheko</string>
     <string name="settings_section_time_format">Formato aravo rehegua</string>
     <string name="settings_time_12">12 aravo (AM/PM) .</string>
@@ -184,20 +177,6 @@
     <string name="update_open_releases">Eipe’a pe página ñeguenohẽ rehegua kundahárape</string>
     <string name="settings_section_managers">Gerentes &amp; Permisos rehegua</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
     <string name="settings_search_clear">Ojeporeka hesakã porãva</string>
     <string name="settings_updates_last_successful">Cheque paha: %1$s</string>
 </resources>

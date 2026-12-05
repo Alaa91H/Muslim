@@ -99,8 +99,6 @@
     <string name="settings_about">Ynglŷn â Mwslimaidd</string>
     <string name="settings_about_desc">Fersiwn, trwydded ac egwyddorion</string>
     <string name="settings_back">Yn ol</string>
-    <string name="settings_dynamic_color">Lliw deinamig</string>
-    <string name="settings_dynamic_color_desc">Defnyddiwch liwiau eich papur wal (Deunydd Chi) ar Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Saesneg</string>
     <string name="settings_language_system">System diofyn</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Lleihau animeiddiadau</string>
     <string name="settings_reduce_animations_desc">Analluogi cynnig nad yw\'n hanfodol ar gyfer hygyrchedd</string>
     <string name="settings_section_about">Ynghylch</string>
-    <string name="settings_section_appearance">Ymddangosiad</string>
     <string name="settings_section_data">Data a phreifatrwydd</string>
     <string name="settings_section_language">Iaith</string>
     <string name="settings_section_prayer">Gweddi &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Mwy</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Quran</string>
-    <string name="settings_theme_dark">Tywyll</string>
-    <string name="settings_theme_light">Ysgafn</string>
-    <string name="settings_theme_mode">Thema</string>
-    <string name="settings_theme_system">System</string>
     <string name="settings_title">Gosodiadau</string>
     <string name="settings_section_time_format">Fformat amser</string>
     <string name="settings_time_12">12 awr (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Agorwch y dudalen datganiadau yn y porwr</string>
     <string name="settings_section_managers">Rheolwyr a Chaniatadau</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">I ffwrdd</string>
     <string name="settings_search_clear">Chwiliad clir</string>
     <string name="settings_updates_last_successful">Gwiriad olaf: %1$s</string>
 </resources>

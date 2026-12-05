@@ -12,12 +12,14 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.horizontalScroll
@@ -25,17 +27,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Brightness4
-import androidx.compose.material.icons.filled.Brightness5
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsOff
-import androidx.compose.material.icons.filled.NightsStay
 import androidx.compose.material.icons.filled.Vibration
 import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.WbSunny
-import androidx.compose.material.icons.filled.WbTwilight
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -43,15 +39,16 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -65,7 +62,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import java.time.DayOfWeek
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.feature.prayertimes.R
@@ -82,6 +78,12 @@ import org.muslim.app.core.ui.theme.MuslimOverflowMenu
 import org.muslim.app.core.ui.theme.MuslimSectionHeader
 import org.muslim.app.core.ui.theme.MuslimStateSurface
 import org.muslim.app.core.ui.theme.MuslimStateTone
+import org.muslim.app.core.ui.theme.glassAccent
+import org.muslim.app.core.ui.theme.glassContent
+import org.muslim.app.core.ui.theme.glassMutedContent
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.liquidGlassSurfaceFill
 import org.muslim.app.core.designsystem.IslamicIconSize
 import org.muslim.app.core.designsystem.IslamicLayout
 import org.muslim.app.core.designsystem.MuslimTouchTarget
@@ -143,14 +145,13 @@ fun HomeScreen(
                     return@Column
                 }
 
-                HomeNextPrayerHero(state, use24h)
+                HomeNextPrayerHero(state, use24h, onOpenMonthly)
                 Spacer(Modifier.height(sectionGap - IslamicSpacing.Small))
                 HomePrayerScheduleHeader(
                     state = state,
                     use24h = use24h,
                     expanded = overflowExpanded,
                     onExpandedChange = { overflowExpanded = it },
-                    onOpenMonthly = onOpenMonthly,
                 )
                 HomePrayerTimes(
                     state = state,
@@ -197,7 +198,11 @@ private fun HomePrayerDateHeader(
 }
 
 @Composable
-private fun HomeNextPrayerHero(state: HomeViewModel.UiState, use24h: Boolean) {
+private fun HomeNextPrayerHero(
+    state: HomeViewModel.UiState,
+    use24h: Boolean,
+    onOpenMonthly: () -> Unit,
+) {
     val nextLabel = state.nextPrayer?.let { stringResource(prayerLabelRes(it)) }
     val nextTime = state.nextPrayerAt?.format(TimeFormats.timeFormatter(use24h))
     val countdown = formatCountdown(state.countdownSeconds)
@@ -208,9 +213,55 @@ private fun HomeNextPrayerHero(state: HomeViewModel.UiState, use24h: Boolean) {
         title = stringResource(R.string.home_next_prayer),
         value = nextLabel ?: "—",
         supportingText = listOfNotNull(nextTime, countdown).filter(String::isNotBlank).joinToString(" · "),
-        icon = state.nextPrayer?.let(::prayerIcon),
+        iconContent = state.nextPrayer?.let { prayer ->
+            {
+                PrayerGlyph(
+                    prayer = prayer,
+                    modifier = Modifier.size(PrayerGlyphSizes.Hero),
+                )
+            }
+        },
         iconContentDescription = null,
         modifier = Modifier.semantics { contentDescription = nextPrayerDescription },
+        footer = {
+            if (state.nextPrayer != null && state.previousPrayer != null) {
+                Column(verticalArrangement = Arrangement.spacedBy(IslamicSpacing.XSmall)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = state.previousPrayerAt?.format(
+                                TimeFormats.timeFormatter(use24h),
+                            ).orEmpty(),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = glassMutedContent(),
+                        )
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(horizontal = IslamicSpacing.Small)
+                                .height(4.dp)
+                                .clip(CircleShape)
+                                .background(glassSelectedSurface()),
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth(state.nextPrayerProgress)
+                                    .fillMaxHeight()
+                                    .background(glassAccent()),
+                            )
+                        }
+                        TextButton(onClick = onOpenMonthly) {
+                            Text(
+                                text = stringResource(R.string.times_monthly),
+                                style = MaterialTheme.typography.labelSmall,
+                            )
+                        }
+                    }
+                }
+            }
+        },
     )
 }
 
@@ -220,7 +271,6 @@ private fun HomePrayerScheduleHeader(
     use24h: Boolean,
     expanded: Boolean,
     onExpandedChange: (Boolean) -> Unit,
-    onOpenMonthly: () -> Unit,
 ) {
     val context = LocalContext.current
     MuslimSectionHeader(
@@ -234,9 +284,6 @@ private fun HomePrayerScheduleHeader(
                     MuslimMenuAction(
                         id = "share", label = stringResource(R.string.times_share),
                         enabled = state.isValid, onClick = { shareDailyTimes(context, state, use24h) },
-                    ),
-                    MuslimMenuAction(
-                        id = "view", label = stringResource(R.string.times_monthly), onClick = onOpenMonthly,
                     ),
                 ),
             )
@@ -318,7 +365,7 @@ private fun DateLocationDetails(
         Surface(
             onClick = onSelectLocation,
             shape = MaterialTheme.shapes.large,
-            color = MaterialTheme.colorScheme.secondaryContainer,
+            color = liquidGlassSurfaceFill(),
             modifier = locationModifier
                 .semantics {
                     contentDescription = locationDescription
@@ -402,9 +449,9 @@ private fun DailyPrayerRow(
 ) {
     val isNextPrayer = prayer == state.nextPrayer
     val rowContentColor = if (isNextPrayer) {
-        MaterialTheme.colorScheme.onTertiaryContainer
+        glassSelectedContent()
     } else {
-        MaterialTheme.colorScheme.onSurface
+        glassContent()
     }
     val nextPrayerStateDescription = if (isNextPrayer) {
         stringResource(R.string.home_next_prayer)
@@ -419,26 +466,23 @@ private fun DailyPrayerRow(
         modifier = Modifier
             .fillMaxWidth()
             .then(semanticModifier),
-        shape = MaterialTheme.shapes.medium,
-        color = if (isNextPrayer) {
-            MaterialTheme.colorScheme.tertiaryContainer
-        } else {
-            Color.Transparent
-        },
+        shape = MaterialTheme.shapes.large,
+        color = if (isNextPrayer) glassSelectedSurface() else liquidGlassSurfaceFill(),
     ) {
         Row(
-            modifier = Modifier.padding(
-                horizontal = IslamicSpacing.Compact,
-                vertical = if (compact) IslamicSpacing.Small else IslamicSpacing.Compact,
-            ),
+            modifier = Modifier
+                .heightIn(min = PrayerGlyphSizes.RowMinHeight)
+                .padding(
+                    horizontal = IslamicSpacing.Compact,
+                    vertical = if (compact) IslamicSpacing.Small else IslamicSpacing.Compact,
+                ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(IslamicSpacing.Small),
         ) {
-            Icon(
-                imageVector = prayerIcon(prayer),
-                contentDescription = null,
-                tint = if (isNextPrayer) rowContentColor else MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(IslamicIconSize.Standard),
+            PrayerGlyph(
+                prayer = prayer,
+                tint = if (isNextPrayer) rowContentColor else glassAccent(),
+                modifier = Modifier.size(PrayerGlyphSizes.Row),
             )
             Text(
                 text = stringResource(prayerLabelRes(prayer)),
@@ -465,15 +509,6 @@ private fun DailyPrayerRow(
     }
 }
 
-private fun prayerIcon(prayer: Prayer): ImageVector = when (prayer) {
-    Prayer.Fajr -> Icons.Filled.WbTwilight
-    Prayer.Sunrise -> Icons.Filled.WbSunny
-    Prayer.Dhuhr -> Icons.Filled.LightMode
-    Prayer.Asr -> Icons.Filled.Brightness5
-    Prayer.Maghrib -> Icons.Filled.Brightness4
-    Prayer.Isha -> Icons.Filled.NightsStay
-}
-
 /** Direct per-prayer entry point with a concise visual state instead of raw volume percentages. */
 @Composable
 private fun PrayerAlertAction(
@@ -497,16 +532,8 @@ private fun PrayerAlertAction(
             else -> R.string.adhan_option_default
         },
     )
-    val contentColor = if (isNextPrayer) {
-        MaterialTheme.colorScheme.onTertiaryContainer
-    } else {
-        MaterialTheme.colorScheme.primary
-    }
-    val containerColor = if (isNextPrayer) {
-        MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.10f)
-    } else {
-        MaterialTheme.colorScheme.primaryContainer
-    }
+    val contentColor = if (isNextPrayer) glassSelectedContent() else glassAccent()
+    val containerColor = if (isNextPrayer) glassSelectedSurface() else liquidGlassSurfaceFill()
     val contentDescription = if (configurable) {
         stringResource(
             R.string.settings_adhan_customize_title,
@@ -666,18 +693,9 @@ private fun MonthlyTimetableRow(
     selected: Boolean,
     use24h: Boolean,
 ) {
-    val friday = day.date.dayOfWeek == DayOfWeek.FRIDAY
-    val contentColor = if (selected) {
-        MaterialTheme.colorScheme.onSecondaryContainer
-    } else {
-        MaterialTheme.colorScheme.onSurface
-    }
+    val contentColor = if (selected) glassSelectedContent() else glassContent()
     Surface(
-        color = when {
-            selected -> MaterialTheme.colorScheme.secondaryContainer
-            friday -> MaterialTheme.colorScheme.surfaceContainerLow
-            else -> Color.Transparent
-        },
+        color = if (selected) glassSelectedSurface() else liquidGlassSurfaceFill(),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             MonthlyDayCell(
@@ -730,11 +748,7 @@ private fun MonthlyDayCell(
         Text(
             text = day.hijriDay.toString(),
             style = MaterialTheme.typography.labelSmall,
-            color = if (selected) {
-                MaterialTheme.colorScheme.onSecondaryContainer
-            } else {
-                MaterialTheme.colorScheme.primary
-            },
+            color = if (selected) glassSelectedContent() else contentColor,
         )
     }
 }

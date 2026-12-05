@@ -29,8 +29,17 @@ class MainViewModel @Inject constructor(
         .map { it.hijriAdjustment }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
-    /** Drives the app theme (light/dark/system + dynamic color). */
+    /** Drives the app theme; the sync mirror prevents a first-frame flash on cold start. */
+    private val initialPreferences = appPreferencesRepository.readThemeConfigSync().let { theme ->
+        AppPreferences(
+            themeMode = theme.mode,
+            glassTint = theme.glassTint,
+            accentColor = theme.accent,
+            accessibilityHighContrast = appPreferencesRepository.readHighContrastSync(),
+        )
+    }
+
     val appPreferences: StateFlow<AppPreferences> = appPreferencesRepository.preferences
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppPreferences())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), initialPreferences)
 
 }

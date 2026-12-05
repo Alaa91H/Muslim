@@ -13,8 +13,8 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.OutlinedTextField
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.core.ui.theme.IslamicPrimaryButton
+import org.muslim.app.core.ui.theme.MuslimToggleSplitButton
 import org.muslim.app.core.ui.theme.MuslimAppScaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -71,15 +71,11 @@ fun SmartDevicesScreen(
             verticalArrangement = Arrangement.spacedBy(IslamicSpacing.Compact),
         ) {
             item {
-                ListItem(
-                    headlineContent = { Text(stringResource(R.string.smart_devices_wear_title)) },
-                    supportingContent = { Text(stringResource(R.string.smart_devices_wear_desc)) },
-                    trailingContent = {
-                        Switch(
-                            checked = preferences.wearCompanionEnabled,
-                            onCheckedChange = viewModel::setWearCompanionEnabled,
-                        )
-                    },
+                MuslimToggleSplitButton(
+                    title = stringResource(R.string.smart_devices_wear_title),
+                    supportingText = stringResource(R.string.smart_devices_wear_desc),
+                    checked = preferences.wearCompanionEnabled,
+                    onCheckedChange = viewModel::setWearCompanionEnabled,
                 )
             }
             item {
@@ -132,16 +128,12 @@ fun SmartDevicesScreen(
                         headlineContent = { Text(stringResource(R.string.smart_devices_home_privacy)) },
                         supportingContent = { Text(stringResource(R.string.smart_devices_home_https_hint)) },
                     )
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.smart_devices_home_title)) },
-                        supportingContent = { Text(stringResource(R.string.smart_devices_home_desc)) },
-                        trailingContent = {
-                            Switch(
-                                checked = preferences.smartHomeBridgeEnabled,
-                                enabled = endpointValid,
-                                onCheckedChange = viewModel::setSmartHomeBridgeEnabled,
-                            )
-                        },
+                    MuslimToggleSplitButton(
+                        title = stringResource(R.string.smart_devices_home_title),
+                        supportingText = stringResource(R.string.smart_devices_home_desc),
+                        checked = preferences.smartHomeBridgeEnabled,
+                        enabled = endpointValid,
+                        onCheckedChange = viewModel::setSmartHomeBridgeEnabled,
                     )
                 }
             }

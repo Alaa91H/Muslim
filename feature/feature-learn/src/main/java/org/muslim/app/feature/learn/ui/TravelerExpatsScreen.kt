@@ -37,7 +37,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -52,8 +51,12 @@ import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.core.location.MagneticDeclination
 import org.muslim.app.core.permissions.AppPermission
 import org.muslim.app.core.permissions.PermissionEntryPoint
+import org.muslim.app.core.ui.theme.glassAccent
+import org.muslim.app.core.ui.theme.glassContent
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.liquidGlassSurfaceFill
 import org.muslim.app.core.ui.theme.IslamicCard
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
 import org.muslim.app.core.ui.theme.IslamicPrimaryButton
 import org.muslim.app.core.ui.theme.IslamicSecondaryButton
 import org.muslim.app.core.ui.theme.MuslimScreen
@@ -120,10 +123,6 @@ fun TravelerExpatsScreen(
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             TravelerTabs(selectedTab = selectedTab, onSelect = { selectedTab = it })
-            IslamicDecorationDivider(
-                tint = MaterialTheme.colorScheme.tertiary,
-                modifier = Modifier.padding(horizontal = IslamicSpacing.PageHorizontal),
-            )
             when (selectedTab) {
                 0 -> TravelDistanceTab(
                     state = state,
@@ -287,7 +286,7 @@ private fun ThresholdSelector(
     selected: TravelDistanceThreshold,
     onSelect: (TravelDistanceThreshold) -> Unit,
 ) {
-    IslamicCard(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+    IslamicCard {
         Text(stringResource(R.string.traveler_threshold_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         Text(
             stringResource(R.string.traveler_threshold_subtitle),
@@ -306,7 +305,9 @@ private fun ThresholdSelector(
                         null
                     },
                     colors = AssistChipDefaults.assistChipColors(
-                        containerColor = if (threshold == selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+                        containerColor = if (threshold == selected) glassSelectedSurface() else liquidGlassSurfaceFill(),
+                        labelColor = if (threshold == selected) glassSelectedContent() else glassContent(),
+                        leadingIconContentColor = if (threshold == selected) glassSelectedContent() else glassAccent(),
                     ),
                 )
             }
@@ -335,23 +336,23 @@ private fun DistanceAssessmentCard(state: TravelerUiState) {
             assessment.threshold.kilometres.toInt(),
         )
     }
-    IslamicCard(containerColor = MaterialTheme.colorScheme.primaryContainer) {
+    IslamicCard(containerColor = glassSelectedSurface()) {
         Text(
             text = stringResource(R.string.traveler_distance_label, assessment.distanceKm),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            color = glassSelectedContent(),
         )
         Text(
             text = statusText,
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            color = glassSelectedContent(),
             modifier = Modifier.padding(top = 8.dp),
         )
         Text(
             text = stringResource(R.string.traveler_distance_disclaimer),
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            color = glassSelectedContent(),
             modifier = Modifier.padding(top = 10.dp),
         )
     }
@@ -418,7 +419,7 @@ private fun OfflineQiblaCompass(
     onRefresh: () -> Unit,
     gpsState: TravelerGpsState,
 ) {
-    IslamicCard(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+    IslamicCard {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(stringResource(R.string.traveler_offline_compass_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text(
@@ -459,7 +460,7 @@ private fun CompassDial(point: TravelPoint) {
     val turn = QiblaCalculator.relativeToTrueNorth(bearing, trueHeading.toDouble())
     val outlineColor = MaterialTheme.colorScheme.outline
     val northColor = MaterialTheme.colorScheme.error
-    val qiblaColor = Color(0xFFD4A017)
+    val qiblaColor = glassAccent()
     val centerColor = MaterialTheme.colorScheme.primary
     val directionText = when {
         turn < 4.0 || turn > 356.0 -> stringResource(R.string.traveler_compass_facing)
@@ -534,7 +535,7 @@ private fun HighLatitudeNotice() {
 
 @Composable
 private fun HighLatitudePreviewCard(preview: HighLatitudePreview?, onOpenPrayerSettings: () -> Unit) {
-    IslamicCard(containerColor = MaterialTheme.colorScheme.primaryContainer) {
+    IslamicCard {
         Text(stringResource(R.string.traveler_high_latitude_preview), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         if (preview == null) {
             Text(stringResource(R.string.traveler_high_latitude_location_missing), modifier = Modifier.padding(top = 8.dp))
@@ -580,9 +581,9 @@ private fun HighLatitudeBandCard(latitude: Double?) {
 private fun HighLatitudeRuleCard(rule: HighLatitudeRuleInfo, isSelected: Boolean) {
     IslamicCard(
         containerColor = if (isSelected) {
-            MaterialTheme.colorScheme.tertiaryContainer
+            glassSelectedSurface()
         } else {
-            MaterialTheme.colorScheme.surface
+            liquidGlassSurfaceFill()
         },
     ) {
         Text(rule.title.resolve(isArabicLocale()), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)

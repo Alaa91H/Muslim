@@ -99,8 +99,6 @@
     <string name="settings_about">ብዛዕባ ኣስላማይ</string>
     <string name="settings_about_desc">ስሪት፡ ፍቓድን መትከላትን።</string>
     <string name="settings_back">ንድሕሪት ተመሊስና።</string>
-    <string name="settings_dynamic_color">ዳይናሚክ ሕብሪ</string>
-    <string name="settings_dynamic_color_desc">ኣብ ኣንድሮይድ 12+ ሕብርታት ልጣፍካ (Material You) ተጠቐም</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">ትግርኛ</string>
     <string name="settings_language_system">ስርዓት ነባሪ</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">ኣኒሜሽን ምጉዳል</string>
     <string name="settings_reduce_animations_desc">ንተበፃሕነት ኣገዳሲ ዘይኮነ ምንቅስቓስ ኣሰናኽል</string>
     <string name="settings_section_about">ብዛዕባ...</string>
-    <string name="settings_section_appearance">መልክዕ</string>
     <string name="settings_section_data">ዳታ &amp; ብሕታዊነት</string>
     <string name="settings_section_language">ቋንቋ</string>
     <string name="settings_section_prayer">ጸሎት &amp; ኣድሃን</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">ተወሳኺ</string>
     <string name="settings_start_qibla">ቂብላ</string>
     <string name="settings_start_quran">ቁርኣን</string>
-    <string name="settings_theme_dark">ጸልማት</string>
-    <string name="settings_theme_light">ብርሃን</string>
-    <string name="settings_theme_mode">ቴማ</string>
-    <string name="settings_theme_system">ስርዓት</string>
     <string name="settings_title">ቅጥዕታት</string>
     <string name="settings_section_time_format">ቅርጺ ግዜ</string>
     <string name="settings_time_12">12-ሰዓት (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">ኣብቲ መርበብ ሓበሬታ ነቲ ናይ ምውጻእ ገጽ ክፈቶ</string>
     <string name="settings_section_managers">ኣካየድቲ &amp; ፍቓድ</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">ጠፊኡ</string>
     <string name="settings_search_clear">ንጹር ምድላይ</string>
     <string name="settings_updates_last_successful">ናይ መወዳእታ ምፍታሽ፡ %1$s</string>
 </resources>

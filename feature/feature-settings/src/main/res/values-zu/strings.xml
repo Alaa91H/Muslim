@@ -99,8 +99,6 @@
     <string name="settings_about">Mayelana neMuslim</string>
     <string name="settings_about_desc">Inguqulo, ilayisense nezimiso</string>
     <string name="settings_back">Emuva</string>
-    <string name="settings_dynamic_color">Umbala onamandla</string>
-    <string name="settings_dynamic_color_desc">Sebenzisa imibala yakho yesithombe sangemuva (Material You) ku-Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">IsiNgisi</string>
     <string name="settings_language_system">Okuzenzakalelayo kwesistimu</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Yehlisa ukugqwayiza</string>
     <string name="settings_reduce_animations_desc">Khubaza ukunyakaza okungabalulekile ukuze kufinyeleleke</string>
     <string name="settings_section_about">Mayelana</string>
-    <string name="settings_section_appearance">Ukubukeka</string>
     <string name="settings_section_data">Idatha nobumfihlo</string>
     <string name="settings_section_language">Ulimi</string>
     <string name="settings_section_prayer">Umthandazo &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Okuningi</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Quran</string>
-    <string name="settings_theme_dark">Kumnyama</string>
-    <string name="settings_theme_light">Ukukhanya</string>
-    <string name="settings_theme_mode">Itimu</string>
-    <string name="settings_theme_system">Uhlelo</string>
     <string name="settings_title">Izilungiselelo</string>
     <string name="settings_section_time_format">Ifomethi yesikhathi</string>
     <string name="settings_time_12">Amahora ayi-12 (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Vula ikhasi lokukhishwa esipheqululini</string>
     <string name="settings_section_managers">Abaphathi nezimvume</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Valiwe</string>
     <string name="settings_search_clear">Sula ukusesha</string>
     <string name="settings_updates_last_successful">Ukuhlolwa kokugcina: %1$s</string>
 </resources>

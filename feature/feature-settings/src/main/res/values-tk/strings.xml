@@ -99,8 +99,6 @@
     <string name="settings_about">Musulman hakda</string>
     <string name="settings_about_desc">Wersiýa, ygtyýarnama we ýörelgeler</string>
     <string name="settings_back">Yzyna</string>
-    <string name="settings_dynamic_color">Dinamiki reňk</string>
-    <string name="settings_dynamic_color_desc">Diwar kagyzynyň reňklerini (Material You) Android 12+ ulanyň</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Iňlis</string>
     <string name="settings_language_system">Ulgam deslapky</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Animasiýalary azaltmak</string>
     <string name="settings_reduce_animations_desc">Elýeterlilik üçin zerur däl hereketi öçüriň</string>
     <string name="settings_section_about">Takmynan</string>
-    <string name="settings_section_appearance">Daş görnüşi</string>
     <string name="settings_section_data">Maglumat we gizlinlik</string>
     <string name="settings_section_language">Dil</string>
     <string name="settings_section_prayer">Namaz we Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Has köp</string>
     <string name="settings_start_qibla">Kibla</string>
     <string name="settings_start_quran">Kuran</string>
-    <string name="settings_theme_dark">Garaňky</string>
-    <string name="settings_theme_light">Lightagtylyk</string>
-    <string name="settings_theme_mode">Mowzuk</string>
-    <string name="settings_theme_system">Ulgam</string>
     <string name="settings_title">Sazlamalar</string>
     <string name="settings_section_time_format">Wagt formaty</string>
     <string name="settings_time_12">12 sagat (AM / PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Brauzerde goýberiş sahypasyny açyň</string>
     <string name="settings_section_managers">Dolandyryjylar we rugsatlar</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Öçürilen</string>
     <string name="settings_search_clear">Gözleg arassala</string>
     <string name="settings_updates_last_successful">Soňky barlag: %1$s</string>
 </resources>

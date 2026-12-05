@@ -99,8 +99,6 @@
     <string name="settings_about">Banyere Muslim</string>
     <string name="settings_about_desc">Ụdị, ikike na ụkpụrụ</string>
     <string name="settings_back">Azu</string>
-    <string name="settings_dynamic_color">Agba na-agbanwe agbanwe</string>
-    <string name="settings_dynamic_color_desc">Jiri agba akwụkwọ ahụaja gị (Material You) na gam akporo 12+</string>
     <string name="settings_language_arabic">عربية</string>
     <string name="settings_language_english">Bekee</string>
     <string name="settings_language_system">Sistemụ ndabara</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Belata ihe nkiri</string>
     <string name="settings_reduce_animations_desc">Gbanyụọ ngagharị na-adịghị mkpa maka nnweta</string>
     <string name="settings_section_about">Ihe gbasara</string>
-    <string name="settings_section_appearance">Ọdịdị</string>
     <string name="settings_section_data">Data &amp; nzuzo</string>
     <string name="settings_section_language">Asụsụ</string>
     <string name="settings_section_prayer">Ekpere &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Ọzọ</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Quran</string>
-    <string name="settings_theme_dark">Ọchịchịrị</string>
-    <string name="settings_theme_light">Ìhè</string>
-    <string name="settings_theme_mode">Isiokwu</string>
-    <string name="settings_theme_system">Sistemu</string>
     <string name="settings_title">Ntọala</string>
     <string name="settings_section_time_format">Usoro oge</string>
     <string name="settings_time_12">12-awa (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Mepee ibe ewepụtara na ihe nchọgharị ahụ</string>
     <string name="settings_section_managers">Ndị njikwa &amp; ikike</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Gbanyụọ</string>
     <string name="settings_search_clear">Kpochapụ ọchụchọ</string>
     <string name="settings_updates_last_successful">Nlele ikpeazụ: %1$s</string>
 </resources>

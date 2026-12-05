@@ -99,8 +99,6 @@
     <string name="settings_about">Tentang Islam</string>
     <string name="settings_about_desc">Versi, lisensi dan prinsip</string>
     <string name="settings_back">Kembali</string>
-    <string name="settings_dynamic_color">Warna dinamis</string>
-    <string name="settings_dynamic_color_desc">Gunakan warna wallpaper Anda (Material You) di Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">bahasa Inggris</string>
     <string name="settings_language_system">Bawaan sistem</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Kurangi animasi</string>
     <string name="settings_reduce_animations_desc">Nonaktifkan gerakan yang tidak penting untuk aksesibilitas</string>
     <string name="settings_section_about">Tentang</string>
-    <string name="settings_section_appearance">Penampilan</string>
     <string name="settings_section_data">Data &amp; privasi</string>
     <string name="settings_section_language">Bahasa</string>
     <string name="settings_section_prayer">Doa &amp; Adzan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Lebih lanjut</string>
     <string name="settings_start_qibla">Kiblat</string>
     <string name="settings_start_quran">Alquran</string>
-    <string name="settings_theme_dark">Gelap</string>
-    <string name="settings_theme_light">Ringan</string>
-    <string name="settings_theme_mode">Tema</string>
-    <string name="settings_theme_system">Sistem</string>
     <string name="settings_title">Pengaturan</string>
     <string name="settings_section_time_format">Format waktu</string>
     <string name="settings_time_12">12 jam (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Buka halaman rilis di browser</string>
     <string name="settings_section_managers">Manajer &amp; Izin</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Mati</string>
     <string name="settings_search_clear">Hapus pencarian</string>
     <string name="settings_updates_last_successful">Pemeriksaan terakhir: %1$s</string>
 </resources>

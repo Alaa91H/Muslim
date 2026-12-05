@@ -102,8 +102,6 @@ def main() -> None:
     require_in(
         app_prefs,
         [
-            "themeMode", "dynamicColor", "amoledBlack", "colorPalette",
-            "cardCornerStyle", "ornamentStyle", "ornamentIntensity",
             "languageCode", "reduceAnimations", "startTab", "timeFormat24h",
             "accessibilityReadingMode", "informationDensity",
             "accessibilityHighContrast", "voiceNavigationEnabled",
@@ -163,7 +161,7 @@ def main() -> None:
     ], "learning preferences")
 
     require_in(quran, [
-        "last_surah", "last_global", "last_in_surah", "reader_theme",
+        "last_surah", "last_global", "last_in_surah",
         "read_through_global", "reader_font_size", "reciter_id",
         "supplement_enabled", "supplement_language", "tajweed_enabled",
         "selected_tafsir_source", "night_downloads", "night_download_start",

@@ -99,8 +99,6 @@
     <string name="settings_about">Malunghana na Mamoslem</string>
     <string name="settings_about_desc">Vuhundzuluxeri, layisense na misinya ya milawu</string>
     <string name="settings_back">Ku tlhelela endzhaku</string>
-    <string name="settings_dynamic_color">Muhlovo lowu cinca-cincaka</string>
-    <string name="settings_dynamic_color_desc">Tirhisa mihlovo ya wena ya wallpaper (Material You) eka Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Xitsonga</string>
     <string name="settings_language_system">Xiyimiso xa sisiteme</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Pfuxeta swifaniso leswi hanyaka</string>
     <string name="settings_reduce_animations_desc">Tiyisisa ku famba loku nga riki ka nkoka leswaku ku fikeleleka</string>
     <string name="settings_section_about">Malunghana na</string>
-    <string name="settings_section_appearance">Ku languteka</string>
     <string name="settings_section_data">Data &amp; vuhlayiseki bya xihundla</string>
     <string name="settings_section_language">Ririmi</string>
     <string name="settings_section_prayer">Xikhongelo &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Swin’wana</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Quran</string>
-    <string name="settings_theme_dark">Munyama</string>
-    <string name="settings_theme_light">Ku vonakala</string>
-    <string name="settings_theme_mode">Nhlokomhaka</string>
-    <string name="settings_theme_system">Endlelo</string>
     <string name="settings_title">Switirhisiwa</string>
     <string name="settings_section_time_format">Xivumbeko xa nkarhi</string>
     <string name="settings_time_12">12 wa tiawara (AM/PM) .</string>
@@ -184,20 +177,6 @@
     <string name="update_open_releases">Pfula tluka ra ku humesiwa eka browser</string>
     <string name="settings_section_managers">Vafambisi &amp; Mpfumelelo</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
     <string name="settings_search_clear">Ku lavisisa loku nga erivaleni</string>
     <string name="settings_updates_last_successful">Ku kamberiwa ko hetelela: %1$s</string>
 </resources>

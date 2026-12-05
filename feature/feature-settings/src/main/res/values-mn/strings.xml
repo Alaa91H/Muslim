@@ -99,8 +99,6 @@
     <string name="settings_about">Лалын тухай</string>
     <string name="settings_about_desc">Хувилбар, лиценз, зарчим</string>
     <string name="settings_back">Буцах</string>
-    <string name="settings_dynamic_color">Динамик өнгө</string>
-    <string name="settings_dynamic_color_desc">Android 12+ дээр ханын цаасныхаа өнгийг (Material You) ашиглана уу</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Англи</string>
     <string name="settings_language_system">Системийн өгөгдмөл</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Анимацийг багасгах</string>
     <string name="settings_reduce_animations_desc">Хүртээмжтэй байх үүднээс чухал бус хөдөлгөөнийг идэвхгүй болгох</string>
     <string name="settings_section_about">тухай</string>
-    <string name="settings_section_appearance">Гадаад төрх</string>
     <string name="settings_section_data">Өгөгдөл ба нууцлал</string>
     <string name="settings_section_language">Хэл</string>
     <string name="settings_section_prayer">Залбирал ба Азан</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Илүү</string>
     <string name="settings_start_qibla">Кибла</string>
     <string name="settings_start_quran">Коран</string>
-    <string name="settings_theme_dark">Харанхуй</string>
-    <string name="settings_theme_light">Гэрэл</string>
-    <string name="settings_theme_mode">Сэдэв</string>
-    <string name="settings_theme_system">Систем</string>
     <string name="settings_title">Тохиргоо</string>
     <string name="settings_section_time_format">Цагийн формат</string>
     <string name="settings_time_12">12 цаг (ӨГ/ӨГ)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Хөтөч дээр хувилбаруудын хуудсыг нээнэ үү</string>
     <string name="settings_section_managers">Менежерүүд ба зөвшөөрөл</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Унтраах</string>
     <string name="settings_search_clear">Хайлтыг арилгах</string>
     <string name="settings_updates_last_successful">Сүүлийн шалгалт: %1$s</string>
 </resources>

@@ -48,8 +48,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.feature.ramadan.R
 import org.muslim.app.core.ui.theme.IslamicCard
-import org.muslim.app.core.ui.theme.IslamicDecorationCorners
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.liquidGlassSurfaceFill
 import org.muslim.app.core.ui.theme.MuslimExpandableSection
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimSectionHeader
@@ -105,10 +105,6 @@ fun HabitTrackerPanel(
     ) {
         HabitProgressCard(summary.today.completedCount)
 
-        IslamicDecorationDivider(
-            tint = MaterialTheme.colorScheme.tertiary,
-            modifier = Modifier.padding(horizontal = IslamicSpacing.Large, vertical = IslamicSpacing.Small),
-        )
         PrayerTrackerCard(
             completedPrayers = state.completedPrayers,
             showOnHome = viewModel.showPrayerTrackerOnHome.collectAsStateWithLifecycle().value,
@@ -138,13 +134,9 @@ fun HabitTrackerPanel(
 private fun HabitProgressCard(completedCount: Int) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = MaterialTheme.colorScheme.primaryContainer,
+        containerColor = glassSelectedSurface(),
     ) {
         Box {
-            IslamicDecorationCorners(
-                tint = MaterialTheme.colorScheme.tertiary,
-                compact = true,
-            )
             Column {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
@@ -383,7 +375,7 @@ private fun HabitWeekChart(days: List<HabitDaySummary>) {
                         .clip(RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp))
                         .background(
                             if (day.isComplete) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.secondaryContainer,
+                            else glassSelectedSurface(),
                         ),
                 )
                 Spacer(Modifier.height(IslamicSpacing.XSmall))
@@ -399,8 +391,8 @@ private fun RamadanPlanCard(state: RamadanUiState, viewModel: RamadanViewModel) 
     val plan = state.habitState
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = if (active) MaterialTheme.colorScheme.tertiaryContainer
-        else MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = if (active) glassSelectedSurface()
+        else liquidGlassSurfaceFill(),
     ) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {

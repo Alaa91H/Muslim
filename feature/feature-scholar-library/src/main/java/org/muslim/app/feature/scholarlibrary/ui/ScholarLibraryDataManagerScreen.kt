@@ -156,9 +156,7 @@ private fun PackageActionsCard(
     onRestoreBackup: () -> Unit,
     onExportBackup: () -> Unit,
 ) {
-    IslamicCard(
-        containerColor = MaterialTheme.colorScheme.primaryContainer,
-    ) {
+    IslamicCard {
         Column(verticalArrangement = Arrangement.spacedBy(IslamicSpacing.Small)) {
             Text(
                 stringResource(R.string.scholar_library_content_and_backup),

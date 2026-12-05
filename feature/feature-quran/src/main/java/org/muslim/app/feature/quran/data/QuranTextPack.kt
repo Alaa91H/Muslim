@@ -80,7 +80,7 @@ internal object QuranTextPackValidator {
         require(sourceUri?.host.equals(reviewUri?.host, ignoreCase = true)) {
             "Source and review evidence must belong to the same publisher domain"
         }
-        require(manifest.reviewStatus in setOf("source_reviewed", "editor_reviewed")) {
+        require(manifest.reviewStatus in setOf("source_reviewed", "editor_reviewed", "source_verified")) {
             "Pack does not declare a recognized review status"
         }
         require(manifest.expectedAyahCount == FULL_QURAN_AYAH_COUNT) {

@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,8 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -31,12 +30,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.muslim.app.core.designsystem.IslamicSpacing
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
+import org.muslim.app.core.ui.theme.IslamicCard
 import org.muslim.app.core.ui.theme.MuslimMenuAction
 import org.muslim.app.core.ui.theme.MuslimOverflowMenu
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimSegmentedControl
 import org.muslim.app.core.ui.theme.MuslimTopBar
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
 import org.muslim.app.feature.reference.R
 import org.muslim.app.feature.reference.domain.CivilizationCategory
 import org.muslim.app.feature.reference.domain.CivilizationTopic
@@ -98,10 +99,6 @@ fun IslamicHistoryScreen(
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             HistoryTabs(selectedTab = selectedTab, onSelect = { selectedTab = it })
-            IslamicDecorationDivider(
-                tint = MaterialTheme.colorScheme.tertiary,
-                modifier = Modifier.padding(horizontal = IslamicSpacing.PageHorizontal),
-            )
             HistoryDestinationContent(
                 selectedTab = selectedTab,
                 language = language,
@@ -274,7 +271,7 @@ private fun TimelineEraCard(
     language: HistoryLanguage,
     onOpenDetails: (() -> Unit)? = null,
 ) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+    IslamicCard(contentPadding = PaddingValues(0.dp)) {
         Column(modifier = Modifier.padding(18.dp)) {
             Text(
                 text = era.title.resolve(language),
@@ -379,7 +376,7 @@ private fun HistoryArticleSectionCard(
     section: org.muslim.app.feature.reference.domain.HistoryArticleSection,
     language: HistoryLanguage,
 ) {
-    Card {
+    IslamicCard {
         Column(modifier = Modifier.padding(18.dp)) {
             Text(
                 text = section.title.resolve(language),
@@ -414,7 +411,7 @@ private fun HistorySourceCard(
 ) {
     val uriHandler = LocalUriHandler.current
 
-    Card {
+    IslamicCard {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = source.title.resolve(language),
@@ -549,7 +546,7 @@ private fun HistoricalStateCard(
     val uriHandler = LocalUriHandler.current
     val source = state.sourceIds.firstNotNullOfOrNull(IslamicHistorySources::byId)
 
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+    IslamicCard(contentPadding = PaddingValues(0.dp)) {
         Column(modifier = Modifier.padding(18.dp)) {
             Text(
                 text = state.title.resolve(language),
@@ -692,7 +689,7 @@ private fun HistoricalStateEventCard(
     language: HistoryLanguage,
     onNavigate: (HistoryNavigationTarget) -> Unit,
 ) {
-    Card {
+    IslamicCard {
         Column(modifier = Modifier.padding(12.dp)) {
             Text(
                 text = event.title.resolve(language),
@@ -845,7 +842,7 @@ private fun CivilizationTopicCard(
     language: HistoryLanguage,
     onOpen: () -> Unit,
 ) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+    IslamicCard(contentPadding = PaddingValues(0.dp)) {
         Column(modifier = Modifier.padding(18.dp)) {
             Text(
                 text = topic.title.resolve(language),
@@ -963,7 +960,7 @@ private fun CivilizationPersonLink(
     language: HistoryLanguage,
     onNavigate: (HistoryNavigationTarget) -> Unit,
 ) {
-    Card {
+    IslamicCard {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = person.name.resolve(language),
@@ -1017,7 +1014,7 @@ private fun CivilizationRelatedTopicLink(
     onNavigate: (HistoryNavigationTarget) -> Unit,
 ) {
     val related = IslamicCivilizationContent.byId(topicId) ?: return
-    Card {
+    IslamicCard {
         TextButton(
             onClick = {
                 onNavigate(
@@ -1242,7 +1239,7 @@ private fun AtlasRouteCard(
     route: org.muslim.app.feature.reference.domain.HistoricalRoute,
     language: HistoryLanguage,
 ) {
-    Card {
+    IslamicCard {
         Column(Modifier.padding(16.dp)) {
             Text(
                 route.title.resolve(language),
@@ -1265,7 +1262,7 @@ private fun AtlasPlaceCard(
     language: HistoryLanguage,
     onOpen: () -> Unit,
 ) {
-    Card {
+    IslamicCard {
         Column(Modifier.padding(16.dp)) {
             Text(
                 place.title.resolve(language),
@@ -1301,7 +1298,7 @@ private fun AtlasTimeContext(
     language: HistoryLanguage,
     onNavigate: (HistoryNavigationTarget) -> Unit,
 ) {
-    Card {
+    IslamicCard {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = if (language == HistoryLanguage.Arabic) {
@@ -1399,11 +1396,14 @@ private fun PeopleTab(
 
 @Composable
 private fun HistoryNotice(text: String) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+    IslamicCard(
+        containerColor = glassSelectedSurface(),
+        contentPadding = PaddingValues(0.dp),
+    ) {
         Text(
             text = text,
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            color = glassSelectedContent(),
             modifier = Modifier.padding(16.dp),
         )
     }

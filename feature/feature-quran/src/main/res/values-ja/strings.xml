@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">終了するには</string>
     <string name="quran_range_whole_surah">スーラ全体</string>
     <string name="quran_range_whole_surah_short">スーラ</string>
-    <string name="quran_reader_theme">読書のテーマ</string>
     <string name="quran_recitation_notif_pause">一時停止</string>
     <string name="quran_recitation_notif_paused">一時停止中</string>
     <string name="quran_recitation_notif_play">遊ぶ</string>

@@ -15,13 +15,9 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -39,7 +35,11 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.core.designsystem.IslamicSpacing
+import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.IslamicPrimaryButton
+import org.muslim.app.core.ui.theme.IslamicSecondaryButton
 import org.muslim.app.core.ui.theme.MuslimScreen
+import org.muslim.app.core.ui.theme.glassSelectedSurface
 import org.muslim.app.core.ui.theme.MuslimTopBar
 import org.muslim.app.feature.scholarlibrary.R
 import org.muslim.app.feature.scholarlibrary.domain.FlashcardWithCitation
@@ -254,9 +254,10 @@ private fun androidx.compose.foundation.lazy.LazyListScope.reviewCenterItems(
 @Composable
 private fun ReviewActivityCard(state: ScholarLibraryUiState) {
     val summary = state.studyActivitySummary
-    Card(
+    IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        contentPadding = PaddingValues(0.dp),
+        containerColor = glassSelectedSurface(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Text(
@@ -326,7 +327,7 @@ private fun ReviewFilters(
                 filterState.selectedPathId != null ||
                 filterState.selectedBookId != null
             ) {
-                OutlinedButton(onClick = actions.onClear) {
+                IslamicSecondaryButton(onClick = actions.onClear) {
                     Text(stringResource(R.string.scholar_library_clear_filters))
                 }
             }
@@ -394,9 +395,10 @@ private fun FocusedReviewQueue(
     onRate: (Long, ScholarReviewRating) -> Unit,
 ) {
     val card = queue.firstOrNull()
-    Card(
+    IslamicCard(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+        contentPadding = PaddingValues(0.dp),
+        containerColor = glassSelectedSurface(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
@@ -433,7 +435,7 @@ private fun FocusedReviewQueue(
                             rating = ScholarReviewRating.Hard,
                             onRate = { onRate(card.card.id, it) },
                         )
-                        Button(onClick = { onRate(card.card.id, ScholarReviewRating.Good) }) {
+                        IslamicPrimaryButton(onClick = { onRate(card.card.id, ScholarReviewRating.Good) }) {
                             Icon(Icons.Filled.Check, contentDescription = null)
                             Spacer(Modifier.width(6.dp))
                             Text(stringResource(R.string.scholar_library_rating_good))
@@ -445,7 +447,7 @@ private fun FocusedReviewQueue(
                         )
                     }
                 } else {
-                    Button(onClick = { onReveal(card.card.id) }) {
+                    IslamicPrimaryButton(onClick = { onReveal(card.card.id) }) {
                         Text(stringResource(R.string.scholar_library_show_answer))
                     }
                 }
@@ -460,7 +462,7 @@ private fun ReviewRatingButton(
     rating: ScholarReviewRating,
     onRate: (ScholarReviewRating) -> Unit,
 ) {
-    OutlinedButton(onClick = { onRate(rating) }) {
+    IslamicSecondaryButton(onClick = { onRate(rating) }) {
         Text(label)
     }
 }
@@ -471,7 +473,10 @@ private fun ReviewHistoryCard(
     state: ScholarLibraryUiState,
 ) {
     val bookTitle = state.books.firstOrNull { it.id == event.bookId }?.title ?: event.bookId
-    Card(modifier = Modifier.fillMaxWidth()) {
+    IslamicCard(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(0.dp),
+    ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(bookTitle, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
             Text(event.category.label, style = MaterialTheme.typography.bodySmall)

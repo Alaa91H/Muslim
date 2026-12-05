@@ -16,12 +16,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -42,8 +39,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.muslim.app.core.common.lang.AppLanguage
 import org.muslim.app.core.designsystem.IslamicSpacing
-import org.muslim.app.core.ui.theme.IslamicDecorationBand
+import org.muslim.app.core.ui.theme.IslamicCard
 import org.muslim.app.core.ui.theme.MuslimScreen
+import org.muslim.app.core.ui.theme.glassAccent
+import org.muslim.app.core.ui.theme.glassBorder
+import org.muslim.app.core.ui.theme.glassContent
+import org.muslim.app.core.ui.theme.liquidGlassSurfaceFill
+import org.muslim.app.core.ui.theme.glassMutedContent
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
 import org.muslim.app.core.ui.theme.MuslimSearchBar
 import org.muslim.app.core.ui.theme.MuslimTopBar
 import org.muslim.app.feature.learn.R
@@ -122,33 +126,25 @@ private fun NamesList(
         contentPadding = PaddingValues(bottom = IslamicSpacing.Large),
     ) {
         item(key = "names-decoration") {
-            IslamicDecorationBand(
-                tint = MaterialTheme.colorScheme.tertiary,
-                compact = true,
-                modifier = Modifier.padding(horizontal = IslamicSpacing.PageHorizontal),
-            )
         }
         item {
-            Card(
+            IslamicCard(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                ),
+                    .padding(horizontal = IslamicSpacing.PageHorizontal, vertical = IslamicSpacing.Small),
+                contentPadding = PaddingValues(IslamicSpacing.Medium),
             ) {
                 Text(
                     text = stringResource(R.string.names_hadith_intro),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp),
+                    color = glassContent(),
                 )
+                Spacer(Modifier.height(IslamicSpacing.XSmall))
                 Text(
                     text = stringResource(R.string.names_count, NamesOfAllahContent.NAMES.size),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp, top = 6.dp),
+                    color = glassAccent(),
                 )
             }
         }
@@ -171,7 +167,7 @@ private fun NamesList(
                 Text(
                     text = stringResource(R.string.names_empty_search),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = glassMutedContent(),
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -179,7 +175,11 @@ private fun NamesList(
                 )
             }
         } else {
-            items(filtered, key = { it.number }) { name ->
+            items(
+                items = filtered,
+                key = { it.number },
+                contentType = { "divine_name" },
+            ) { name ->
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -189,7 +189,8 @@ private fun NamesList(
                 ) {
                     Surface(
                         shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primaryContainer,
+                        color = glassSelectedSurface(),
+                        contentColor = glassSelectedContent(),
                     ) {
                         Box(
                             modifier = Modifier.size(36.dp),
@@ -199,7 +200,6 @@ private fun NamesList(
                                 text = name.number.toString(),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
                             )
                         }
                     }
@@ -213,13 +213,13 @@ private fun NamesList(
                         Text(
                             text = name.transliteration,
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = glassMutedContent(),
                         )
                     }
                 }
                 HorizontalDivider(
                     modifier = Modifier.padding(start = 66.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    color = glassBorder(),
                 )
             }
         }
@@ -247,7 +247,8 @@ private fun NameDetail(
             ) {
                 Surface(
                     shape = CircleShape,
-                    color = MaterialTheme.colorScheme.primaryContainer,
+                    color = glassSelectedSurface(),
+                    contentColor = glassSelectedContent(),
                 ) {
                     Box(
                         modifier = Modifier.size(44.dp),
@@ -257,7 +258,6 @@ private fun NameDetail(
                             text = name.number.toString(),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                     }
                 }
@@ -274,7 +274,7 @@ private fun NameDetail(
                     text = name.transliteration,
                     style = MaterialTheme.typography.titleMedium,
                     fontStyle = FontStyle.Italic,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = glassMutedContent(),
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
@@ -284,7 +284,7 @@ private fun NameDetail(
                         NamesOfAllahContent.NAMES.size,
                     ),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = glassMutedContent(),
                 )
             }
         }
@@ -304,7 +304,7 @@ private fun NameDetail(
                         Text(
                             text = name.meaningEn,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = glassMutedContent(),
                         )
                     }
                 },
@@ -326,7 +326,7 @@ private fun NameDetail(
                         Text(
                             text = name.explanationEn,
                             style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = glassMutedContent(),
                         )
                     }
                 },
@@ -359,7 +359,7 @@ private fun NameDetail(
                         Text(
                             text = name.evidenceEn,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = glassMutedContent(),
                         )
                         Spacer(Modifier.height(4.dp))
                         Text(
@@ -409,42 +409,28 @@ private fun NavCard(
     label: String,
     modifier: Modifier = Modifier,
 ) {
-    Card(
-        modifier = modifier
-            .clickable(enabled = enabled, onClick = onClick),
-        colors = CardDefaults.cardColors(
-            containerColor = if (enabled) {
-                MaterialTheme.colorScheme.secondaryContainer
-            } else {
-                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
-            },
-        ),
+    IslamicCard(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier,
+        contentPadding = PaddingValues(vertical = IslamicSpacing.Compact),
+        containerColor = if (enabled) glassSelectedSurface() else liquidGlassSurfaceFill(),
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 12.dp),
+            modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = if (enabled) {
-                    MaterialTheme.colorScheme.onSecondaryContainer
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
-                },
+                tint = if (enabled) glassSelectedContent() else glassMutedContent(),
             )
             if (label.isNotEmpty()) {
-                Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(IslamicSpacing.XXSmall))
                 Text(
                     text = label,
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (enabled) {
-                        MaterialTheme.colorScheme.onSecondaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
-                    },
+                    color = if (enabled) glassSelectedContent() else glassMutedContent(),
                     maxLines = 1,
                 )
             }
@@ -454,24 +440,19 @@ private fun NavCard(
 
 @Composable
 private fun DetailCard(header: String, content: @Composable () -> Unit) {
-    Card(
+    IslamicCard(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 6.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface,
-        ),
-        shape = RoundedCornerShape(16.dp),
+            .padding(horizontal = IslamicSpacing.PageHorizontal, vertical = IslamicSpacing.XSmall),
+        contentPadding = PaddingValues(IslamicSpacing.Medium),
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = header,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            Spacer(Modifier.height(8.dp))
-            content()
-        }
+        Text(
+            text = header,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        Spacer(Modifier.height(IslamicSpacing.Small))
+        content()
     }
 }

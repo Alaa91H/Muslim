@@ -47,8 +47,9 @@ import kotlin.math.roundToInt
 import org.muslim.app.R
 import org.muslim.app.core.datastore.AppPreferences
 import org.muslim.app.core.designsystem.IslamicSpacing
-import org.muslim.app.core.ui.theme.IslamicDecorationBand
 import org.muslim.app.core.ui.theme.IslamicSecondaryButton
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.glassSurfaceFill
 import org.muslim.app.core.ui.theme.MuslimInlineMessage
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimTopBar
@@ -104,10 +105,6 @@ private fun MoreOrderContent(
             .padding(horizontal = IslamicSpacing.PageHorizontal),
         verticalArrangement = Arrangement.spacedBy(IslamicSpacing.Small),
     ) {
-        IslamicDecorationBand(
-            tint = MaterialTheme.colorScheme.tertiary,
-            compact = true,
-        )
         MuslimInlineMessage(
             message = stringResource(R.string.more_order_hint),
         )
@@ -162,7 +159,7 @@ private fun ReorderableSectionRow(
             .zIndex(if (isDragging) 1f else 0f)
             .graphicsLayer {
                 this.translationY = translationY
-                shadowElevation = if (isDragging) 8.dp.toPx() else 0f
+                shadowElevation = 0f
             }
             .pointerInput(id) {
                 detectDragGesturesAfterLongPress(
@@ -190,11 +187,11 @@ private fun SectionRow(
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = if (isDragging) {
-            MaterialTheme.colorScheme.secondaryContainer
+            glassSelectedSurface()
         } else {
-            MaterialTheme.colorScheme.surfaceContainerLow
+            glassSurfaceFill()
         },
-        tonalElevation = if (isDragging) 4.dp else 0.dp,
+        tonalElevation = 0.dp,
         modifier = modifier.fillMaxWidth(),
     ) {
         Row(

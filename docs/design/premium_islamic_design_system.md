@@ -1,3 +1,5 @@
+> **Historical / superseded.** The app now ships one Liquid Glass language with three brightness modes (Dark, Light, AMOLED) and curated glass/accent palettes. Any obsolete theme, ornament, aurora or reader-theme behaviour described below is retired. See [liquid_glass_rollout.md](liquid_glass_rollout.md) and [glass-migration.md](../glass-migration.md).
+
 # Premium Islamic Design System
 
 > **Purpose.** This system gives the Android and Wear experiences one restrained visual language: calm hierarchy, readable religious content, precise interaction feedback, and subtle geometric identity. It preserves feature ownership; it does not move prayer calculation, location, Quran, Hadith, notification, or persistence logic into the visual layer.

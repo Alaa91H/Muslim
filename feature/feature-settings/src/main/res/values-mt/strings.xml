@@ -99,8 +99,6 @@
     <string name="settings_about">Dwar Musulmani</string>
     <string name="settings_about_desc">Verżjoni, liċenzja u prinċipji</string>
     <string name="settings_back">Lura</string>
-    <string name="settings_dynamic_color">Kulur dinamiku</string>
-    <string name="settings_dynamic_color_desc">Uża l-kuluri tal-wallpaper tiegħek (Material You) fuq Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Ingliż</string>
     <string name="settings_language_system">Sistema default</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Naqqas l-animazzjonijiet</string>
     <string name="settings_reduce_animations_desc">Iddiżattiva mozzjoni mhux essenzjali għall-aċċessibbiltà</string>
     <string name="settings_section_about">Dwar</string>
-    <string name="settings_section_appearance">Dehra</string>
     <string name="settings_section_data">Data u privatezza</string>
     <string name="settings_section_language">Lingwa</string>
     <string name="settings_section_prayer">Talb u Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Aktar</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Quran</string>
-    <string name="settings_theme_dark">Dlam</string>
-    <string name="settings_theme_light">Dawl</string>
-    <string name="settings_theme_mode">Tema</string>
-    <string name="settings_theme_system">Sistema</string>
     <string name="settings_title">Settings</string>
     <string name="settings_section_time_format">Format tal-ħin</string>
     <string name="settings_time_12">12-il siegħa (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Iftaħ il-paġna tar-rilaxxi fil-browser</string>
     <string name="settings_section_managers">Maniġers u Permessi</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Mitfi</string>
     <string name="settings_search_clear">Tiftix ċar</string>
     <string name="settings_updates_last_successful">L-aħħar kontroll: %1$s</string>
 </resources>

@@ -63,11 +63,11 @@ import kotlinx.coroutines.launch
 import org.muslim.app.core.common.lang.AppLanguage
 import org.muslim.app.core.ui.text.DigitNormalizedOutlinedTextField
 import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
 import org.muslim.app.core.designsystem.IslamicSpacing
-import org.muslim.app.core.ui.theme.IslamicDecorationBand
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimTopBar
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
 import org.muslim.app.core.ui.theme.IslamicSecondaryButton
 import org.muslim.app.core.ui.theme.MuslimStateSurface
 import org.muslim.app.core.ui.theme.MuslimStateTone
@@ -242,14 +242,6 @@ private fun FamilyLifeContentHost(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxSize()) {
-        IslamicDecorationBand(
-            tint = MaterialTheme.colorScheme.tertiary,
-            compact = true,
-        )
-        IslamicDecorationDivider(
-            tint = MaterialTheme.colorScheme.tertiary,
-            modifier = Modifier.padding(horizontal = IslamicSpacing.PageHorizontal),
-        )
         FamilyLifeDestination(
             model = model,
             state = state,
@@ -550,11 +542,11 @@ private fun AudioTrackCard(
         Row(
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer) {
+            Surface(shape = CircleShape, color = glassSelectedSurface()) {
                 Icon(
                     Icons.Filled.PlayArrow,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    tint = glassSelectedContent(),
                     modifier = Modifier.padding(9.dp).size(22.dp),
                 )
             }
@@ -641,12 +633,12 @@ private fun BabyNamesContent(isArabic: Boolean) {
 private fun BabyNameCard(name: IslamicBabyName, isArabic: Boolean) {
     IslamicCard(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
+            Surface(shape = CircleShape, color = glassSelectedSurface()) {
                 Text(
                     text = name.nameArabic.take(1),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    color = glassSelectedContent(),
                     modifier = Modifier.padding(horizontal = 13.dp, vertical = 10.dp),
                 )
             }

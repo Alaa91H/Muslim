@@ -99,8 +99,6 @@
     <string name="settings_about">Mychione Muslim</string>
     <string name="settings_about_desc">Version, license as prionsapyn</string>
     <string name="settings_back">Arrish</string>
-    <string name="settings_dynamic_color">Daah dynamicagh</string>
-    <string name="settings_dynamic_color_desc">Cleays ny colouryn baljagh (Sheer oo) er Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Gaelg</string>
     <string name="settings_language_system">Bun-chowrey y system</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Luggey beaghey</string>
     <string name="settings_reduce_animations_desc">Cur stiagh gluaise nagh vel rieau ry-gheddyn</string>
     <string name="settings_section_about">Mychione</string>
-    <string name="settings_section_appearance">Cur-my-ner.</string>
     <string name="settings_section_data">Data &amp; pryssoonaghys</string>
     <string name="settings_section_language">Çhengey;</string>
     <string name="settings_section_prayer">Padjer as Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">More</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Quran</string>
-    <string name="settings_theme_dark">Dorraghys.</string>
-    <string name="settings_theme_light">Soilshey.</string>
-    <string name="settings_theme_mode">Team.</string>
-    <string name="settings_theme_system">System</string>
     <string name="settings_title">Roishtyn</string>
     <string name="settings_section_time_format">Format traa</string>
     <string name="settings_time_12">12-oor (AM/PM)</string>
@@ -184,20 +177,6 @@
     <string name="update_open_releases">Foshlit yn duillag ry-hoi \'sy bhraar</string>
     <string name="settings_section_managers">Riaghlagh &amp; Ceadyn</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
     <string name="settings_search_clear">Soilshey y ronsaghey</string>
     <string name="settings_updates_last_successful">Check s\'jerree: %1$s.</string>
 </resources>

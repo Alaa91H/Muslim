@@ -41,6 +41,19 @@ class QuranTajweedRepository @Inject constructor(
     suspend fun annotationsForSurah(surahNumber: Int): Map<Int, List<TajweedAnnotation>> =
         load().getOrElse(surahNumber) { emptyMap() }
 
+    /**
+     * Loads the annotations for every requested surah. A mushaf page may span
+     * two surahs, so the reader asks for the current surah plus its neighbours
+     * instead of restricting tajweed to one surah at a time.
+     */
+    suspend fun annotationsForSurahs(
+        surahNumbers: Collection<Int>,
+    ): Map<Int, Map<Int, List<TajweedAnnotation>>> {
+        if (surahNumbers.isEmpty()) return emptyMap()
+        val loaded = load()
+        return surahNumbers.distinct().associateWith { loaded[it].orEmpty() }
+    }
+
     private suspend fun load(): Map<Int, Map<Int, List<TajweedAnnotation>>> {
         cached?.let { return it }
         return withContext(Dispatchers.IO) {

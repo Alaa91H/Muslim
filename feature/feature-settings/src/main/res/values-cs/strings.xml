@@ -99,8 +99,6 @@
     <string name="settings_about">O muslimech</string>
     <string name="settings_about_desc">Verze, licence a principy</string>
     <string name="settings_back">Zpět</string>
-    <string name="settings_dynamic_color">Dynamická barva</string>
-    <string name="settings_dynamic_color_desc">Použijte barvy tapety (Material You) v systému Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">anglicky</string>
     <string name="settings_language_system">Výchozí nastavení systému</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Omezte animace</string>
     <string name="settings_reduce_animations_desc">Zakázat nepodstatný pohyb pro usnadnění</string>
     <string name="settings_section_about">O</string>
-    <string name="settings_section_appearance">Vzhled</string>
     <string name="settings_section_data">Data a soukromí</string>
     <string name="settings_section_language">Jazyk</string>
     <string name="settings_section_prayer">Modlitba a Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">více</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Korán</string>
-    <string name="settings_theme_dark">Tmavý</string>
-    <string name="settings_theme_light">Světlo</string>
-    <string name="settings_theme_mode">téma</string>
-    <string name="settings_theme_system">Systém</string>
     <string name="settings_title">Nastavení</string>
     <string name="settings_section_time_format">Formát času</string>
     <string name="settings_time_12">12 hodin (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Otevřete stránku s vydáními v prohlížeči</string>
     <string name="settings_section_managers">Správci a oprávnění</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Vypnuto</string>
     <string name="settings_search_clear">Vymazat vyhledávání</string>
     <string name="settings_updates_last_successful">Poslední kontrola: %1$s</string>
 </resources>

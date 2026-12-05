@@ -99,8 +99,6 @@
     <string name="settings_about">მუსულმანის შესახებ</string>
     <string name="settings_about_desc">ვერსია, ლიცენზია და პრინციპები</string>
     <string name="settings_back">უკან</string>
-    <string name="settings_dynamic_color">დინამიური ფერი</string>
-    <string name="settings_dynamic_color_desc">გამოიყენეთ თქვენი ფონის ფერები (Material You) Android 12+-ზე</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">ინგლისური</string>
     <string name="settings_language_system">სისტემის ნაგულისხმევი</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">შეამცირეთ ანიმაციები</string>
     <string name="settings_reduce_animations_desc">ხელმისაწვდომობისთვის გამორთეთ არაარსებითი მოძრაობა</string>
     <string name="settings_section_about">შესახებ</string>
-    <string name="settings_section_appearance">გარეგნობა</string>
     <string name="settings_section_data">მონაცემები და კონფიდენციალურობა</string>
     <string name="settings_section_language">ენა</string>
     <string name="settings_section_prayer">ლოცვა და ადანი</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">მეტი</string>
     <string name="settings_start_qibla">ქიბლა</string>
     <string name="settings_start_quran">ყურანი</string>
-    <string name="settings_theme_dark">ბნელი</string>
-    <string name="settings_theme_light">სინათლე</string>
-    <string name="settings_theme_mode">თემა</string>
-    <string name="settings_theme_system">სისტემა</string>
     <string name="settings_title">პარამეტრები</string>
     <string name="settings_section_time_format">დროის ფორმატი</string>
     <string name="settings_time_12">12 საათი (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">გახსენით გამოშვების გვერდი ბრაუზერში</string>
     <string name="settings_section_managers">მენეჯერები და ნებართვები</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">გამორთულია</string>
     <string name="settings_search_clear">ძიების გასუფთავება</string>
     <string name="settings_updates_last_successful">ბოლო შემოწმება: %1$s</string>
     <string name="accessibility_title">ხელმისაწვდომობის ცენტრი</string>

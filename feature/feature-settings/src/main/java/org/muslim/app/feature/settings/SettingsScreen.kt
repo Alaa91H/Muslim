@@ -1,6 +1,10 @@
 package org.muslim.app.feature.settings
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,8 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.ExpandLess
@@ -32,13 +34,9 @@ import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -65,15 +63,19 @@ import org.muslim.app.feature.settings.R
 import org.muslim.app.feature.settings.update.formatCheckDate
 import org.muslim.app.core.designsystem.IslamicIconSize
 import org.muslim.app.core.designsystem.IslamicSpacing
+import org.muslim.app.core.ui.theme.GlassAlertDialog
 import org.muslim.app.core.ui.theme.IslamicCard
 import org.muslim.app.core.ui.theme.IslamicPrimaryButton
 import org.muslim.app.core.ui.theme.IslamicSecondaryButton
-import org.muslim.app.core.ui.theme.LiquidGlassSwitch
 import org.muslim.app.core.ui.theme.MuslimEmptyState
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimSearchBar
+import org.muslim.app.core.ui.theme.LocalMuslimMotionPreferences
 import org.muslim.app.core.ui.theme.MuslimSettingsItem
+import org.muslim.app.core.ui.theme.MuslimSplitButton
+import org.muslim.app.core.ui.theme.MuslimSplitButtonOption
 import org.muslim.app.core.ui.theme.MuslimTopBar
+import org.muslim.app.core.ui.theme.muslimSettingsCardColor
 
 /** A user-selectable UI language (PROJECT_PROMPT.md §5). */
 private data class LanguageOption(
@@ -148,6 +150,8 @@ fun SettingsScreen(
     onOpenMoreOrder: () -> Unit = {},
     /** Opens the in-app update screen (changelog + download). */
     onOpenUpdates: () -> Unit = {},
+    /** Opens the Liquid Glass appearance studio (mode, glass tint and accent). */
+    onOpenAppearance: () -> Unit = {},
     /** Opens local reading, contrast, TalkBack and optional voice-navigation settings. */
     onOpenAccessibility: () -> Unit = {},
     /** Opens optional Android Auto, Wear OS and home-automation bridge settings. */
@@ -174,6 +178,22 @@ fun SettingsScreen(
 
     // One-time confirmation before background update downloads are enabled.
     var confirmAutoUpdate by remember { mutableStateOf(false) }
+    val toggleOn = stringResource(R.string.settings_toggle_on)
+    val toggleOff = stringResource(R.string.settings_toggle_off)
+    fun toggleOptions(current: Boolean, onChange: (Boolean) -> Unit) = listOf(
+        MuslimSplitButtonOption(
+            id = "on",
+            label = toggleOn,
+            selected = current,
+            onClick = { onChange(true) },
+        ),
+        MuslimSplitButtonOption(
+            id = "off",
+            label = toggleOff,
+            selected = !current,
+            onClick = { onChange(false) },
+        ),
+    )
 
     // Every locale the APK ships resources for, shown in its own native name
     // (System first). Built once per composition from the merged assets.
@@ -189,10 +209,6 @@ fun SettingsScreen(
 
     val searchEntries = listOf(
         SettingsSearchEntry(
-            stringResource(R.string.settings_section_appearance),
-            Icons.Filled.Palette,
-        ) { openSectionFromSearch(SettingsSection.Appearance) },
-        SettingsSearchEntry(
             stringResource(R.string.settings_section_start),
             Icons.Filled.Home,
         ) { openSectionFromSearch(SettingsSection.Start) },
@@ -204,6 +220,11 @@ fun SettingsScreen(
             stringResource(R.string.settings_section_language),
             Icons.Filled.Language,
         ) { openSectionFromSearch(SettingsSection.Language) },
+        SettingsSearchEntry(
+            stringResource(R.string.appearance_title),
+            Icons.Filled.Palette,
+            onOpenAppearance,
+        ),
         SettingsSearchEntry(
             stringResource(R.string.settings_more_order),
             Icons.Filled.ExpandLess,
@@ -275,8 +296,8 @@ fun SettingsScreen(
         },
     ) {
         if (confirmAutoUpdate) {
-            AlertDialog(
-                onDismissRequest = { confirmAutoUpdate = false },
+            GlassAlertDialog(
+                                onDismissRequest = { confirmAutoUpdate = false },
                 title = { Text(stringResource(R.string.settings_auto_update_confirm_title)) },
                 text = { Text(stringResource(R.string.settings_auto_update_confirm_body)) },
                 confirmButton = {
@@ -316,29 +337,17 @@ fun SettingsScreen(
                 ) {
             item(key = SettingsSection.Appearance.name) {
                 SectionCard(
-                    title = stringResource(R.string.settings_section_appearance),
+                    title = stringResource(R.string.appearance_title),
                     icon = Icons.Filled.Palette,
                     expanded = expandedSection == SettingsSection.Appearance.name,
                     onToggle = { toggleSection(SettingsSection.Appearance) },
                 ) {
-                    AppearanceSettingsContent(
-                        preferences = preferences,
-                        actions = AppearanceSettingsActions(
-                            theme = AppearanceThemeActions(
-                                onModeChanged = viewModel::setThemeMode,
-                                onDynamicColorChanged = viewModel::setDynamicColor,
-                                onAmoledBlackChanged = viewModel::setAmoledBlack,
-                            ),
-                            shape = AppearanceShapeActions(
-                                onPaletteChanged = viewModel::setColorPalette,
-                                onCornerStyleChanged = viewModel::setCardCornerStyle,
-                            ),
-                            ornament = AppearanceOrnamentActions(
-                                onStyleChanged = viewModel::setOrnamentStyle,
-                                onIntensityChanged = viewModel::setOrnamentIntensity,
-                            ),
-                            onReduceAnimationsChanged = viewModel::setReduceAnimations,
-                        ),
+                    MuslimSettingsItem(
+                        title = stringResource(R.string.appearance_title),
+                        supportingText = stringResource(R.string.appearance_summary),
+                        icon = Icons.Filled.Palette,
+                        onClick = onOpenAppearance,
+                        trailing = { Chevron() },
                     )
                 }
             }
@@ -350,31 +359,30 @@ fun SettingsScreen(
                     expanded = expandedSection == SettingsSection.Start.name,
                     onToggle = { toggleSection(SettingsSection.Start) },
                 ) {
-                    Column(Modifier.selectableGroup()) {
-                        startTabOptions.forEach { option ->
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .selectable(
-                                        selected = preferences.startTab == option.route,
-                                        onClick = { viewModel.setStartTab(option.route) },
-                                    )
-                                    .padding(horizontal = IslamicSpacing.Medium, vertical = IslamicSpacing.Compact),
-                            ) {
-                                Text(
-                                    text = stringResource(option.labelRes),
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .padding(start = IslamicSpacing.Medium),
-                                    style = MaterialTheme.typography.bodyLarge,
-                                )
-                                RadioButton(
-                                    selected = preferences.startTab == option.route,
-                                    onClick = { viewModel.setStartTab(option.route) },
-                                )
-                            }
-                        }
-                    }
+                    val selectedStartLabel = stringResource(
+                        startTabOptions.firstOrNull { it.route == preferences.startTab }?.labelRes
+                            ?: R.string.settings_start_home,
+                    )
+                    MuslimSplitButton(
+                        title = stringResource(R.string.settings_section_start),
+                        value = selectedStartLabel,
+                        icon = Icons.Filled.Home,
+                        menuOptions = startTabOptions.map { option ->
+                            MuslimSplitButtonOption(
+                                id = option.route,
+                                label = stringResource(option.labelRes),
+                                selected = preferences.startTab == option.route,
+                                onClick = { viewModel.setStartTab(option.route) },
+                            )
+                        },
+                        menuContentDescription = stringResource(R.string.settings_more_options),
+                        openMenuOnPrimaryClick = true,
+                        onPrimaryClick = {},
+                        modifier = Modifier.padding(
+                            horizontal = IslamicSpacing.Medium,
+                            vertical = IslamicSpacing.XSmall,
+                        ),
+                    )
                 }
             }
 
@@ -385,36 +393,30 @@ fun SettingsScreen(
                     expanded = expandedSection == SettingsSection.TimeFormat.name,
                     onToggle = { toggleSection(SettingsSection.TimeFormat) },
                 ) {
-                    Column(Modifier.selectableGroup()) {
-                        timeFormatOptions.forEach { option ->
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .selectable(
-                                        selected = preferences.timeFormat24h == option.use24h,
-                                        onClick = { viewModel.setTimeFormat24h(option.use24h) },
-                                    )
-                                    .padding(horizontal = IslamicSpacing.Medium, vertical = IslamicSpacing.Compact),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.Schedule,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                Text(
-                                    text = stringResource(option.labelRes),
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .padding(start = IslamicSpacing.Medium),
-                                    style = MaterialTheme.typography.bodyLarge,
-                                )
-                                RadioButton(
-                                    selected = preferences.timeFormat24h == option.use24h,
-                                    onClick = { viewModel.setTimeFormat24h(option.use24h) },
-                                )
-                            }
-                        }
-                    }
+                    val selectedTimeLabel = stringResource(
+                        timeFormatOptions.firstOrNull { it.use24h == preferences.timeFormat24h }?.labelRes
+                            ?: R.string.settings_time_12,
+                    )
+                    MuslimSplitButton(
+                        title = stringResource(R.string.settings_section_time_format),
+                        value = selectedTimeLabel,
+                        icon = Icons.Filled.Schedule,
+                        menuOptions = timeFormatOptions.map { option ->
+                            MuslimSplitButtonOption(
+                                id = option.use24h.toString(),
+                                label = stringResource(option.labelRes),
+                                selected = preferences.timeFormat24h == option.use24h,
+                                onClick = { viewModel.setTimeFormat24h(option.use24h) },
+                            )
+                        },
+                        menuContentDescription = stringResource(R.string.settings_more_options),
+                        openMenuOnPrimaryClick = true,
+                        onPrimaryClick = {},
+                        modifier = Modifier.padding(
+                            horizontal = IslamicSpacing.Medium,
+                            vertical = IslamicSpacing.XSmall,
+                        ),
+                    )
                 }
             }
 
@@ -425,46 +427,35 @@ fun SettingsScreen(
                     expanded = expandedSection == SettingsSection.Language.name,
                     onToggle = { toggleSection(SettingsSection.Language) },
                 ) {
-                    Column(Modifier.selectableGroup()) {
-                        languageOptions.forEach { option ->
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .selectable(
-                                        selected = preferences.languageCode == option.code,
-                                        onClick = {
-                                            scope.launch {
-                                                viewModel.setLanguage(option.code)
-                                                onLanguageChanged()
-                                            }
-                                        },
-                                    )
-                                    .padding(horizontal = IslamicSpacing.Medium, vertical = IslamicSpacing.Compact),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.Language,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                Text(
-                                    text = option.label,
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .padding(start = IslamicSpacing.Medium),
-                                    style = MaterialTheme.typography.bodyLarge,
-                                )
-                                RadioButton(
-                                    selected = preferences.languageCode == option.code,
-                                    onClick = {
-                                        scope.launch {
-                                            viewModel.setLanguage(option.code)
-                                            onLanguageChanged()
-                                        }
-                                    },
-                                )
-                            }
-                        }
-                    }
+                    val selectedLanguageLabel = languageOptions
+                        .firstOrNull { it.code == preferences.languageCode }
+                        ?.label
+                        ?: stringResource(R.string.settings_language_system)
+                    MuslimSplitButton(
+                        title = stringResource(R.string.settings_section_language),
+                        value = selectedLanguageLabel,
+                        icon = Icons.Filled.Language,
+                        menuOptions = languageOptions.map { option ->
+                            MuslimSplitButtonOption(
+                                id = option.code,
+                                label = option.label,
+                                selected = preferences.languageCode == option.code,
+                                onClick = {
+                                    scope.launch {
+                                        viewModel.setLanguage(option.code)
+                                        onLanguageChanged()
+                                    }
+                                },
+                            )
+                        },
+                        menuContentDescription = stringResource(R.string.settings_more_options),
+                        openMenuOnPrimaryClick = true,
+                        onPrimaryClick = {},
+                        modifier = Modifier.padding(
+                            horizontal = IslamicSpacing.Medium,
+                            vertical = IslamicSpacing.XSmall,
+                        ),
+                    )
                 }
             }
 
@@ -475,12 +466,12 @@ fun SettingsScreen(
                     expanded = expandedSection == SettingsSection.More.name,
                     onToggle = { toggleSection(SettingsSection.More) },
                 ) {
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.settings_more_order)) },
-                        supportingContent = { Text(stringResource(R.string.settings_more_order_desc)) },
-                        leadingContent = { Icon(Icons.Filled.ExpandLess, contentDescription = null) },
-                        trailingContent = { Chevron() },
-                        modifier = Modifier.clickable(onClick = onOpenMoreOrder),
+                    MuslimSettingsItem(
+                        title = stringResource(R.string.settings_more_order),
+                        supportingText = stringResource(R.string.settings_more_order_desc),
+                        icon = Icons.Filled.ExpandLess,
+                        onClick = onOpenMoreOrder,
+                        trailing = { Chevron() },
                     )
                 }
             }
@@ -492,12 +483,12 @@ fun SettingsScreen(
                     expanded = expandedSection == SettingsSection.Prayer.name,
                     onToggle = { toggleSection(SettingsSection.Prayer) },
                 ) {
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.settings_prayer_section)) },
-                        supportingContent = { Text(stringResource(R.string.settings_prayer_section_desc)) },
-                        leadingContent = { Icon(Icons.Filled.Schedule, contentDescription = null) },
-                        trailingContent = { Chevron() },
-                        modifier = Modifier.clickable(onClick = onOpenPrayerSettings),
+                    MuslimSettingsItem(
+                        title = stringResource(R.string.settings_prayer_section),
+                        supportingText = stringResource(R.string.settings_prayer_section_desc),
+                        icon = Icons.Filled.Schedule,
+                        onClick = onOpenPrayerSettings,
+                        trailing = { Chevron() },
                     )
                 }
             }
@@ -509,33 +500,33 @@ fun SettingsScreen(
                     expanded = expandedSection == SettingsSection.Managers.name,
                     onToggle = { toggleSection(SettingsSection.Managers) },
                 ) {
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.settings_notifications)) },
-                        supportingContent = { Text(stringResource(R.string.settings_notifications_desc)) },
-                        leadingContent = { Icon(Icons.Filled.NotificationsActive, contentDescription = null) },
-                        trailingContent = { Chevron() },
-                        modifier = Modifier.clickable(onClick = onOpenNotifications),
+                    MuslimSettingsItem(
+                        title = stringResource(R.string.settings_notifications),
+                        supportingText = stringResource(R.string.settings_notifications_desc),
+                        icon = Icons.Filled.NotificationsActive,
+                        onClick = onOpenNotifications,
+                        trailing = { Chevron() },
                     )
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.settings_permissions)) },
-                        supportingContent = { Text(stringResource(R.string.settings_permissions_desc)) },
-                        leadingContent = { Icon(Icons.Filled.Lock, contentDescription = null) },
-                        trailingContent = { Chevron() },
-                        modifier = Modifier.clickable(onClick = onOpenPermissions),
+                    MuslimSettingsItem(
+                        title = stringResource(R.string.settings_permissions),
+                        supportingText = stringResource(R.string.settings_permissions_desc),
+                        icon = Icons.Filled.Lock,
+                        onClick = onOpenPermissions,
+                        trailing = { Chevron() },
                     )
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.accessibility_title)) },
-                        supportingContent = { Text(stringResource(R.string.accessibility_intro)) },
-                        leadingContent = { Icon(Icons.Filled.Visibility, contentDescription = null) },
-                        trailingContent = { Chevron() },
-                        modifier = Modifier.clickable(onClick = onOpenAccessibility),
+                    MuslimSettingsItem(
+                        title = stringResource(R.string.accessibility_title),
+                        supportingText = stringResource(R.string.accessibility_intro),
+                        icon = Icons.Filled.Visibility,
+                        onClick = onOpenAccessibility,
+                        trailing = { Chevron() },
                     )
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.settings_smart_devices)) },
-                        supportingContent = { Text(stringResource(R.string.settings_smart_devices_desc)) },
-                        leadingContent = { Icon(Icons.Filled.Settings, contentDescription = null) },
-                        trailingContent = { Chevron() },
-                        modifier = Modifier.clickable(onClick = onOpenSmartDevices),
+                    MuslimSettingsItem(
+                        title = stringResource(R.string.settings_smart_devices),
+                        supportingText = stringResource(R.string.settings_smart_devices_desc),
+                        icon = Icons.Filled.Settings,
+                        onClick = onOpenSmartDevices,
+                        trailing = { Chevron() },
                     )
                 }
             }
@@ -547,105 +538,124 @@ fun SettingsScreen(
                     expanded = expandedSection == SettingsSection.Updates.name,
                     onToggle = { toggleSection(SettingsSection.Updates) },
                 ) {
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.settings_updates_check)) },
-                        supportingContent = { Text(stringResource(R.string.settings_updates_check_desc)) },
-                        leadingContent = { Icon(Icons.Filled.SystemUpdate, contentDescription = null) },
-                        trailingContent = {
-                            LiquidGlassSwitch(
-                                checked = preferences.updateCheckEnabled,
-                                onCheckedChange = viewModel::setUpdateCheckEnabled,
-                            )
+                    MuslimSplitButton(
+                        title = stringResource(R.string.settings_updates_check),
+                        supportingText = stringResource(R.string.settings_updates_check_desc),
+                        icon = Icons.Filled.SystemUpdate,
+                        value = if (preferences.updateCheckEnabled) toggleOn else toggleOff,
+                        menuOptions = toggleOptions(
+                            preferences.updateCheckEnabled,
+                            viewModel::setUpdateCheckEnabled,
+                        ),
+                        menuContentDescription = stringResource(R.string.settings_more_options),
+                        onPrimaryClick = {
+                            viewModel.setUpdateCheckEnabled(!preferences.updateCheckEnabled)
                         },
+                        modifier = Modifier.padding(
+                            horizontal = IslamicSpacing.Medium,
+                            vertical = IslamicSpacing.XSmall,
+                        ),
                     )
                     if (preferences.updateCheckEnabled) {
-                        ListItem(
-                            headlineContent = { Text(stringResource(R.string.settings_auto_update)) },
-                            supportingContent = { Text(stringResource(R.string.settings_auto_update_desc)) },
-                            leadingContent = { Icon(Icons.Filled.Download, contentDescription = null) },
-                            trailingContent = {
-                                LiquidGlassSwitch(
-                                    checked = preferences.autoUpdateEnabled,
-                                    onCheckedChange = { enabled ->
-                                        if (enabled) {
-                                            confirmAutoUpdate = true
-                                        } else {
-                                            viewModel.setAutoUpdateEnabled(false)
-                                        }
-                                    },
-                                )
+                        MuslimSplitButton(
+                            title = stringResource(R.string.settings_auto_update),
+                            supportingText = stringResource(R.string.settings_auto_update_desc),
+                            icon = Icons.Filled.Download,
+                            value = if (preferences.autoUpdateEnabled) toggleOn else toggleOff,
+                            menuOptions = toggleOptions(preferences.autoUpdateEnabled) { enabled ->
+                                if (enabled) {
+                                    confirmAutoUpdate = true
+                                } else {
+                                    viewModel.setAutoUpdateEnabled(false)
+                                }
                             },
+                            menuContentDescription = stringResource(R.string.settings_more_options),
+                            onPrimaryClick = {
+                                if (preferences.autoUpdateEnabled) {
+                                    viewModel.setAutoUpdateEnabled(false)
+                                } else {
+                                    confirmAutoUpdate = true
+                                }
+                            },
+                            modifier = Modifier.padding(
+                                horizontal = IslamicSpacing.Medium,
+                                vertical = IslamicSpacing.XSmall,
+                            ),
                         )
                         if (preferences.autoUpdateEnabled) {
-                            ListItem(
-                                headlineContent = {
-                                    Text(stringResource(R.string.settings_auto_update_wifi_only))
+                            MuslimSplitButton(
+                                title = stringResource(R.string.settings_auto_update_wifi_only),
+                                supportingText = stringResource(R.string.settings_auto_update_wifi_only_desc),
+                                icon = Icons.Filled.Download,
+                                value = if (preferences.autoUpdateWifiOnly) toggleOn else toggleOff,
+                                menuOptions = toggleOptions(
+                                    preferences.autoUpdateWifiOnly,
+                                    viewModel::setAutoUpdateWifiOnly,
+                                ),
+                                menuContentDescription = stringResource(R.string.settings_more_options),
+                                onPrimaryClick = {
+                                    viewModel.setAutoUpdateWifiOnly(!preferences.autoUpdateWifiOnly)
                                 },
-                                supportingContent = {
-                                    Text(stringResource(R.string.settings_auto_update_wifi_only_desc))
-                                },
-                                leadingContent = { Icon(Icons.Filled.Download, contentDescription = null) },
-                                trailingContent = {
-                                    LiquidGlassSwitch(
-                                        checked = preferences.autoUpdateWifiOnly,
-                                        onCheckedChange = viewModel::setAutoUpdateWifiOnly,
-                                    )
-                                },
+                                modifier = Modifier.padding(
+                                    horizontal = IslamicSpacing.Medium,
+                                    vertical = IslamicSpacing.XSmall,
+                                ),
                             )
                         }
-                        Text(
-                            text = stringResource(R.string.settings_updates_channel),
-                            style = MaterialTheme.typography.labelLarge,
-                            modifier = Modifier.padding(start = IslamicSpacing.Medium, top = IslamicSpacing.Small, bottom = IslamicSpacing.XSmall),
-                        )
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = IslamicSpacing.Medium)
-                                .selectableGroup(),
-                            horizontalArrangement = Arrangement.spacedBy(IslamicSpacing.Small),
-                        ) {
-                            updateChannelOptions.forEach { option ->
-                                FilterChip(
-                                    selected = preferences.updateChannel == option.channel,
-                                    onClick = { viewModel.setUpdateChannel(option.channel) },
-                                    label = { Text(stringResource(option.labelRes)) },
-                                )
-                            }
-                        }
-                        Text(
-                            text = stringResource(
+                        val selectedChannel = updateChannelOptions.firstOrNull {
+                            it.channel == preferences.updateChannel
+                        } ?: updateChannelOptions.first()
+                        MuslimSplitButton(
+                            title = stringResource(R.string.settings_updates_channel),
+                            supportingText = stringResource(
                                 if (preferences.updateChannel == AppPreferences.UPDATE_CHANNEL_BETA) {
                                     R.string.settings_updates_channel_beta_desc
                                 } else {
                                     R.string.settings_updates_channel_stable_desc
                                 },
                             ),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = IslamicSpacing.Medium, vertical = IslamicSpacing.XSmall),
+                            icon = Icons.Filled.SystemUpdate,
+                            value = stringResource(selectedChannel.labelRes),
+                            menuOptions = updateChannelOptions.map { option ->
+                                MuslimSplitButtonOption(
+                                    id = option.channel,
+                                    label = stringResource(option.labelRes),
+                                    selected = preferences.updateChannel == option.channel,
+                                    onClick = { viewModel.setUpdateChannel(option.channel) },
+                                )
+                            },
+                            menuContentDescription = stringResource(R.string.settings_more_options),
+                            openMenuOnPrimaryClick = true,
+                            onPrimaryClick = {},
+                            modifier = Modifier.padding(
+                                horizontal = IslamicSpacing.Medium,
+                                vertical = IslamicSpacing.XSmall,
+                            ),
                         )
 
-                        Text(
-                            text = stringResource(R.string.settings_updates_frequency),
-                            style = MaterialTheme.typography.labelLarge,
-                            modifier = Modifier.padding(start = IslamicSpacing.Medium, top = IslamicSpacing.Small, bottom = IslamicSpacing.XSmall),
-                        )
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = IslamicSpacing.Medium)
-                                .selectableGroup(),
-                            horizontalArrangement = Arrangement.spacedBy(IslamicSpacing.Small),
-                        ) {
-                            updateFrequencyOptions.forEach { option ->
-                                androidx.compose.material3.FilterChip(
+                        val selectedFrequency = updateFrequencyOptions.firstOrNull {
+                            it.frequency == preferences.updateCheckFrequency
+                        } ?: updateFrequencyOptions.first()
+                        MuslimSplitButton(
+                            title = stringResource(R.string.settings_updates_frequency),
+                            icon = Icons.Filled.Schedule,
+                            value = stringResource(selectedFrequency.labelRes),
+                            menuOptions = updateFrequencyOptions.map { option ->
+                                MuslimSplitButtonOption(
+                                    id = option.frequency,
+                                    label = stringResource(option.labelRes),
                                     selected = preferences.updateCheckFrequency == option.frequency,
                                     onClick = { viewModel.setUpdateCheckFrequency(option.frequency) },
-                                    label = { Text(stringResource(option.labelRes)) },
                                 )
-                            }
-                        }
+                            },
+                            menuContentDescription = stringResource(R.string.settings_more_options),
+                            openMenuOnPrimaryClick = true,
+                            onPrimaryClick = {},
+                            modifier = Modifier.padding(
+                                horizontal = IslamicSpacing.Medium,
+                                vertical = IslamicSpacing.XSmall,
+                            ),
+                        )
                         Spacer(Modifier.height(IslamicSpacing.Small))
                     }
                     Row(
@@ -769,12 +779,12 @@ fun SettingsScreen(
                     expanded = expandedSection == SettingsSection.Data.name,
                     onToggle = { toggleSection(SettingsSection.Data) },
                 ) {
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.settings_privacy)) },
-                        supportingContent = { Text(stringResource(R.string.settings_privacy_desc)) },
-                        leadingContent = { Icon(Icons.Filled.PrivacyTip, contentDescription = null) },
-                        trailingContent = { Chevron() },
-                        modifier = Modifier.clickable(onClick = onOpenPrivacy),
+                    MuslimSettingsItem(
+                        title = stringResource(R.string.settings_privacy),
+                        supportingText = stringResource(R.string.settings_privacy_desc),
+                        icon = Icons.Filled.PrivacyTip,
+                        onClick = onOpenPrivacy,
+                        trailing = { Chevron() },
                     )
                 }
             }
@@ -786,12 +796,12 @@ fun SettingsScreen(
                         expanded = expandedSection == SettingsSection.About.name,
                         onToggle = { toggleSection(SettingsSection.About) },
                     ) {
-                        ListItem(
-                            headlineContent = { Text(stringResource(R.string.settings_about)) },
-                            supportingContent = { Text(stringResource(R.string.settings_about_desc)) },
-                            leadingContent = { Icon(Icons.Filled.Info, contentDescription = null) },
-                            trailingContent = { Chevron() },
-                            modifier = Modifier.clickable(onClick = onOpenAbout),
+                        MuslimSettingsItem(
+                            title = stringResource(R.string.settings_about),
+                            supportingText = stringResource(R.string.settings_about_desc),
+                            icon = Icons.Filled.Info,
+                            onClick = onOpenAbout,
+                            trailing = { Chevron() },
                         )
                     }
                 }
@@ -852,6 +862,7 @@ private fun SectionCard(
 ) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
+        containerColor = muslimSettingsCardColor(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
     ) {
         Row(
@@ -883,7 +894,11 @@ private fun SectionCard(
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        AnimatedVisibility(visible = expanded) {
+        AnimatedVisibility(
+            visible = expanded,
+            enter = if (LocalMuslimMotionPreferences.current.reduceMotion) EnterTransition.None else expandVertically(),
+            exit = if (LocalMuslimMotionPreferences.current.reduceMotion) ExitTransition.None else shrinkVertically(),
+        ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -897,7 +912,7 @@ private fun SectionCard(
 
 /** The settings sections shown as accordion cards (one expanded at a time). */
 private enum class SettingsSection(val titleRes: Int) {
-    Appearance(R.string.settings_section_appearance),
+    Appearance(R.string.appearance_title),
     Start(R.string.settings_section_start),
     TimeFormat(R.string.settings_section_time_format),
     Language(R.string.settings_section_language),

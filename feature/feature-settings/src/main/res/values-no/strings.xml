@@ -99,8 +99,6 @@
     <string name="settings_about">Om muslim</string>
     <string name="settings_about_desc">Versjon, lisens og prinsipper</string>
     <string name="settings_back">Tilbake</string>
-    <string name="settings_dynamic_color">Dynamisk farge</string>
-    <string name="settings_dynamic_color_desc">Bruk bakgrunnsfargene dine (Material You) på Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">engelsk</string>
     <string name="settings_language_system">Systemstandard</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Reduser animasjoner</string>
     <string name="settings_reduce_animations_desc">Deaktiver ikke-essensielle bevegelser for tilgjengelighet</string>
     <string name="settings_section_about">Om</string>
-    <string name="settings_section_appearance">Utseende</string>
     <string name="settings_section_data">Data og personvern</string>
     <string name="settings_section_language">Språk</string>
     <string name="settings_section_prayer">Bønn og Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Mer</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Koranen</string>
-    <string name="settings_theme_dark">Mørkt</string>
-    <string name="settings_theme_light">Lys</string>
-    <string name="settings_theme_mode">Tema</string>
-    <string name="settings_theme_system">System</string>
     <string name="settings_title">Innstillinger</string>
     <string name="settings_section_time_format">Tidsformat</string>
     <string name="settings_time_12">12 timer (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Åpne utgivelsessiden i nettleseren</string>
     <string name="settings_section_managers">Administratorer og tillatelser</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Av</string>
     <string name="settings_search_clear">Tøm søk</string>
     <string name="settings_updates_last_successful">Siste sjekk: %1$s</string>
 </resources>

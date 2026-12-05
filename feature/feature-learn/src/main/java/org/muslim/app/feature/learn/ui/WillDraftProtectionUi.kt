@@ -2,6 +2,7 @@ package org.muslim.app.feature.learn.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,12 +13,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Security
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,6 +23,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import org.muslim.app.core.designsystem.IslamicSpacing
+import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.IslamicPrimaryButton
+import org.muslim.app.core.ui.theme.IslamicSecondaryButton
+import org.muslim.app.core.ui.theme.glassMutedContent
 import org.muslim.app.feature.learn.R
 
 internal object WillDraftProtectionTestTags {
@@ -42,17 +45,15 @@ fun WillDraftProtectionCard(
     session: WillDraftProtectionSession,
     modifier: Modifier = Modifier,
 ) {
-    Card(
+    IslamicCard(
         modifier = modifier
             .fillMaxWidth()
             .testTag(WillDraftProtectionTestTags.PROTECTION_CARD),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-        ),
+        contentPadding = PaddingValues(0.dp),
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.padding(IslamicSpacing.Medium),
+            verticalArrangement = Arrangement.spacedBy(IslamicSpacing.XSmall),
         ) {
             ProtectionCardHeader()
             Text(
@@ -77,7 +78,7 @@ private fun ProtectionCardHeader() {
         Icon(
             imageVector = Icons.Filled.Security,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+            tint = glassSelectedContent(),
         )
         Spacer(Modifier.width(10.dp))
         Text(
@@ -98,17 +99,17 @@ private fun ProtectionCardActions(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.primary,
         )
-        Button(
+        IslamicPrimaryButton(
             onClick = session.actions.lockNow,
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag(WillDraftProtectionTestTags.LOCK_NOW),
         ) {
             Icon(Icons.Filled.Lock, contentDescription = null)
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(IslamicSpacing.Small))
             Text(stringResource(R.string.funeral_will_protection_lock_now))
         }
-        OutlinedButton(
+        IslamicSecondaryButton(
             onClick = session.actions.disable,
             modifier = Modifier
                 .fillMaxWidth()
@@ -117,7 +118,7 @@ private fun ProtectionCardActions(
             Text(stringResource(R.string.funeral_will_protection_disable))
         }
     } else {
-        Button(
+        IslamicPrimaryButton(
             onClick = session.actions.enable,
             enabled = session.availability == WillDraftAuthenticationAvailability.Available,
             modifier = Modifier
@@ -125,7 +126,7 @@ private fun ProtectionCardActions(
                 .testTag(WillDraftProtectionTestTags.ENABLE),
         ) {
             Icon(Icons.Filled.Lock, contentDescription = null)
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(IslamicSpacing.Small))
             Text(stringResource(R.string.funeral_will_protection_enable))
         }
         ProtectionAvailabilityMessage(session)
@@ -161,16 +162,16 @@ fun WillDraftLockedContent(
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = 8.dp),
         )
-        Button(
+        IslamicPrimaryButton(
             onClick = session.actions.unlock,
             enabled = session.availability == WillDraftAuthenticationAvailability.Available,
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag(WillDraftProtectionTestTags.UNLOCK)
-                .padding(top = 18.dp),
+                .padding(top = IslamicSpacing.Medium),
         ) {
             Icon(Icons.Filled.LockOpen, contentDescription = null)
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(IslamicSpacing.Small))
             Text(stringResource(R.string.funeral_will_unlock))
         }
         ProtectionAvailabilityMessage(session)
@@ -219,8 +220,8 @@ private fun ProtectionAvailabilityMessage(
         Text(
             text = message,
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 8.dp),
+            color = glassMutedContent(),
+            modifier = Modifier.padding(top = IslamicSpacing.Small),
         )
     }
 }

@@ -11,13 +11,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import org.muslim.app.core.common.appearance.AppColorPalette
-import org.muslim.app.core.common.appearance.CardCornerStyle
-import org.muslim.app.core.common.appearance.AppOrnamentStyle
-import org.muslim.app.core.common.appearance.OrnamentIntensity
+import org.muslim.app.core.common.design.GlassTintOption
+import org.muslim.app.core.common.design.MuslimAccentOption
+import org.muslim.app.core.common.design.MuslimThemeMode
 import org.muslim.app.core.datastore.AppPreferences
 import org.muslim.app.core.datastore.AppPreferencesRepository
-import org.muslim.app.core.datastore.AppThemeMode
 import org.muslim.app.core.datastore.SmartHomeBridgeSecretStore
 import org.muslim.app.feature.settings.update.UpdateCheckScheduler
 import org.muslim.app.feature.settings.update.UpdateChecker
@@ -25,7 +23,7 @@ import javax.inject.Inject
 
 /**
  * App-wide settings hub (PROJECT_PROMPT.md §6 "وحدة الإعدادات العامة"):
- * appearance, language and accessibility preferences persisted via
+ * language, reading and accessibility preferences persisted via
  * [AppPreferencesRepository] (core-datastore).
  */
 @HiltViewModel
@@ -36,31 +34,20 @@ class SettingsViewModel @Inject constructor(
     private val updateChecker: UpdateChecker,
 ) : ViewModel() {
 
+    private val initialAppearance = appPreferencesRepository.readThemeConfigSync()
+
     val preferences: StateFlow<AppPreferences> =
         appPreferencesRepository.preferences
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppPreferences())
-
-    fun setThemeMode(mode: AppThemeMode) = launch { appPreferencesRepository.setThemeMode(mode) }
-
-    fun setDynamicColor(enabled: Boolean) = launch { appPreferencesRepository.setDynamicColor(enabled) }
-
-    fun setAmoledBlack(enabled: Boolean) = launch { appPreferencesRepository.setAmoledBlack(enabled) }
-
-    fun setColorPalette(palette: AppColorPalette) = launch {
-        appPreferencesRepository.setColorPalette(palette)
-    }
-
-    fun setCardCornerStyle(style: CardCornerStyle) = launch {
-        appPreferencesRepository.setCardCornerStyle(style)
-    }
-
-    fun setOrnamentStyle(style: AppOrnamentStyle) = launch {
-        appPreferencesRepository.setOrnamentStyle(style)
-    }
-
-    fun setOrnamentIntensity(intensity: OrnamentIntensity) = launch {
-        appPreferencesRepository.setOrnamentIntensity(intensity)
-    }
+            .stateIn(
+                viewModelScope,
+                SharingStarted.WhileSubscribed(5_000),
+                AppPreferences(
+                    themeMode = initialAppearance.mode,
+                    glassTint = initialAppearance.glassTint,
+                    accentColor = initialAppearance.accent,
+                    accessibilityHighContrast = appPreferencesRepository.readHighContrastSync(),
+                ),
+            )
 
     fun setReduceAnimations(enabled: Boolean) = launch { appPreferencesRepository.setReduceAnimations(enabled) }
 
@@ -74,6 +61,25 @@ class SettingsViewModel @Inject constructor(
 
     fun setAccessibilityHighContrast(enabled: Boolean) = launch {
         appPreferencesRepository.setAccessibilityHighContrast(enabled)
+    }
+
+    fun setThemeMode(mode: MuslimThemeMode) = launch {
+        appPreferencesRepository.setThemeMode(mode)
+    }
+
+    fun setGlassTint(tint: GlassTintOption) = launch {
+        appPreferencesRepository.setGlassTint(tint)
+    }
+
+    fun setAccentColor(accent: MuslimAccentOption) = launch {
+        appPreferencesRepository.setAccentColor(accent)
+    }
+
+    /** Applies the curated Liquid Glass defaults without deleting any user data. */
+    fun resetAppearance() = launch {
+        appPreferencesRepository.setThemeMode(MuslimThemeMode.Default)
+        appPreferencesRepository.setGlassTint(GlassTintOption.Default)
+        appPreferencesRepository.setAccentColor(MuslimAccentOption.Default)
     }
 
     fun setVoiceNavigationEnabled(enabled: Boolean) = launch {

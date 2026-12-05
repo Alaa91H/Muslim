@@ -99,8 +99,6 @@
     <string name="settings_about">Sambu na Bamizilma</string>
     <string name="settings_about_desc">Version, nswa mpi minsiku</string>
     <string name="settings_back">Kuvutuka</string>
-    <string name="settings_dynamic_color">Mukubu ya ngolo</string>
-    <string name="settings_dynamic_color_desc">Sadila mikubu ya foto na nge (Materiel Nge) na Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Kikongo</string>
     <string name="settings_language_system">Nsikudukusu ya systeme</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Kulumusa bifwanisu</string>
     <string name="settings_reduce_animations_desc">Katula muvema yina kele ve mfunu sambu na kukota</string>
     <string name="settings_section_about">Na yina me tala</string>
-    <string name="settings_section_appearance">Kumonana</string>
     <string name="settings_section_data">Bansangu &amp; mambu ya kinsweki</string>
     <string name="settings_section_language">Ndinga</string>
     <string name="settings_section_prayer">Kisambu &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Mambu mingi</string>
     <string name="settings_start_qibla">Kibla</string>
     <string name="settings_start_quran">Quoran</string>
-    <string name="settings_theme_dark">Ndombe</string>
-    <string name="settings_theme_light">Nsemo</string>
-    <string name="settings_theme_mode">Ntu-dyambu</string>
-    <string name="settings_theme_system">Sisteme</string>
     <string name="settings_title">Baparametre</string>
     <string name="settings_section_time_format">Mutindu ya ntangu</string>
     <string name="settings_time_12">Bangunga 12 (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Kangula lutiti ya kubasika na navigateur</string>
     <string name="settings_section_managers">Bamfumu &amp; Banswa</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Kukanga</string>
     <string name="settings_search_clear">Katula nsosa</string>
     <string name="settings_updates_last_successful">Kutala ya nsuka: %1$s.</string>
 </resources>

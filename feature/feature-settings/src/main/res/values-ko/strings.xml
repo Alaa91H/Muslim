@@ -99,8 +99,6 @@
     <string name="settings_about">무슬림에 대하여</string>
     <string name="settings_about_desc">버전, 라이센스 및 원칙</string>
     <string name="settings_back">뒤로</string>
-    <string name="settings_dynamic_color">동적 색상</string>
-    <string name="settings_dynamic_color_desc">Android 12 이상에서 배경화면 색상(Material You)을 사용하세요.</string>
     <string name="settings_language_arabic">아랍어</string>
     <string name="settings_language_english">영어</string>
     <string name="settings_language_system">시스템 기본값</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">애니메이션 줄이기</string>
     <string name="settings_reduce_animations_desc">접근성을 위해 필수적이지 않은 모션을 비활성화합니다.</string>
     <string name="settings_section_about">소개</string>
-    <string name="settings_section_appearance">외관</string>
     <string name="settings_section_data">데이터 및 개인정보 보호</string>
     <string name="settings_section_language">언어</string>
     <string name="settings_section_prayer">기도와 아단</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">더보기</string>
     <string name="settings_start_qibla">키블라</string>
     <string name="settings_start_quran">꾸란</string>
-    <string name="settings_theme_dark">어둠</string>
-    <string name="settings_theme_light">빛</string>
-    <string name="settings_theme_mode">테마</string>
-    <string name="settings_theme_system">시스템</string>
     <string name="settings_title">설정</string>
     <string name="settings_section_time_format">시간 형식</string>
     <string name="settings_time_12">12시간(오전/오후)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">브라우저에서 릴리스 페이지를 엽니다.</string>
     <string name="settings_section_managers">관리자 및 권한</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">끄기</string>
     <string name="settings_search_clear">검색 지우기</string>
     <string name="settings_updates_last_successful">마지막 확인: %1$s</string>
     <string name="accessibility_title">접근성 센터</string>

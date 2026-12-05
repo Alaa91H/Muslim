@@ -47,10 +47,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.feature.zakat.R
+import org.muslim.app.core.ui.theme.GlassExposedDropdownMenu
 import org.muslim.app.core.ui.theme.IslamicCard
-import org.muslim.app.core.ui.theme.IslamicDecorationBand
-import org.muslim.app.core.ui.theme.IslamicDecorationCorners
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.liquidGlassSurfaceFill
 import org.muslim.app.core.ui.theme.IslamicPrimaryButton
 import org.muslim.app.core.ui.theme.MuslimCenteredStatus
 import org.muslim.app.core.ui.theme.MuslimScreen
@@ -95,10 +95,6 @@ fun ZakatScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = IslamicSpacing.PageHorizontal),
         ) {
-            IslamicDecorationBand(
-                tint = MaterialTheme.colorScheme.tertiary,
-                compact = true,
-            )
             MuslimSegmentedControl(
                 options = listOf(
                     stringResource(R.string.zakat_step_assets),
@@ -113,10 +109,6 @@ fun ZakatScreen(
             when (step) {
                 0 -> {
                     CountrySection(state, viewModel)
-                    IslamicDecorationDivider(
-                        tint = MaterialTheme.colorScheme.tertiary,
-                        modifier = Modifier.padding(vertical = IslamicSpacing.Small),
-                    )
                     MuslimSectionHeader(title = stringResource(R.string.zakat_money_section))
                     Spacer(Modifier.height(IslamicSpacing.Small))
                     AssetsForm(state, viewModel, formatter)
@@ -246,7 +238,7 @@ private fun CountryDropdown(
                 .fillMaxWidth()
                 .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
         )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        GlassExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             countries.forEach { option ->
                 DropdownMenuItem(
                     text = {
@@ -361,16 +353,12 @@ private fun ResultCard(
     IslamicCard(
         modifier = Modifier.fillMaxWidth(),
         containerColor = if (result.nisabExceeded) {
-            MaterialTheme.colorScheme.primaryContainer
+            glassSelectedSurface()
         } else {
-            MaterialTheme.colorScheme.surfaceContainerLow
+            liquidGlassSurfaceFill()
         },
     ) {
         Box {
-            IslamicDecorationCorners(
-                tint = MaterialTheme.colorScheme.tertiary,
-                compact = true,
-            )
             Column {
             ResultRow(stringResource(R.string.zakat_total_assets), formatter.format(result.totalAssets))
             ResultRow(stringResource(R.string.zakat_zakatable), formatter.format(result.zakatableAmount))

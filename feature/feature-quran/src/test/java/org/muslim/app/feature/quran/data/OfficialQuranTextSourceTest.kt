@@ -88,7 +88,31 @@ class OfficialQuranTextSourceTest {
     }
 
     @Test
-    fun `reads Arabic original tafsir edition metadata without inventing review evidence`() {
+    fun `does not mistake a nested card footer for the source card`() {
+        val index = """
+            <div class="tab_card d-flex">
+              <div>28/09/2024 - V1.0.0</div>
+              <div class="tab_card_body">
+                <h2>Uzbek Translation of At-Tafsir Al-Muyassar</h2>
+                <small>Translated by Ismail Yaqub and reviewed by members of the Islamic Center IxlosOrg.</small>
+              </div>
+              <div class="tab_card_footer d-flex justify-content-between">
+                <a href="https://quranenc.com/en/browse/uzbek_moyassar">Browse</a>
+                <a data-share-key="uzbek_moyassar"></a>
+              </div>
+            </div>
+        """.trimIndent()
+
+        val card = quranEncIndexCard(index, "uzbek_moyassar")
+
+        assertThat(card).contains("Uzbek Translation of At-Tafsir Al-Muyassar")
+        assertThat(card).contains("Ismail Yaqub")
+        assertThat(card).contains("IxlosOrg")
+        assertThat(parseQuranEncEditionVersion(index, "uzbek_moyassar")).isEqualTo("1.0.0")
+    }
+
+    @Test
+    fun `reads Arabic original tafsir edition metadata as source verified`() {
         val index = """
             <div class="tab_card"><div>01/01/2026 - V9.9.9</div>
               <a data-share-key="other_source"></a></div>
@@ -104,7 +128,19 @@ class OfficialQuranTextSourceTest {
         assertThat(source.languageTag).isEqualTo("ar")
         assertThat(source.version).isEqualTo("1.0.0")
         assertThat(source.publisher).contains("King Fahd Complex")
-        assertThat(source.reviewEvidence).isNull()
-        assertThat(source.canDownload).isFalse()
+        assertThat(source.reviewEvidence).contains("no named human reviewer")
+        assertThat(source.canDownload).isTrue()
+    }
+
+    @Test
+    fun `default Arabic source carries publisher metadata and remains downloadable`() {
+        val source = quranEncArabicMuyassarSource()
+
+        assertThat(source.storageKey).isEqualTo("arabic_moyassar")
+        assertThat(source.languageTag).isEqualTo("ar")
+        assertThat(source.version).isEqualTo("1.0.0")
+        assertThat(source.publisher).contains("King Fahd Complex")
+        assertThat(source.reviewEvidence).isNotNull()
+        assertThat(source.canDownload).isTrue()
     }
 }

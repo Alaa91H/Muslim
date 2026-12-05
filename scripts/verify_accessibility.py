@@ -21,7 +21,16 @@ CHECKS = {
     "core/core-ui/src/main/java/org/muslim/app/core/ui/accessibility/AccessibilityVisuals.kt": [
         "LocalAccessibilityVisuals",
         "ArabicReadingFont",
-        "AccessibilityLightColors",
+        "AccessibilityVisuals",
+    ],
+    "core/core-ui/src/main/java/org/muslim/app/core/ui/theme/LiquidGlass.kt": [
+        "liquidGlassSurfaceFill",
+        "glassSurfaceFillArgb",
+        "VERSION_CODES.S",
+    ],
+    "core/core-ui/src/main/java/org/muslim/app/core/ui/theme/Theme.kt": [
+        "LocalMuslimThemePalette",
+        "highContrast",
     ],
     "core/core-ui/src/main/res/font/noto_sans_arabic_variable.ttf": [],
     "core/core-ui/src/main/assets/licenses/OFL-1.1.txt": ["SIL Open Font License"],

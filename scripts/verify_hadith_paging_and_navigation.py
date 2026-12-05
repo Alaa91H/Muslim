@@ -95,7 +95,12 @@ def main() -> None:
 
     screen = SCREEN.read_text(encoding="utf-8")
     require("HadithCatalogue" in screen and "HadithCollectionCard" in screen, "book catalogue UI is missing")
-    require("HadithBookCover" in screen and "HadithCoverPalette" in screen and "Canvas(" in screen, "collection cards must use scalable heritage cover artwork")
+    cover_start = screen.find("private fun HadithBookCover")
+    require(cover_start != -1, "HadithBookCover must remain present")
+    cover_end = screen.find("\n@Composable", cover_start + 1)
+    cover = screen[cover_start:cover_end if cover_end != -1 else len(screen)]
+    require("liquidGlassSurfaceFill()" in cover, "collection cards must use the shared Liquid Glass cover surface")
+    require("HadithCoverPalette" not in screen and "Canvas(" not in screen, "retired heritage cover palette and canvas artwork must stay removed")
     require("painterResource(collection.coverRes)" not in screen, "bitmap Hadith cover loading must not return")
     require("collectAsLazyPagingItems" in screen, "Compose must consume LazyPagingItems")
     require("HadithChapterRow" in screen and "HadithBookProgress" in screen, "chapter index and bounded-load state are required")

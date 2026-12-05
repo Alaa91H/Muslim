@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">ที่จะสิ้นสุด</string>
     <string name="quran_range_whole_surah">ซูเราะห์ทั้งหมด</string>
     <string name="quran_range_whole_surah_short">ซูเราะห์</string>
-    <string name="quran_reader_theme">การอ่านธีม</string>
     <string name="quran_recitation_notif_pause">หยุดชั่วคราว</string>
     <string name="quran_recitation_notif_paused">หยุดชั่วคราว</string>
     <string name="quran_recitation_notif_play">เล่น</string>

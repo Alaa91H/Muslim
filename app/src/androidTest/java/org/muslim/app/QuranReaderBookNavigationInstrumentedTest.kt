@@ -9,7 +9,6 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.muslim.app.core.datastore.AppThemeMode
 
 @RunWith(AndroidJUnit4::class)
 class QuranReaderBookNavigationInstrumentedTest {
@@ -33,7 +32,6 @@ class QuranReaderBookNavigationInstrumentedTest {
 
         UiUxV2ScreenshotInstrumentedTest().capturePrayerHomeScreenshot(
             languageCode = languageCode,
-            themeMode = AppThemeMode.Light,
             route = "quran/reader/3",
             screenName = "quran-book-navigation",
             afterReady = { instrumentation ->

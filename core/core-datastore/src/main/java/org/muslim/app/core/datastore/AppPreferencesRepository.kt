@@ -6,23 +6,23 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.core.content.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import org.muslim.app.core.common.design.GlassTintOption
+import org.muslim.app.core.common.design.MuslimAccentOption
+import org.muslim.app.core.common.design.MuslimThemeConfig
+import org.muslim.app.core.common.design.MuslimThemeMode
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
-import org.muslim.app.core.common.appearance.AppColorPalette
-import org.muslim.app.core.common.appearance.CardCornerStyle
-import org.muslim.app.core.common.appearance.AppOrnamentStyle
-import org.muslim.app.core.common.appearance.OrnamentIntensity
 import javax.inject.Singleton
 
 private val Context.appPreferencesDataStore by preferencesDataStore(name = "app_preferences")
 
 /**
  * Persists the app-wide preferences ([AppPreferences]) in a DataStore on the
- * device. This is the single source for the UI theme, the app language and
+ * device. This is the single source for the app language, motion and
  * accessibility-related toggles (PROJECT_PROMPT.md §4/§5/§6).
  */
 @Singleton
@@ -32,14 +32,6 @@ class AppPreferencesRepository @Inject constructor(
 
     val preferences: Flow<AppPreferences> = context.appPreferencesDataStore.data.map { prefs ->
         AppPreferences(
-            themeMode = runCatching { AppThemeMode.valueOf(prefs[Keys.THEME_MODE] ?: AppThemeMode.System.name) }
-                .getOrDefault(AppThemeMode.System),
-            dynamicColor = prefs[Keys.DYNAMIC_COLOR] ?: false,
-            amoledBlack = prefs[Keys.AMOLED_BLACK] ?: false,
-            colorPalette = enumOr(prefs[Keys.COLOR_PALETTE], AppColorPalette.Classic),
-            cardCornerStyle = enumOr(prefs[Keys.CARD_CORNER_STYLE], CardCornerStyle.Soft),
-            ornamentStyle = enumOr(prefs[Keys.ORNAMENT_STYLE], AppOrnamentStyle.Geometry),
-            ornamentIntensity = enumOr(prefs[Keys.ORNAMENT_INTENSITY], OrnamentIntensity.Balanced),
             languageCode = prefs[Keys.LANGUAGE] ?: AppPreferences.SYSTEM_LANGUAGE,
             reduceAnimations = prefs[Keys.REDUCE_ANIMATIONS] ?: false,
             startTab = prefs[Keys.START_TAB] ?: AppPreferences.START_TAB_HOME,
@@ -47,6 +39,9 @@ class AppPreferencesRepository @Inject constructor(
             accessibilityReadingMode = prefs[Keys.ACCESSIBILITY_READING_MODE] ?: false,
             informationDensity = enumOr(prefs[Keys.INFORMATION_DENSITY], AppInformationDensity.Comfortable),
             accessibilityHighContrast = prefs[Keys.ACCESSIBILITY_HIGH_CONTRAST] ?: false,
+            themeMode = MuslimThemeMode.fromStorage(prefs[Keys.THEME_MODE]),
+            glassTint = GlassTintOption.fromStorage(prefs[Keys.GLASS_TINT]),
+            accentColor = MuslimAccentOption.fromStorage(prefs[Keys.ACCENT_COLOR]),
             voiceNavigationEnabled = prefs[Keys.VOICE_NAVIGATION_ENABLED] ?: false,
             wearCompanionEnabled = prefs[Keys.WEAR_COMPANION_ENABLED] ?: false,
             showPrayerTrackerOnHome = prefs[Keys.SHOW_PRAYER_TRACKER_ON_HOME] ?: false,
@@ -78,28 +73,6 @@ class AppPreferencesRepository @Inject constructor(
             updateDownloadSha256 = prefs[Keys.UPDATE_DOWNLOAD_SHA256].orEmpty(),
             updateDownloadVersionCode = prefs[Keys.UPDATE_DOWNLOAD_VERSION_CODE] ?: 0L,
         )
-    }
-
-    suspend fun setThemeMode(mode: AppThemeMode) = edit { prefs -> prefs[Keys.THEME_MODE] = mode.name }
-
-    suspend fun setDynamicColor(enabled: Boolean) = edit { prefs -> prefs[Keys.DYNAMIC_COLOR] = enabled }
-
-    suspend fun setAmoledBlack(enabled: Boolean) = edit { prefs -> prefs[Keys.AMOLED_BLACK] = enabled }
-
-    suspend fun setColorPalette(palette: AppColorPalette) = edit { prefs ->
-        prefs[Keys.COLOR_PALETTE] = palette.name
-    }
-
-    suspend fun setCardCornerStyle(style: CardCornerStyle) = edit { prefs ->
-        prefs[Keys.CARD_CORNER_STYLE] = style.name
-    }
-
-    suspend fun setOrnamentStyle(style: AppOrnamentStyle) = edit { prefs ->
-        prefs[Keys.ORNAMENT_STYLE] = style.name
-    }
-
-    suspend fun setOrnamentIntensity(intensity: OrnamentIntensity) = edit { prefs ->
-        prefs[Keys.ORNAMENT_INTENSITY] = intensity.name
     }
 
     suspend fun setLanguage(languageCode: String) {
@@ -136,6 +109,25 @@ class AppPreferencesRepository @Inject constructor(
 
     suspend fun setAccessibilityHighContrast(enabled: Boolean) {
         edit { prefs -> prefs[Keys.ACCESSIBILITY_HIGH_CONTRAST] = enabled }
+        themeMirror.edit { putBoolean(THEME_MIRROR_HIGH_CONTRAST, enabled) }
+    }
+
+    /** Persists the brightness mode and mirrors it for the next cold start. */
+    suspend fun setThemeMode(mode: MuslimThemeMode) {
+        edit { prefs -> prefs[Keys.THEME_MODE] = mode.storageKey }
+        themeMirror.edit { putString(THEME_MIRROR_MODE, mode.storageKey) }
+    }
+
+    /** Persists the curated glass tint and mirrors it for the next cold start. */
+    suspend fun setGlassTint(tint: GlassTintOption) {
+        edit { prefs -> prefs[Keys.GLASS_TINT] = tint.storageKey }
+        themeMirror.edit { putString(THEME_MIRROR_TINT, tint.storageKey) }
+    }
+
+    /** Persists the curated accent and mirrors it for the next cold start. */
+    suspend fun setAccentColor(accent: MuslimAccentOption) {
+        edit { prefs -> prefs[Keys.ACCENT_COLOR] = accent.storageKey }
+        themeMirror.edit { putString(THEME_MIRROR_ACCENT, accent.storageKey) }
     }
 
     suspend fun setVoiceNavigationEnabled(enabled: Boolean) {
@@ -271,6 +263,20 @@ class AppPreferencesRepository @Inject constructor(
     fun readTimeFormat24hSync(): Boolean =
         timeFormatMirror.getBoolean(Keys.TIME_FORMAT_24H.name, false)
 
+    /**
+     * Blocking theme read used before the first Compose frame so a persisted
+     * light/AMOLED choice cannot flash the default dark theme on launch.
+     */
+    fun readThemeConfigSync(): MuslimThemeConfig = themeConfigFromValues(
+        mode = themeMirror.getString(THEME_MIRROR_MODE, null),
+        glassTint = themeMirror.getString(THEME_MIRROR_TINT, null),
+        accent = themeMirror.getString(THEME_MIRROR_ACCENT, null),
+    )
+
+    /** Blocking read of the high-contrast accessibility layer for the first frame. */
+    fun readHighContrastSync(): Boolean =
+        themeMirror.getBoolean(THEME_MIRROR_HIGH_CONTRAST, false)
+
     /** Blocking read of the persisted language, safe for [android.app.Activity.attachBaseContext]. */
     fun readLanguageSync(): String =
         languageMirror.getString(LOCALE_MIRROR_KEY, AppPreferences.SYSTEM_LANGUAGE)
@@ -301,20 +307,37 @@ class AppPreferencesRepository @Inject constructor(
     private val timeFormatMirror: SharedPreferences
         get() = context.getSharedPreferences("app_time_format", Context.MODE_PRIVATE)
 
+    private val themeMirror: SharedPreferences
+        get() = context.getSharedPreferences(THEME_MIRROR_FILE, Context.MODE_PRIVATE)
+
     companion object {
         /** Mirror file/key for the UI language (see [setLanguage]). */
         const val LOCALE_MIRROR_FILE = "app_locale"
         const val LOCALE_MIRROR_KEY = "language"
+
+        /** Synchronous mirror used before Compose is attached. */
+        const val THEME_MIRROR_FILE = "app_theme"
+        const val THEME_MIRROR_MODE = "mode"
+        const val THEME_MIRROR_TINT = "glass_tint"
+        const val THEME_MIRROR_ACCENT = "accent"
+        const val THEME_MIRROR_HIGH_CONTRAST = "high_contrast"
+
+        /**
+         * Decodes the synchronous launch mirror defensively: corrupt or old
+         * values fall back per role instead of rejecting the whole mirror.
+         */
+        fun themeConfigFromValues(
+            mode: String?,
+            glassTint: String?,
+            accent: String?,
+        ): MuslimThemeConfig = MuslimThemeConfig(
+            mode = MuslimThemeMode.fromStorage(mode),
+            glassTint = GlassTintOption.fromStorage(glassTint),
+            accent = MuslimAccentOption.fromStorage(accent),
+        )
     }
 
     private object Keys {
-        val THEME_MODE = stringPreferencesKey("theme_mode")
-        val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
-        val AMOLED_BLACK = booleanPreferencesKey("amoled_black")
-        val COLOR_PALETTE = stringPreferencesKey("color_palette")
-        val CARD_CORNER_STYLE = stringPreferencesKey("card_corner_style")
-        val ORNAMENT_STYLE = stringPreferencesKey("ornament_style")
-        val ORNAMENT_INTENSITY = stringPreferencesKey("ornament_intensity")
         val LANGUAGE = stringPreferencesKey("language")
         val REDUCE_ANIMATIONS = booleanPreferencesKey("reduce_animations")
         val START_TAB = stringPreferencesKey("start_tab")
@@ -322,6 +345,9 @@ class AppPreferencesRepository @Inject constructor(
         val ACCESSIBILITY_READING_MODE = booleanPreferencesKey("accessibility_reading_mode")
         val INFORMATION_DENSITY = stringPreferencesKey("information_density")
         val ACCESSIBILITY_HIGH_CONTRAST = booleanPreferencesKey("accessibility_high_contrast")
+        val THEME_MODE = stringPreferencesKey("theme_mode")
+        val GLASS_TINT = stringPreferencesKey("glass_tint")
+        val ACCENT_COLOR = stringPreferencesKey("accent_color")
         val VOICE_NAVIGATION_ENABLED = booleanPreferencesKey("voice_navigation_enabled")
         val WEAR_COMPANION_ENABLED = booleanPreferencesKey("wear_companion_enabled")
         val SHOW_PRAYER_TRACKER_ON_HOME = booleanPreferencesKey("show_prayer_tracker_on_home")

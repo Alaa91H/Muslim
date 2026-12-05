@@ -99,8 +99,6 @@
     <string name="settings_about">A muszlimról</string>
     <string name="settings_about_desc">Verzió, licenc és alapelvek</string>
     <string name="settings_back">Vissza</string>
-    <string name="settings_dynamic_color">Dinamikus szín</string>
-    <string name="settings_dynamic_color_desc">Használja a háttérkép színeit (Material You) Android 12+ rendszeren</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">angolul</string>
     <string name="settings_language_system">Rendszer alapértelmezett</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Csökkentse az animációkat</string>
     <string name="settings_reduce_animations_desc">A kisegítő lehetőségekhez kapcsolja ki a nem alapvető mozgásokat</string>
     <string name="settings_section_about">Körülbelül</string>
-    <string name="settings_section_appearance">Megjelenés</string>
     <string name="settings_section_data">Adatok és adatvédelem</string>
     <string name="settings_section_language">Nyelv</string>
     <string name="settings_section_prayer">Prayer &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Többet</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Korán</string>
-    <string name="settings_theme_dark">Sötét</string>
-    <string name="settings_theme_light">Fény</string>
-    <string name="settings_theme_mode">téma</string>
-    <string name="settings_theme_system">Rendszer</string>
     <string name="settings_title">Beállítások elemre</string>
     <string name="settings_section_time_format">Időformátum</string>
     <string name="settings_time_12">12 óra (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Nyissa meg a kiadások oldalát a böngészőben</string>
     <string name="settings_section_managers">Vezetők és engedélyek</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Ki</string>
     <string name="settings_search_clear">Keresés törlése</string>
     <string name="settings_updates_last_successful">Utolsó ellenőrzés: %1$s</string>
 </resources>

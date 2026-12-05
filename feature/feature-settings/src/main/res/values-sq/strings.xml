@@ -99,8 +99,6 @@
     <string name="settings_about">Rreth muslimanit</string>
     <string name="settings_about_desc">Versioni, licenca dhe parimet</string>
     <string name="settings_back">Mbrapa</string>
-    <string name="settings_dynamic_color">Ngjyra dinamike</string>
-    <string name="settings_dynamic_color_desc">Përdorni ngjyrat e sfondit tuaj (Material You) në Android 12+</string>
     <string name="settings_language_arabic">Arabisht</string>
     <string name="settings_language_english">anglisht</string>
     <string name="settings_language_system">Parazgjedhja e sistemit</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Zvogëloni animacionet</string>
     <string name="settings_reduce_animations_desc">Çaktivizo lëvizjet jo thelbësore për aksesueshmëri</string>
     <string name="settings_section_about">Rreth</string>
-    <string name="settings_section_appearance">Pamja e jashtme</string>
     <string name="settings_section_data">Të dhënat dhe privatësia</string>
     <string name="settings_section_language">Gjuha</string>
     <string name="settings_section_prayer">Namazi dhe ezani</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Më shumë</string>
     <string name="settings_start_qibla">Kibla</string>
     <string name="settings_start_quran">Kurani</string>
-    <string name="settings_theme_dark">E errët</string>
-    <string name="settings_theme_light">Drita</string>
-    <string name="settings_theme_mode">Tema</string>
-    <string name="settings_theme_system">Sistemi</string>
     <string name="settings_title">Cilësimet</string>
     <string name="settings_section_time_format">Formati i kohës</string>
     <string name="settings_time_12">12-orëshe (PAM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Hapni faqen e publikimeve në shfletues</string>
     <string name="settings_section_managers">Menaxherët &amp; Lejet</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Joaktiv</string>
     <string name="settings_search_clear">Pastro kërkimin</string>
     <string name="settings_updates_last_successful">Kontrolli i fundit: %1$s</string>
 </resources>

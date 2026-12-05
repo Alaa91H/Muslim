@@ -2,34 +2,44 @@
 
 package org.muslim.app.core.ui.theme
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExposedDropdownMenuBoxScope
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.core.designsystem.MuslimSemanticTypography
 
@@ -41,29 +51,12 @@ fun MuslimSegmentedControl(
     onSelectedIndexChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    if (LocalLiquidGlassMode.current) {
-        LiquidGlassSegmentedControl(
-            options = options,
-            selectedIndex = selectedIndex,
-            onSelectedIndexChange = onSelectedIndexChange,
-            modifier = modifier.fillMaxWidth(),
-        )
-        return
-    }
-
-    if (options.isEmpty()) return
-    LazyRow(
+    LiquidGlassSegmentedControl(
+        options = options,
+        selectedIndex = selectedIndex,
+        onSelectedIndexChange = onSelectedIndexChange,
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(IslamicSpacing.ControlGap),
-    ) {
-        itemsIndexed(options) { index, label ->
-            FilterChip(
-                selected = selectedIndex == index,
-                onClick = { onSelectedIndexChange(index) },
-                label = { Text(label, maxLines = 1) },
-            )
-        }
-    }
+    )
 }
 
 /** Shared search field with one predictable clear affordance. */
@@ -82,6 +75,18 @@ fun MuslimSearchBar(
         modifier = modifier.fillMaxWidth(),
         enabled = enabled,
         singleLine = true,
+        shape = LiquidGlassShape(LiquidGlassTokens.SmallRadius),
+        colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = liquidGlassSurfaceFill(),
+            unfocusedContainerColor = liquidGlassSurfaceFill(),
+            focusedBorderColor = glassContent(),
+            unfocusedBorderColor = glassControlBorder(),
+            cursorColor = glassAccent(),
+            focusedTextColor = glassContent(),
+            unfocusedTextColor = glassContent(),
+            focusedPlaceholderColor = glassMutedContent(),
+            unfocusedPlaceholderColor = glassMutedContent(),
+        ),
         placeholder = { Text(placeholder) },
         leadingIcon = {
             Icon(
@@ -122,22 +127,77 @@ fun MuslimFilterBar(
         horizontalArrangement = Arrangement.spacedBy(IslamicSpacing.ControlGap),
     ) {
         items(options, key = { it.id }) { option ->
-            val selected = option.id in selectedIds
-            if (LocalLiquidGlassMode.current) {
-                LiquidGlassChip(
-                    label = option.label,
-                    selected = selected,
-                    onSelectedChange = { onToggle(option.id) },
-                )
-            } else {
-                FilterChip(
-                    selected = selected,
-                    onClick = { onToggle(option.id) },
-                    label = { Text(option.label) },
-                )
-            }
+            LiquidGlassChip(
+                label = option.label,
+                selected = option.id in selectedIds,
+                onSelectedChange = { onToggle(option.id) },
+            )
         }
     }
+}
+
+/**
+ * The single dialog chrome: 26dp glass shape, an opaque popup fill and a
+ * stronger control border. Dialogs sit above moving content, so they must not
+ * inherit the 16% content-surface fill. Call sites own only their content and
+ * actions.
+ */
+@Composable
+fun GlassAlertDialog(
+    onDismissRequest: () -> Unit,
+    confirmButton: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    dismissButton: (@Composable () -> Unit)? = null,
+    icon: (@Composable () -> Unit)? = null,
+    title: (@Composable () -> Unit)? = null,
+    text: (@Composable () -> Unit)? = null,
+    titleContentColor: Color = MaterialTheme.colorScheme.onSurface,
+    textContentColor: Color = MaterialTheme.colorScheme.onSurface,
+    iconContentColor: Color = MaterialTheme.colorScheme.onSurface,
+    properties: DialogProperties = DialogProperties(),
+) {
+    val shape = RoundedCornerShape(LiquidGlassTokens.LargeRadius)
+    AlertDialog(
+        onDismissRequest = onDismissRequest,
+        confirmButton = confirmButton,
+        modifier = modifier.border(1.dp, glassControlBorder(), shape),
+        dismissButton = dismissButton,
+        icon = icon,
+        title = title,
+        text = text,
+        shape = shape,
+        containerColor = liquidGlassPopupFill(),
+        tonalElevation = 0.dp,
+        titleContentColor = titleContentColor,
+        textContentColor = textContentColor,
+        iconContentColor = iconContentColor,
+        properties = properties,
+    )
+}
+
+/**
+ * Glass chrome for an [ExposedDropdownMenuBoxScope] menu, so pickers share the
+ * same popup fill, 26dp shape and 28% border as every other menu.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ExposedDropdownMenuBoxScope.GlassExposedDropdownMenu(
+    expanded: Boolean,
+    onDismissRequest: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    ExposedDropdownMenu(
+        expanded = expanded,
+        onDismissRequest = onDismissRequest,
+        modifier = modifier,
+        shape = RoundedCornerShape(LiquidGlassTokens.LargeRadius),
+        containerColor = liquidGlassPopupFill(),
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp,
+        border = BorderStroke(1.dp, glassBorder()),
+        content = content,
+    )
 }
 
 /** Shared modal sheet for secondary or advanced configuration. */
@@ -148,16 +208,31 @@ fun MuslimBottomSheet(
     modifier: Modifier = Modifier,
     title: String? = null,
     scrollable: Boolean = false,
+    fillHeight: Boolean = false,
+    footer: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        modifier = modifier,
+        modifier = modifier.border(
+            1.dp,
+            glassBorder(),
+            RoundedCornerShape(LiquidGlassTokens.LargeRadius),
+        ),
+        sheetState = sheetState,
+        containerColor = liquidGlassPopupFill(),
+        contentColor = glassContent(),
+        tonalElevation = 0.dp,
+        shape = RoundedCornerShape(LiquidGlassTokens.LargeRadius),
+        scrimColor = glassScrim(),
+        dragHandle = { BottomSheetDefaults.DragHandle(color = glassMutedContent()) },
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                .then(if (fillHeight) Modifier.fillMaxHeight(0.92f) else Modifier)
+                .navigationBarsPadding()
                 .padding(
                     start = IslamicSpacing.PageHorizontal,
                     end = IslamicSpacing.PageHorizontal,
@@ -172,7 +247,23 @@ fun MuslimBottomSheet(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
             }
-            content()
+            if (footer != null) {
+                Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        content()
+                    }
+                }
+                footer()
+            } else {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier),
+                    verticalArrangement = Arrangement.spacedBy(IslamicSpacing.Compact),
+                ) {
+                    content()
+                }
+            }
         }
     }
 }
@@ -239,7 +330,16 @@ fun MuslimOverflowMenu(
         }
         DropdownMenu(
             expanded = expanded,
+            modifier = Modifier.border(
+                1.dp,
+                glassBorder(),
+                RoundedCornerShape(LiquidGlassTokens.SmallRadius),
+            ),
             onDismissRequest = { onExpandedChange(false) },
+            containerColor = liquidGlassPopupFill(),
+            tonalElevation = 0.dp,
+            shadowElevation = 0.dp,
+            shape = RoundedCornerShape(LiquidGlassTokens.SmallRadius),
         ) {
             actions.forEach { action ->
                 DropdownMenuItem(

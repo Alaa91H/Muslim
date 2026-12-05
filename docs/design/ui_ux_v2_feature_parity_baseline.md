@@ -1,3 +1,5 @@
+> **Historical / superseded.** The app now ships one Liquid Glass language with three brightness modes (Dark, Light, AMOLED) and curated glass/accent palettes. Any obsolete theme, ornament, aurora or reader-theme behaviour described below is retired. See [liquid_glass_rollout.md](liquid_glass_rollout.md) and [glass-migration.md](../glass-migration.md).
+
 # UI/UX V2 feature-parity baseline
 
 Captured from `main@9fae19da5f6d073b83b1a45a096467c9ba9d8326` on 2026-09-29.
@@ -235,7 +237,7 @@ Critical baseline screens:
 
 Required baseline variants:
 - Arabic RTL / English LTR
-- Light / Dark
+- Three Liquid Glass brightness modes: dark default, light, AMOLED
 - normal font / large font / 200% font
 - compact phone / expanded device
 

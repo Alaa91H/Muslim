@@ -1,12 +1,15 @@
 package org.muslim.app.core.ui.theme
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -31,70 +34,77 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import org.muslim.app.core.designsystem.IslamicElevation
 import org.muslim.app.core.designsystem.IslamicIconSize
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.core.designsystem.MuslimTouchTarget
 
-/** A quiet surface: subtle outline, restrained elevation and semantic Material colour.
+/** A Liquid Glass surface: translucent white fill, 28% border and no shadow.
  *
- * Professional polish: animateContentSize for responsive layout changes, low
- * resting elevation with a gentle pressed elevation when clickable, and a
- * 48 dp-assured surface for accessibility. The card remains reading-first:
- * no heavy shadow, no competing ornament.
+ * The card remains reading-first: no elevation, no gradient and no decoration.
  */
 @Composable
 fun IslamicCard(
     modifier: Modifier = Modifier,
-    shape: Shape = MaterialTheme.shapes.medium,
+    shape: Shape = MaterialTheme.shapes.large,
     contentPadding: PaddingValues = PaddingValues(IslamicSpacing.Medium),
-    containerColor: Color = MaterialTheme.colorScheme.surface,
+    containerColor: Color = liquidGlassSurfaceFill(),
     onClick: (() -> Unit)? = null,
+    enabled: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val clickable = if (onClick != null) {
-        Modifier.clickable(
-            role = androidx.compose.ui.semantics.Role.Button,
-            onClick = onClick,
-        )
+        Modifier
+            .defaultMinSize(minHeight = LiquidGlassTokens.TouchTarget)
+            .clickable(
+                enabled = enabled,
+                role = androidx.compose.ui.semantics.Role.Button,
+                onClick = onClick,
+            )
     } else Modifier
+    val showSheen = !glassPalette().highContrast && containerColor.alpha < 0.99f
     Card(
         modifier = modifier.then(clickable),
         shape = shape,
         colors = CardDefaults.cardColors(containerColor = containerColor),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        border = BorderStroke(1.dp, if (onClick != null) glassControlBorder() else glassBorder()),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = if (LocalLiquidGlassMode.current) 0.dp else IslamicElevation.Resting,
-            pressedElevation = if (LocalLiquidGlassMode.current) 0.dp else IslamicElevation.Raised,
-            focusedElevation = if (LocalLiquidGlassMode.current) 0.dp else IslamicElevation.Raised,
+            defaultElevation = 0.dp,
+            pressedElevation = 0.dp,
+            focusedElevation = 0.dp,
+            disabledElevation = 0.dp,
         ),
     ) {
-        Column(
-            modifier = Modifier
-                .padding(contentPadding)
-                .then(
-                    if (onClick != null) Modifier.defaultMinSize(minHeight = 24.dp) else Modifier
-                ),
-            content = { content() },
-        )
+        Box {
+            if (showSheen) {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .background(glassCardSheenBrush()),
+                )
+            }
+            Column(
+                modifier = Modifier.padding(contentPadding),
+                content = { content() },
+            )
+        }
     }
 }
 
 /**
- * Shared selectable card for palette, style, and other single-choice previews.
- * Selection semantics and emphasis live in the design system while feature
- * content remains free to render its own preview geometry.
+ * Shared glass selectable card for single-choice rows and option previews.
+ * Selection uses the same 34% fill and brighter border as the segmented control.
  */
 @Composable
 fun IslamicSelectableCard(
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    shape: Shape = MaterialTheme.shapes.medium,
+    shape: Shape = MaterialTheme.shapes.large,
     contentPadding: PaddingValues = PaddingValues(IslamicSpacing.Medium),
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
+    containerColor: Color = liquidGlassSurfaceFill(),
     content: @Composable () -> Unit,
 ) {
+    val showSheen = !selected && !glassPalette().highContrast && containerColor.alpha < 0.99f
     Card(
         modifier = modifier.selectable(
             selected = selected,
@@ -102,25 +112,38 @@ fun IslamicSelectableCard(
             onClick = onClick,
         ),
         shape = shape,
-        colors = CardDefaults.cardColors(containerColor = containerColor),
+        colors = CardDefaults.cardColors(
+            containerColor = if (selected) glassSelectedSurface() else containerColor,
+            contentColor = if (selected) glassSelectedContent() else glassContent(),
+        ),
         border = BorderStroke(
-            width = if (selected) 2.dp else 1.dp,
+            width = 1.dp,
             color = if (selected) {
-                MaterialTheme.colorScheme.primary
+                glassSelectedContent().copy(alpha = LiquidGlassTokens.SelectedChipBorderAlpha)
             } else {
-                MaterialTheme.colorScheme.outlineVariant
+                glassControlBorder()
             },
         ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = if (LocalLiquidGlassMode.current) 0.dp else IslamicElevation.Resting,
-            pressedElevation = if (LocalLiquidGlassMode.current) 0.dp else IslamicElevation.Raised,
-            focusedElevation = if (LocalLiquidGlassMode.current) 0.dp else IslamicElevation.Raised,
+            defaultElevation = 0.dp,
+            pressedElevation = 0.dp,
+            focusedElevation = 0.dp,
+            disabledElevation = 0.dp,
         ),
     ) {
-        Column(
-            modifier = Modifier.padding(contentPadding),
-            content = { content() },
-        )
+        Box {
+            if (showSheen) {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .background(glassCardSheenBrush()),
+                )
+            }
+            Column(
+                modifier = Modifier.padding(contentPadding),
+                content = { content() },
+            )
+        }
     }
 }
 
@@ -154,17 +177,16 @@ fun MuslimStateSurface(
     onSecondaryAction: (() -> Unit)? = null,
     showProgress: Boolean = false,
 ) {
-    val colors = MaterialTheme.colorScheme
-    val container = stateContainerColor(tone)
-    val content = stateContentColor(tone)
+    val accent = stateAccentColor(tone)
+    val content = glassContent()
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        color = container,
+        shape = MaterialTheme.shapes.large,
+        color = liquidGlassSurfaceFill(),
         contentColor = content,
-        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.85f)),
-        tonalElevation = if (tone == MuslimStateTone.Neutral) 0.dp else 1.dp,
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.55f)),
+        tonalElevation = 0.dp,
     ) {
         Column(
             modifier = Modifier.padding(IslamicSpacing.Comfortable),
@@ -195,26 +217,14 @@ fun MuslimStateSurface(
 }
 
 @Composable
-private fun stateContainerColor(tone: MuslimStateTone): Color {
+private fun stateAccentColor(tone: MuslimStateTone): Color {
     val colors = MaterialTheme.colorScheme
     return when (tone) {
-        MuslimStateTone.Neutral -> colors.surfaceContainerLow
-        MuslimStateTone.Information -> colors.secondaryContainer
-        MuslimStateTone.Positive -> colors.primaryContainer
-        MuslimStateTone.Warning -> colors.tertiaryContainer
-        MuslimStateTone.Critical -> colors.errorContainer
-    }
-}
-
-@Composable
-private fun stateContentColor(tone: MuslimStateTone): Color {
-    val colors = MaterialTheme.colorScheme
-    return when (tone) {
-        MuslimStateTone.Neutral -> colors.onSurface
-        MuslimStateTone.Information -> colors.onSecondaryContainer
-        MuslimStateTone.Positive -> colors.onPrimaryContainer
-        MuslimStateTone.Warning -> colors.onTertiaryContainer
-        MuslimStateTone.Critical -> colors.onErrorContainer
+        MuslimStateTone.Neutral -> colors.onSurfaceVariant
+        MuslimStateTone.Information -> colors.secondary
+        MuslimStateTone.Positive -> colors.primary
+        MuslimStateTone.Warning -> colors.tertiary
+        MuslimStateTone.Critical -> colors.error
     }
 }
 
@@ -467,10 +477,12 @@ fun IslamicListItem(
         )
     Surface(
         modifier = rowModifier,
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        shape = MaterialTheme.shapes.large,
+        color = liquidGlassSurfaceFill(),
+        contentColor = glassContent(),
+        border = BorderStroke(1.dp, if (onClick != null) glassControlBorder() else glassBorder()),
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp,
     ) {
         Row(
             modifier = Modifier.padding(horizontal = IslamicSpacing.Medium, vertical = IslamicSpacing.Compact),
@@ -506,7 +518,7 @@ fun IslamicListItem(
     }
 }
 
-/** Primary action with an explicit accessible minimum height and a calm tonal elevation. */
+/** Primary action with an explicit accessible minimum height and no elevation. */
 @Composable
 fun IslamicPrimaryButton(
     onClick: () -> Unit,
@@ -516,18 +528,20 @@ fun IslamicPrimaryButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier.defaultMinSize(minHeight = MuslimTouchTarget.Min),
+        modifier = modifier.defaultMinSize(minHeight = LiquidGlassTokens.TouchTarget),
         enabled = enabled,
-        shape = MaterialTheme.shapes.medium,
+        shape = RoundedCornerShape(LiquidGlassTokens.SmallRadius),
         colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
+            containerColor = glassAccent(),
+            contentColor = glassOnAccent(),
+            disabledContainerColor = glassAccent().copy(alpha = 0.40f),
+            disabledContentColor = glassOnAccent().copy(alpha = 0.55f),
         ),
         elevation = ButtonDefaults.buttonElevation(
-            defaultElevation = if (LocalLiquidGlassMode.current) 0.dp else 1.dp,
-            pressedElevation = if (LocalLiquidGlassMode.current) 0.dp else 2.dp,
-            focusedElevation = if (LocalLiquidGlassMode.current) 0.dp else 2.dp,
-            hoveredElevation = if (LocalLiquidGlassMode.current) 0.dp else 2.dp,
+            defaultElevation = 0.dp,
+            pressedElevation = 0.dp,
+            focusedElevation = 0.dp,
+            hoveredElevation = 0.dp,
             disabledElevation = 0.dp,
         ),
         content = { content() },
@@ -544,11 +558,14 @@ fun IslamicSecondaryButton(
 ) {
     OutlinedButton(
         onClick = onClick,
-        modifier = modifier.defaultMinSize(minHeight = MuslimTouchTarget.Min),
+        modifier = modifier.defaultMinSize(minHeight = LiquidGlassTokens.TouchTarget),
         enabled = enabled,
-        shape = MaterialTheme.shapes.medium,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
+        shape = RoundedCornerShape(LiquidGlassTokens.SmallRadius),
+        border = BorderStroke(1.dp, glassControlBorder()),
+        colors = ButtonDefaults.outlinedButtonColors(
+            containerColor = liquidGlassSurfaceFill(),
+            contentColor = glassContent(),
+        ),
         content = { content() },
     )
 }

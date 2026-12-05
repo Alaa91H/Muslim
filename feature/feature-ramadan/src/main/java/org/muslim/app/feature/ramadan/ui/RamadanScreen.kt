@@ -45,8 +45,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.feature.ramadan.R
 import org.muslim.app.core.ui.theme.IslamicCard
-import org.muslim.app.core.ui.theme.IslamicDecorationBand
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
 import org.muslim.app.core.ui.theme.MuslimExpandableSection
 import org.muslim.app.core.ui.theme.MuslimHero
 import org.muslim.app.core.ui.theme.MuslimScreen
@@ -92,15 +90,7 @@ fun RamadanScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = IslamicSpacing.Medium),
         ) {
-            IslamicDecorationBand(
-                tint = MaterialTheme.colorScheme.tertiary,
-                compact = true,
-            )
             RamadanHeaderCard(state)
-            IslamicDecorationDivider(
-                tint = MaterialTheme.colorScheme.tertiary,
-                modifier = Modifier.padding(horizontal = IslamicSpacing.Large, vertical = IslamicSpacing.Small),
-            )
             Spacer(Modifier.height(IslamicSpacing.XSmall))
             IftarCard(state, viewModel, use24h)
             Spacer(Modifier.height(IslamicSpacing.Compact))

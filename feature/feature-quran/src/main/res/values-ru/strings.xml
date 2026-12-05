@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">Чтобы закончить</string>
     <string name="quran_range_whole_surah">Вся сура</string>
     <string name="quran_range_whole_surah_short">Сура</string>
-    <string name="quran_reader_theme">Чтение темы</string>
     <string name="quran_recitation_notif_pause">Пауза</string>
     <string name="quran_recitation_notif_paused">Приостановлено</string>
     <string name="quran_recitation_notif_play">Играть</string>

@@ -1,110 +1,96 @@
-# Modern Islamic Minimalism
+# Islamic visual identity: one Liquid Glass, three modes
 
-**Modern Islamic Minimalism** is the app-wide visual language introduced for the Muslim Android application. It is intentionally calm, readable, and contemporary: deep green and warm ivory establish the primary atmosphere, while antique gold is reserved for meaningful accents rather than dominant decoration. The implementation refines the existing experience; it does not rebuild navigation, replace established Quran-reader workflows, or alter Quran content.
+The application has one visual identity: a quiet Liquid Glass interface whose brightness, glass tint and accent can be curated by the user. The default is the existing dark indigo field; Light and AMOLED are brightness modes of the same surface language, not alternate product themes. There is still no ornament engine, aurora, Dynamic Color, 12-palette system or reader theme.
 
-> The design system treats readability and spiritual focus as primary product requirements. Ornament supports hierarchy and orientation; it is never permitted to compete with Quran text, recitation controls, or assistive technology.
+> Readability and spiritual focus are the primary product requirements. Nothing decorative is drawn behind Quran text, recitation controls, or assistive-technology labels.
 
-## Design principles
+## Principles
 
-The visual identity uses restrained surfaces, clear type hierarchy, modest elevation, and vector-based Islamic geometry. Cards and buttons feel rounded and approachable without exaggerated shadows. Icons retain the established Material icon set so their interaction meaning remains familiar, while colour and outlines bring them into the shared identity.
-
-| Principle | Product decision | Guardrail |
+| Principle | Decision | Guardrail |
 |---|---|---|
-| Calm hierarchy | Green establishes primary actions and active states. | Do not introduce bright gold, glow, or large decorative panels. |
-| Focused Quran reading | Reader paper, night, and light modes use dedicated Material schemes. | Never place a background ornament behind the Quran body text. |
-| Subtle heritage | Geometry, stars, arabesque, and Mushaf dividers are reusable vector drawables. | Do not use Unicode ornamental glyphs as interface decoration. |
-| Stable interaction | Existing search, bookmarking, reading progress, audio, and RTL workflows remain in place. | Visual work must not modify Quran text, ayah data, or recitation logic. |
-| Accessible restraint | Colour is paired with labels, outlines, state changes, and 48dp touch targets. | Do not rely on colour alone to communicate a state. |
+| One surface language | Every screen, card, dialog, sheet, list row and state surface uses the same glass geometry, border and radii. | A screen may choose a semantic role, never its own palette. |
+| Three brightness modes | Dark `#14122F` (default), Light `#F7F4FB` with `#17142A` ink, AMOLED `#000000`. | The same 16/28/20/34% alphas apply in every mode. |
+| Curated, not arbitrary | Twenty-four glass tints (eight calm, sixteen vivid) and eight accents, each with a light and dark seed. | No free RGB picker; contrast is tested across all 576 combinations. |
+| Sacred text first | The reader page is opaque and high-contrast; no motif sits behind verses. | Never animate or decorate Quran body text. |
+| Calm interaction | Semantic content, one accent and restrained borders carry hierarchy. | No glow, gradient, shadow or elevation on components. |
+| Accessible restraint | Colour is paired with labels, icons and state changes; every target is at least 44dp. | High contrast is an accessibility layer, not a fourth theme. |
+| Stable behaviour | Search, bookmarks, progress, audio, downloads, notifications and RTL workflows are unchanged. | Visual work must not edit Quran text, ayah data or recitation logic. |
 
-## Central tokens
+## Appearance model
 
-The source of truth is `core:core-design-system`. `IslamicPalette` holds semantic raw palette values, while `MuslimLightColors`, `MuslimDarkColors`, and `MuslimSepiaColors` expose Material 3 schemes. New UI should use `MaterialTheme.colorScheme` roles rather than hard-coded colour literals.
+`core-common/design/MuslimTheme.kt` is platform-neutral and is the source of truth:
 
-| Context | Background and surface | Primary | Accent usage |
-|---|---|---|---|
-| Dark | `#0D1110`, `#121816`, `#151C19`, `#1C2923` | `#527A68` | Antique gold `#B49A62` is a tertiary detail, not a surface. |
-| Light | `#F5F1E7`, `#FAF8F1` | Muted green Material role | Antique gold is reserved for metadata, dividers, and selected details. |
-| Reader Sepia | `#E8DEC7`, `#EFE6D3` | Reader green role | Gold remains a restrained secondary accent. |
+- `MuslimThemeMode { Light, Dark, Amoled }`
+- `GlassTintOption` (eight calm: neutral, sea glass, sapphire, amethyst, rose, amber, graphite, ice; sixteen vivid: scarlet, tangerine, saffron, lemon, lime, emerald, jade, teal, cyan, azure, cobalt, indigo, violet, purple, magenta, pink)
+- `MuslimAccentOption` (mint default, turquoise, sky, indigo, violet, rose, amber, coral)
+- `MuslimThemeConfig(mode, glassTint, accent)`
+- `MuslimThemePalette` and `resolveThemePalette(config, highContrast)`
 
-`IslamicSpacing`, `IslamicRadius`, `IslamicElevation`, and `IslamicMotion` establish the shared layout language. The default card radius is 20dp, large containers are 24dp, elevation is kept low, standard motion is 150ms to 250ms, and the minimum interactive target remains 48dp. `IslamicShapes` applies the radius system to the Material theme.
+`AppPreferences` persists the three choices. A synchronous mirror supplies the launch window, activity theme and system bars before Compose attaches; every selection is saved immediately and there is no Apply button.
 
-## Ornament catalogue and opacity
+## Tokens
 
-All ornaments are Android vector XML resources in `core:core-ui`. `IslamicOrnament` maps a semantic name to its resource and `IslamicOrnamentImage` renders it consistently with a tint and explicitly supplied alpha. This provides a reusable vector equivalent of an SVG-style design asset without text symbols or font-dependent decoration.
-
-| Semantic ornament | Intended placement | Opacity range |
-|---|---|---|
-| `Geometric8` / `Geometric12` | Quiet page or card background, away from primary text. | 3–6% background |
-| `Star8` / `Star12` | Small section marker or active visual detail. | 6–10% section; up to 15% on a dark active state |
-| `Arabesque` | Narrow separator above a compact control area. | 6–10% section |
-| `MushafDivider` | Basmala and compact content transitions. | 6–10% section |
-| `SurahHeader` | Surah or Quran-list header band. | 6–10% section |
-| `Corner` | Reserved for small non-reader card accents. | 3–6% background |
-
-The token names `LightBackground`, `LightSection`, and `LightActive` identify the intended visual intensity. They are deliberately low enough to remain non-essential; assistive users must receive the same information through text, semantic labels, and control state.
-
-## Adaptive decoration engine
-
-The app-wide decoration layer is driven by persisted appearance settings rather than screen-local artwork. Users can select Geometry, Arabesque, Stars, Andalusian, Mashrabiya, Ottoman, Mushaf, Royal, or Minimal and independently choose Off, Subtle, Balanced, or Rich intensity. `LocalIslamicDecoration` distributes the choice through Compose so feature screens do not need their own preference flows.
-
-Shared roles keep the system consistent: `IslamicDecorationBand` for major headers, `IslamicDecorationDivider` for section transitions, `IslamicDecorationCorners` for hero cards, `IslamicDecorationMedallion` for circular worship controls, and dedicated `IslamicReading*` primitives for Mushaf surfaces. Feature screens should use these roles instead of selecting vector assets directly.
-
-The rollout covers prayer home, Quran reading and downloads, Adhkar, Hadith, Qibla, Tasbih, Ramadan and habit tracking, Zakat, Islamic finance, learning, reference, family life, Hajj tools, and traveller tools. Long scrolling lists deliberately keep ornamentation at header/section level rather than repeating vectors per row.
-
-## Quran-reader quietness
-
-The Quran reader preserves its existing light, Sepia, and night modes, Arabic-reading controls, per-ayah bookmarking, last-read progress, download status, and recitation playback. Sepia now resolves from the shared `MuslimSepiaColors` scheme, while the night reader retains a calm deep-green palette. Quran text continues to use the selected Arabic reading font and is not edited by this visual change.
-
-Surah headers and Basmala transitions use slim vector bands that sit outside the Quran body. Current-ayah and audio-follow state use a modest green playback treatment and a secondary gold marker where appropriate. The bottom recitation player uses a stable reader surface, a thin vector separator, and Material roles for contrast. No ornament is rendered as a repeating background beneath verses.
-
-## Reusable components and preview
-
-`IslamicCard`, `IslamicPrimaryButton`, and `IslamicSecondaryButton` provide safe defaults for restrained borders, Material semantic colours, and shared shape tokens. They should be preferred for new non-specialised surfaces. Existing Material components continue to inherit the global shape and palette configuration, so migrations can be incremental and avoid UX regressions.
-
-`IslamicDesignShowcase` is an internal Compose preview rather than a production destination. It renders light, dark, and Mushaf-paper examples of a Surah header, ayah marker, card, buttons, and dividers. It helps developers review token coherence without exposing a developer-only screen to end users or changing app navigation.
-
-## Accessibility and responsive behavior
-
-The system supports small phones, large phones, tablets, and landscape through responsive Compose layout primitives rather than fixed screen dimensions. Decorative images use layout-only modifiers and do not receive interaction handlers. Cards and controls retain at least the shared touch-target guidance, while text wraps and grows with user font scaling. RTL remains controlled by the existing Compose layout direction and Arabic typography paths.
-
-| Accessibility requirement | Implementation approach |
+| Token | Value |
 |---|---|
-| Contrast and high readability | Use Material `on*` roles against their paired surfaces; preserve outlines on calm cards and controls. |
-| Dynamic colour choice | The app’s Islamic identity is the new-install default; users’ existing preference persists, and wallpaper colour remains an explicit opt-in. |
-| Screen readers | Decorative imagery conveys no unique information, while controls retain descriptions and textual labels. |
-| Large text and locale direction | Avoid narrow fixed-width text containers; preserve existing Arabic font, RTL, and reading accessibility settings. |
-| Motion sensitivity | Playback feedback is a short, low-amplitude alpha transition; no looping decorative animation is introduced. |
+| Dark background | `#14122F` |
+| Light background / ink | `#F7F4FB` / `#17142A` |
+| AMOLED background | `#000000` |
+| Surface | chosen tint at 16% |
+| Decorative border | chosen tint at 28%, 1dp |
+| Ambient glow A / B | mode background blended with accent / lit seed; large radial fields |
+| Card highlight | restrained white top sheen; transparent in high contrast |
+| Interactive control border | resolved 3:1 boundary, 1dp |
+| Divider | chosen tint at 20%, 1dp |
+| Selected segment/chip | chosen tint at 34%; content picks the highest-contrast ink |
+| Large/small radius | 26dp / 22dp |
+| Touch target | 44dp |
+| Switch | 54×32dp track, 26dp thumb, 3dp inset, 22dp travel |
+| Default accent | `#28CD96` |
+| Light accents | darkened per choice so small labels clear 4.5:1 on glass |
+| Switch motion | 250ms; zero under reduce motion |
 
-## Android launcher and notification identity
+`MuslimGlassTheme` installs the resolved `ColorScheme`, `MuslimTypography`, the glass shape scale and `LocalMuslimThemePalette`. `MuslimAmbientBackground` paints the mode background plus two slow accent glows behind every screen; `LocalMuslimAmbientActive` makes the first mount the only painter, so `LiquidGlassScreen` and nested `MuslimAppScaffold` calls reuse the same field instead of stacking another one. The platform `Theme.Muslim` keeps the default dark window and `Theme.Muslim.Light` covers platform-owned windows in light mode; the cast overlay remains an opaque dark fallback because MediaRouter owns it.
 
-The system-facing application identity is intentionally split into two assets. The approved full-colour geometric Islamic mark is supplied through the `v2028` adaptive launcher and round-launcher resources. A separate `ic_muslim_status_bar_v2029` vector is used for every Android notification small icon. It is monochrome by design because the operating system applies the final status-bar tint and may render it at very small sizes.
+## Components
 
-| Surface | Asset class | Design rule |
-|---|---|---|
-| App launcher and themed launcher | Full-colour adaptive foreground, navy background, monochrome themed layer | Preserve the eight-point geometry, mihrab and crescent silhouette within adaptive-icon safe zones. |
-| Status bar | Dedicated monochrome small-icon vector | Use the exact user-approved traced silhouette shared with the themed launcher monochrome layer. The single evenOdd path preserves the square/diamond frame, architectural ribbons, mihrab, crescent, and transparent negative space while remaining readable at 24dp. |
-| Adhan, countdown and Quran playback cards | Android-owned notification and media templates | Do not provide a custom large app image merely to force branding; the current application identity may be rendered by Android itself. |
+`IslamicCard`, `IslamicSelectableCard`, `IslamicPrimaryButton`, `IslamicSecondaryButton`, `IslamicListItem`, `MuslimHero`, `MuslimSection`, `MuslimGroup`, `MuslimSettingsItem`, `MuslimSplitButton`, `MuslimSegmentedControl`, `MuslimSearchBar`, `MuslimFilterBar`, `MuslimBottomSheet`, `MuslimActionSheet`, `MuslimOverflowMenu`, `MuslimStatusChip`, `MuslimInlineMessage` and the loading/empty/error/offline/permission states resolve to the same semantic glass roles. State surfaces use glass fill, an accent border and a text/icon label; they do not invent a second container palette. The More title is a `MuslimGlassTopBar`: the same glass card with a 64dp content height, 26dp corner, 28% hairline and status-bar inset. Translucent cards add `glassCardSheenBrush()` as a top-edge highlight; selected and high-contrast surfaces stay flat.
 
-The repair uses fresh resource names and fresh current notification IDs, then cancels cards known to be retained from earlier versions. This is a migration mechanism rather than a new visual style. The exact migration IDs, test coverage, user upgrade note, and platform limits are recorded in [`qa/notification_identity_repair.md`](qa/notification_identity_repair.md).
+The switch respects the active layout direction. The segmented control gives equal-width options, a 34% selected fill and grows with large text. Focus is shown with a 2dp high-contrast ring. The appearance screen renders each glass swatch as composited glass on the current mode background and adds an explicit dot of the raw curated seed (not an accent-blended border) so the chosen tint is still identifiable. The primary navigation is one 26dp glass card at the bottom (and the same card vertically on wide layouts), with 16% fill, 28% hairline, top sheen, 34% selected pill, 48dp tab targets and system insets. Compact labels are chosen per tab slot and may wrap to two lines rather than clip.
 
-## External surfaces: home widgets and Wear OS
+## Reader
 
-Home-screen widgets cannot consume Compose composition locals, so they read the persisted ornament style and intensity directly and resolve them through `WidgetOrnamentSpec`. Prayer-times and Misbaha widgets render the same vector family as the phone UI with a compact antique-gold tint. `Off` removes the accent entirely, while Subtle/Balanced/Rich scale its prominence. The app explicitly refreshes both widgets when the user changes either decoration preference.
+The Quran reader keeps its Arabic font, per-ayah bookmarking, last-read progress, download status, recitation playback and tajweed. It follows the chosen brightness mode: deep indigo, near-white with dark ink, or true black. The page is always opaque, with no ornament above or behind the text. Basmala transitions use a plain divider. Ayah markers use the selected accent; selection and playback use a line-aware background rather than another palette.
 
-The paired Wear OS companion receives ornament style and intensity as optional fields in the existing versioned Data Layer snapshot. Defaults preserve compatibility with snapshots created before the fields existed. Wear renders a tiny Canvas-based ornament band rather than shipping the phone vector catalogue to the watch, keeping the companion lightweight while still reflecting Geometry, Arabesque, Stars, Andalusian, Mashrabiya, Ottoman, Mushaf, Royal, and Minimal families.
+Tafsir is one attributed source, not a catalogue: At-Tafsir Al-Muyassar in Arabic by default, or its Uzbek edition only for an Uzbek interface. One `QuranTafsirSheet` owns the source attribution, a single download action with 0/114 progress, retry, and one visibility switch. The Arabic edition is installed only after the live QuranEnc edition card confirms the publisher and version; the pack records `source_verified`, which is provenance, not a claim of named human review. There is no language picker, source index, installed-pack list or JSON import in the reader.
 
-## RTL, dark mode, and performance guardrails
+## Settings and accessibility
 
-All placement uses logical `Start`/`End` alignment instead of left/right positioning so ornament anchors mirror with RTL layouts. Decoration opacity is reduced or held equal in dark mode, and every optional decorative primitive returns without drawing when intensity is Off. The engine uses vectors only; no bitmap backgrounds, blur, shader, or looping decorative animation is required.
+`settings/appearance` is reached from a Settings card and Settings search. It offers the three modes, eight calm glass tints, sixteen vivid glass tints, eight accents, a live preview with an explicit colour sample, immediate saving, and reset to Dark + Neutral + Mint. The only cross-cutting accessibility controls remain:
 
-High-frequency surfaces receive at most one lightweight motif behind their active control (for example the Qibla compass or Tasbih counter). Lazy lists, paging lists, trackers, and history rows do not instantiate ornament vectors per item. This keeps decoration visually present while preserving scroll and sensor responsiveness.
+- **High contrast**: switches surfaces to stable opaque fallbacks while preserving the chosen mode, tint and accent.
+- **Reading mode**: keeps the larger Arabic reading treatment on the same glass components.
+- **Reduce motion**: removes non-essential transitions, including the switch animation and the 28-second ambient drift.
+
+## Widgets and Wear
+
+Widgets resolve the same `AppPreferences.themeConfig` and high-contrast flag at render time, so they follow mode, glass and accent instead of fixed constants. A preference collector refreshes both widgets after an appearance change.
+
+The Wear snapshot remains versioned and privacy-minimal. Optional mode/tint/accent/high-contrast fields were added; older payloads decode them as defaults, and unknown/retired keys remain ignored. The watch does not compute prayer times or store location. Its glass panels use the resolved palette.
+
+## Native surfaces
+
+The Adhan alarm reads the mirrored palette for its background, text and button, with on-accent text selected for contrast. The countdown notification uses the dynamic accent; in Light it uses the system-styled card rather than the opaque dark custom five-prayer strip, preserving readability. MediaRouter windows remain an opaque default fallback because the platform owns their rendering.
+
+## Launcher and notifications
+
+The existing approved full-colour geometric mark remains the launcher identity, and the monochrome status-bar vector remains the notification small icon. This identity is a brand mark, not an in-app ornamental layer; it does not reintroduce the retired decoration system.
 
 ## Verification
-
-Run the static verifier after making design-system changes:
 
 ```bash
 python3 scripts/verify_islamic_visual_identity.py
 ```
 
-The verifier confirms the required palette values, shape and motion tokens, central Sepia scheme, vector assets, reader integrations, preview, documentation, and the absence of the former Unicode ornament constant or bright-gold `#FFD700` equivalent in the primary visual sources. It complements Kotlin compilation, Detekt, Android lint, unit tests, and the repository CI workflow; it is not a substitute for screenshot or device-based visual review.
+The verifier checks the three-mode model, curated choices, presence of the single resolver/theme helpers, the appearance route and strings, the retired-system absence, semantic colour allowlist and external-surface palette usage. It is a static guard, not a screenshot review.
+
+No device or emulator is attached. TalkBack, real rendered contrast, performance on API 26/36, and screenshot approval have not been performed; do not describe them as completed.

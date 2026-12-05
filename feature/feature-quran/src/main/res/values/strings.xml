@@ -5,6 +5,7 @@
     <string name="quran_surah_meccan">مكية</string>
     <string name="quran_surah_medinan">مدنية</string>
     <string name="quran_back">رجوع</string>
+    <string name="quran_page_progress" tools:ignore="MissingTranslation">صفحة %1$d من %2$d</string>
     <string name="quran_page_header">صفحة %1$s · الجزء %2$s</string>
     <string name="quran_font_smaller">تصغير الخط</string>
     <string name="quran_font_larger">تكبير الخط</string>
@@ -35,7 +36,6 @@
     <string name="quran_resume">متابعة القراءة — سورة %1$s، آية %2$s</string>
 
     <!-- Reader comfort & khatma -->
-    <string name="quran_reader_theme">نمط القراءة</string>
     <string name="quran_khatma_progress">تقدّم الختمة</string>
     <string name="quran_khatma_percent">%1$d٪</string>
     <string name="quran_khatma_detail">قرأت حتى الآية %1$s من %2$s</string>
@@ -45,8 +45,12 @@
     <!-- Recitation -->
     <string name="quran_reciter">القارئ</string>
     <string name="quran_reciter_picker_title">اختيار القارئ</string>
+    <string name="quran_reciter_selected" tools:ignore="MissingTranslation">مختار</string>
     <string name="quran_reciter_search_hint">ابحث باسم القارئ أو النمط أو الجودة…</string>
     <string name="quran_reciter_no_results">لا يوجد قارئ يطابق البحث</string>
+    <string name="quran_reciter_search_clear" tools:ignore="MissingTranslation">مسح بحث القراء</string>
+    <string name="quran_reciter_preview" tools:ignore="MissingTranslation">معاينة القارئ %1$s</string>
+    <string name="quran_change_reciter" tools:ignore="MissingTranslation">تغيير القارئ</string>
     <string name="quran_play_ayah">تشغيل الآية</string>
     <string name="quran_play_from_selected_ayah">تشغيل من الآية المختارة (%1$d) حتى نهاية السورة</string>
     <string name="quran_repeat">تكرار</string>
@@ -111,17 +115,37 @@
     <!-- Meanings/tafsir controls -->
     <string name="quran_supplement_controls">المعاني والتفسير</string>
     <string name="quran_supplement_show">إظهار المعاني والتفسير</string>
+    <string name="quran_supplement_installed_count" tools:ignore="MissingTranslation">%1$d مصدر مثبت</string>
+    <string name="quran_supplement_manage_action" tools:ignore="MissingTranslation">إدارة المصادر واللغة</string>
+    <string name="quran_supplement_download_source" tools:ignore="MissingTranslation">تنزيل التفسير</string>
+    <string name="quran_supplement_enable_after_download" tools:ignore="MissingTranslation">سيُفعّل تلقائيًا بعد تنزيل مصدر موثّق</string>
     <string name="quran_tajweed_show">إظهار ألوان التجويد</string>
     <string name="quran_tajweed_show_desc">تلوين أحكام حفص في النص القرآني</string>
     <string name="quran_tafsir_sources_title">مصدر التفسير</string>
     <string name="quran_tafsir_sources_empty">نزّل تفسيرًا ثم اختره لعرضه مع المعاني.</string>
     <string name="quran_tafsir_muyassar">التفسير الميسر</string>
     <string name="quran_tafsir_download">تنزيل</string>
+    <string name="quran_tafsir_download_title" tools:ignore="MissingTranslation">تنزيل التفسير</string>
+    <string name="quran_tafsir_download_description" tools:ignore="MissingTranslation">افتح فهرس المصادر الموثّقة لاختيار نسخة وتنزيلها</string>
+    <string name="quran_tafsir_download_section_hint" tools:ignore="MissingTranslation">النسخ الموثّقة المتاحة للتنزيل، وقد تكون بلغة مختلفة عن لغة التطبيق.</string>
     <string name="quran_tafsir_downloading">جارٍ التنزيل…</string>
     <string name="quran_tafsir_download_progress">%1$d / %2$d</string>
     <string name="quran_tafsir_installed">مُثبّت</string>
     <string name="quran_tafsir_download_failed">تعذر تنزيل التفسير: %1$s</string>
     <string name="quran_tafsir_attribution">QuranEnc.com · At-Tafsir Al-Muyassar · https://quranenc.com/en/browse/arabic_moyassar</string>
+    <string name="quran_tafsir_sheet_description" tools:ignore="MissingTranslation">تفسير واحد موثّق من QuranEnc، يُعرض بلغته الأصلية.</string>
+    <string name="quran_tafsir_source_verified" tools:ignore="MissingTranslation">تحقق مصدر</string>
+    <string name="quran_tafsir_source_language" tools:ignore="MissingTranslation">اللغة: %1$s</string>
+    <string name="quran_tafsir_retry" tools:ignore="MissingTranslation">إعادة المحاولة</string>
+    <string name="quran_tafsir_reveal" tools:ignore="MissingTranslation">إظهار التفسير</string>
+    <string name="quran_tafsir_single_source_note" tools:ignore="MissingTranslation">مصدر واحد فقط، بلا اختيار لغة أو مصدر أو استيراد ملف.</string>
+    <string name="quran_tafsir_not_installed_action" tools:ignore="MissingTranslation">غير مثبت — اضغط للتنزيل</string>
+    <string name="quran_tafsir_shown_with_ayah" tools:ignore="MissingTranslation">ظاهر مع الآية</string>
+    <string name="quran_tafsir_hidden" tools:ignore="MissingTranslation">مخفي</string>
+    <string name="quran_tafsir_switch_after_install" tools:ignore="MissingTranslation">يظهر مفتاح الإظهار بعد اكتمال التثبيت.</string>
+    <string name="quran_reader_settings_reading" tools:ignore="MissingTranslation">القراءة</string>
+    <string name="quran_reader_settings_content" tools:ignore="MissingTranslation">المحتوى</string>
+    <string name="quran_tafsir_ayah_unavailable" tools:ignore="MissingTranslation">لا يتوفر تفسير لهذه الآية.</string>
     <string name="quran_supplement_language">لغة المعاني</string>
     <string name="quran_supplement_language_auto">لغة التطبيق (%1$s)</string>
     <string name="quran_text_catalog_refresh">تحديث فهرس المصادر</string>

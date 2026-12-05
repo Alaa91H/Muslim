@@ -13,7 +13,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.core.designsystem.IslamicSpacing
-import org.muslim.app.core.ui.theme.IslamicDecorationBand
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimSectionHeader
 import org.muslim.app.core.ui.theme.MuslimSettingsItem
@@ -52,10 +51,6 @@ fun AdhkarCustomizeScreen(
             ),
         ) {
             item(key = "adhkar-customize-decoration") {
-                IslamicDecorationBand(
-                    compact = true,
-                    modifier = Modifier.padding(vertical = IslamicSpacing.Small),
-                )
             }
 
             DhikrCategory.entries.forEach { category ->

@@ -1,19 +1,14 @@
 <resources>
-    <!-- Existing prayer accent retained for in-app prayer surfaces. -->
-    <color name="adhan_accent">#1B5E20</color>
+    <!-- Fixed Liquid Glass notification palette; no light/dark variant. -->
+    <color name="adhan_accent">#28CD96</color>
+    <color name="notification_primary">#28CD96</color>
 
-    <!--
-      Notification tokens mirror core-design-system/IslamicPalette.Light.
-      Night-mode counterparts live in values-night/colors.xml.
-    -->
-    <color name="notification_surface">#FAF8F1</color>
-    <color name="notification_surface_elevated">#F2EEE3</color>
-    <color name="notification_primary">#3F6655</color>
-    <color name="notification_primary_container">#DCE8DF</color>
-    <color name="notification_text_primary">#252923</color>
-    <color name="notification_text_secondary">#62685F</color>
-    <color name="notification_text_muted">#858980</color>
-    <color name="notification_border">#D5D0C4</color>
-    <color name="notification_gold">#927744</color>
-    <color name="notification_error">#BA1A1A</color>
+    <color name="notification_surface">#14122F</color>
+    <color name="notification_surface_elevated">#28245A</color>
+    <color name="notification_primary_container">#28245A</color>
+    <color name="notification_text_primary">#F5F7FF</color>
+    <color name="notification_text_secondary">#D5D9EE</color>
+    <color name="notification_text_muted">#A9AEC9</color>
+    <color name="notification_border">#47FFFFFF</color>
+    <color name="notification_error">#FFB4AB</color>
 </resources>

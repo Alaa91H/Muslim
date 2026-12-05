@@ -21,7 +21,6 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -49,9 +48,9 @@ import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.feature.quran.R
+import org.muslim.app.core.ui.theme.GlassAlertDialog
 import org.muslim.app.core.ui.theme.IslamicCard
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
-import org.muslim.app.core.ui.theme.IslamicReadingHeaderDecoration
+import org.muslim.app.core.ui.theme.LocalMuslimMotionPreferences
 import org.muslim.app.core.ui.theme.MuslimEmptyState
 import org.muslim.app.core.ui.theme.MuslimAdaptiveScreen
 import org.muslim.app.core.ui.theme.MuslimExpandableSection
@@ -98,6 +97,7 @@ fun QuranDownloadsScreen(
 
     // One page per reciter: swipe between reciters or tap a tab. The active
     // page becomes the selected (persisted) download target.
+    val reduceMotion = LocalMuslimMotionPreferences.current.reduceMotion
     val pagerState = rememberPagerState(pageCount = { reciters.size })
     val coroutineScope = rememberCoroutineScope()
     LaunchedEffect(selectedReciterId) {
@@ -120,10 +120,6 @@ fun QuranDownloadsScreen(
         },
     ) { _ ->
         Column(modifier = Modifier.fillMaxSize()) {
-            IslamicReadingHeaderDecoration(
-                tint = MaterialTheme.colorScheme.tertiary,
-                modifier = Modifier.padding(horizontal = IslamicSpacing.Medium, vertical = IslamicSpacing.XSmall),
-            )
             // Everything downloaded across all reciters, at a glance.
             TotalSummaryCard(summary = totalSummary)
 
@@ -150,7 +146,11 @@ fun QuranDownloadsScreen(
                 reciters.forEachIndexed { index, option ->
                     Tab(
                         selected = pagerState.currentPage == index,
-                        onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
+                        onClick = {
+                            coroutineScope.launch {
+                                if (reduceMotion) pagerState.scrollToPage(index) else pagerState.animateScrollToPage(index)
+                            }
+                        },
                         text = {
                             Text(
                                 text = option.name,
@@ -161,10 +161,6 @@ fun QuranDownloadsScreen(
                     )
                 }
             }
-            IslamicDecorationDivider(
-                tint = MaterialTheme.colorScheme.tertiary,
-                modifier = Modifier.padding(horizontal = IslamicSpacing.Large),
-            )
 
             HorizontalPager(
                 state = pagerState,
@@ -279,8 +275,8 @@ fun QuranDownloadsScreen(
     }
 
     confirmDeleteSurah?.let { surahNumber ->
-        AlertDialog(
-            onDismissRequest = { confirmDeleteSurah = null },
+        GlassAlertDialog(
+                    onDismissRequest = { confirmDeleteSurah = null },
             title = { Text(stringResource(R.string.quran_download_delete_confirm)) },
             text = { Text(stringResource(R.string.quran_download_delete_confirm_message)) },
             confirmButton = {
@@ -299,8 +295,8 @@ fun QuranDownloadsScreen(
         )
     }
     if (confirmDeleteReciter) {
-        AlertDialog(
-            onDismissRequest = { confirmDeleteReciter = false },
+        GlassAlertDialog(
+                    onDismissRequest = { confirmDeleteReciter = false },
             title = { Text(stringResource(R.string.quran_download_delete_confirm)) },
             text = { Text(stringResource(R.string.quran_download_delete_confirm_message)) },
             confirmButton = {
@@ -415,7 +411,11 @@ private fun OverallCoverageRow(
 @Composable
 private fun SurahCoverageList(coverages: List<SurahCoverage>) {
     LazyColumn(modifier = Modifier.heightIn(max = 180.dp)) {
-        items(coverages.size) { index ->
+        items(
+            count = coverages.size,
+            key = { index -> coverages[index].surahNumber },
+            contentType = { "surah_coverage" },
+        ) { index ->
             SurahCoverageRow(coverages[index])
         }
     }

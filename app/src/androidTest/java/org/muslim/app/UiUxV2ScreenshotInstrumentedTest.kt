@@ -28,7 +28,6 @@ import kotlinx.coroutines.flow.first
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.muslim.app.core.datastore.AppPreferencesRepository
-import org.muslim.app.core.datastore.AppThemeMode
 import org.muslim.app.core.datastore.prayer.PrayerSettings
 import org.muslim.app.core.datastore.prayer.PrayerSettingsRepository
 import org.muslim.app.core.datastore.prayer.SelectedLocation
@@ -40,38 +39,27 @@ private const val SCREENSHOT_HOST_FINAL_CAPTURE_GRACE_MS = 5_000L
 @RunWith(AndroidJUnit4::class)
 class UiUxV2ScreenshotInstrumentedTest {
     @Test
-    fun capturesPrayerHomeArabicLightScreenshot() {
-        capturePrayerHomeScreenshot(languageCode = "ar", themeMode = AppThemeMode.Light)
+    fun capturesPrayerHomeArabicScreenshot() {
+        capturePrayerHomeScreenshot(languageCode = "ar")
     }
 
     @Test
-    fun capturesPrayerHomeEnglishDarkScreenshot() {
-        capturePrayerHomeScreenshot(languageCode = "en", themeMode = AppThemeMode.Dark)
-    }
-
-    @Test
-    fun capturesPrayerHomeArabicDarkScreenshot() {
-        capturePrayerHomeScreenshot(languageCode = "ar", themeMode = AppThemeMode.Dark)
-    }
-
-    @Test
-    fun capturesPrayerHomeEnglishLightScreenshot() {
-        capturePrayerHomeScreenshot(languageCode = "en", themeMode = AppThemeMode.Light)
+    fun capturesPrayerHomeEnglishScreenshot() {
+        capturePrayerHomeScreenshot(languageCode = "en")
     }
 
     @Test
     fun capturesPrayerHomeArabicLargeFontScreenshot() {
-        capturePrayerHomeScreenshot(languageCode = "ar", themeMode = AppThemeMode.Light, fontScale = 2f)
+        capturePrayerHomeScreenshot(languageCode = "ar", fontScale = 2f)
     }
 
     @Test
     fun capturesPrayerHomeEnglishLargeFontScreenshot() {
-        capturePrayerHomeScreenshot(languageCode = "en", themeMode = AppThemeMode.Light, fontScale = 2f)
+        capturePrayerHomeScreenshot(languageCode = "en", fontScale = 2f)
     }
 
     internal fun capturePrayerHomeScreenshot(
         languageCode: String,
-        themeMode: AppThemeMode,
         fontScale: Float = 1f,
         route: String = "home",
         screenName: String = "prayer-home",
@@ -108,8 +96,6 @@ class UiUxV2ScreenshotInstrumentedTest {
             // Screen QA starts after onboarding; system permission dialogs can
             // otherwise dim or replace the screen while still producing a PNG.
             preferencesRepository.markInitialPermissionSetupHandled()
-            preferencesRepository.setDynamicColor(false)
-            preferencesRepository.setThemeMode(themeMode)
             preferencesRepository.setLanguage(languageCode)
             prayerRepository.save(
                 PrayerSettings(
@@ -208,12 +194,11 @@ class UiUxV2ScreenshotInstrumentedTest {
                         "${activity.resources.configuration}; $expandedDisplayDiagnostics"
                 }
                 val bars = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
-                val lightTheme = themeMode == AppThemeMode.Light
-                check(bars.isAppearanceLightStatusBars == lightTheme) {
-                    "Status bar icon contrast does not match the app theme"
+                check(!bars.isAppearanceLightStatusBars) {
+                    "Status bar icon contrast does not match the default dark Liquid Glass reference mode"
                 }
-                check(bars.isAppearanceLightNavigationBars == lightTheme) {
-                    "Navigation bar icon contrast does not match the app theme"
+                check(!bars.isAppearanceLightNavigationBars) {
+                    "Navigation bar icon contrast does not match the default dark Liquid Glass reference mode"
                 }
             }
             val bitmap = instrumentation.uiAutomation.takeScreenshot()
@@ -234,7 +219,7 @@ class UiUxV2ScreenshotInstrumentedTest {
             }
             val fontSuffix = when (fontScale) { 2f -> "-200"; 1.5f -> "-150"; else -> "" }
             val widthSuffix = if (expanded) "-expanded" else ""
-            val screenshotName = "$screenName-$languageCode-${themeMode.name.lowercase()}$fontSuffix$widthSuffix.png"
+            val screenshotName = "$screenName-$languageCode$fontSuffix$widthSuffix.png"
             val pendingScreenshot = File(outputDirectory, "$screenshotName.tmp")
             pendingScreenshot.outputStream().use { output ->
                 check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output)) {
@@ -263,8 +248,6 @@ class UiUxV2ScreenshotInstrumentedTest {
                     if (hadOriginalQaFontScale) putFloat("font-scale", originalQaFontScale)
                     else remove("font-scale")
                 }.commit()
-                preferencesRepository.setThemeMode(originalPreferences.themeMode)
-                preferencesRepository.setDynamicColor(originalPreferences.dynamicColor)
                 preferencesRepository.setLanguage(originalPreferences.languageCode)
                 prayerRepository.save(originalPrayerSettings)
                 instrumentation.uiAutomation.serviceInfo = instrumentation.uiAutomation.serviceInfo.apply {

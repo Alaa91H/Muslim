@@ -99,8 +99,6 @@
     <string name="settings_about">Muslimmanta</string>
     <string name="settings_about_desc">Versión, licencia chaymanta principiokuna</string>
     <string name="settings_back">Kutiy</string>
-    <string name="settings_dynamic_color">Dinámico llimp’i</string>
-    <string name="settings_dynamic_color_desc">Wallpaper coloresniyki (Material You) Android 12+ kaqpi llamk\'achiy</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Quechua</string>
     <string name="settings_language_system">Llamkana ñawpaqmanta churasqa</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Animacionkunata pisiyachiy</string>
     <string name="settings_reduce_animations_desc">Mana ancha chaniyuq kuyuyta mana llamk\'achiy chayman chayanapaq</string>
     <string name="settings_section_about">Sobre</string>
-    <string name="settings_section_appearance">Rikchay</string>
     <string name="settings_section_data">Datos &amp; privacidad nisqa</string>
     <string name="settings_section_language">Simi</string>
     <string name="settings_section_prayer">Mañakuy &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Astawan</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Quran</string>
-    <string name="settings_theme_dark">Tutayaq</string>
-    <string name="settings_theme_light">K’anchay</string>
-    <string name="settings_theme_mode">Tema</string>
-    <string name="settings_theme_system">Sistema nisqa</string>
     <string name="settings_title">Ajustes nisqa</string>
     <string name="settings_section_time_format">Tiempo formato nisqa</string>
     <string name="settings_time_12">12 pacha (AM/PM) .</string>
@@ -184,20 +177,6 @@
     <string name="update_open_releases">Navegadorpi kacharisqakuna p\'anqata kichay</string>
     <string name="settings_section_managers">Gerentes &amp; Permisokuna</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
     <string name="settings_search_clear">Chuya maskay</string>
     <string name="settings_updates_last_successful">Qhipa qhaway: %1$s</string>
 </resources>

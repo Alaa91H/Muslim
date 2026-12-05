@@ -99,8 +99,6 @@
     <string name="settings_about">Maidir Moslamach</string>
     <string name="settings_about_desc">Leagan, ceadúnas agus prionsabail</string>
     <string name="settings_back">Ar ais</string>
-    <string name="settings_dynamic_color">Dath dinimiciúil</string>
-    <string name="settings_dynamic_color_desc">Bain úsáid as dathanna do pháipéar balla (Ábhar Tú) ar Android 12+</string>
     <string name="settings_language_arabic">abair</string>
     <string name="settings_language_english">Béarla</string>
     <string name="settings_language_system">Réamhshocrú córais</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Laghdaigh beochan</string>
     <string name="settings_reduce_animations_desc">Díchumasaigh tairiscint neamhriachtanach le haghaidh inrochtaineachta</string>
     <string name="settings_section_about">Maidir</string>
-    <string name="settings_section_appearance">Dealramh</string>
     <string name="settings_section_data">Sonraí &amp; príobháideacht</string>
     <string name="settings_section_language">Teanga</string>
     <string name="settings_section_prayer">Paidir &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Tuilleadh</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Quran</string>
-    <string name="settings_theme_dark">Dorcha</string>
-    <string name="settings_theme_light">Solas</string>
-    <string name="settings_theme_mode">Téama</string>
-    <string name="settings_theme_system">Córas</string>
     <string name="settings_title">Socruithe</string>
     <string name="settings_section_time_format">Formáid ama</string>
     <string name="settings_time_12">12 uair an chloig (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Oscail an leathanach eisiúintí sa bhrabhsálaí</string>
     <string name="settings_section_managers">Bainisteoirí &amp; Ceadanna</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">as</string>
     <string name="settings_search_clear">Glan cuardach</string>
     <string name="settings_updates_last_successful">Seiceáil dheireanach: %1$s</string>
 </resources>

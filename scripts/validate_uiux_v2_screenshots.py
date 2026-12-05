@@ -11,10 +11,13 @@ SCREENS = ("prayer-home", "prayer-monthly", "quran-home", "quran-reader", "qibla
 
 
 def expected_names() -> set[str]:
+    # CI captures the default Dark reference. Light/AMOLED are covered by the
+    # palette contrast tests and the Appearance screen, not by duplicating the
+    # full 96-image matrix per brightness mode.
     return {
-        f"{screen}-{locale}-{theme}{font}{width}.png"
-        for screen, locale, theme, font, width in itertools.product(
-            SCREENS, ("ar", "en"), ("light", "dark"), ("", "-150", "-200"), ("", "-expanded")
+        f"{screen}-{locale}{font}{width}.png"
+        for screen, locale, font, width in itertools.product(
+            SCREENS, ("ar", "en"), ("", "-150", "-200"), ("", "-expanded")
         )
     }
 
@@ -25,7 +28,7 @@ def main() -> None:
     args = parser.parse_args()
     missing = expected_names() - {path.name for path in args.directory.glob("*.png")}
     if missing:
-        raise SystemExit(f"Missing {len(missing)} of 192 required captures: {', '.join(sorted(missing))}")
+        raise SystemExit(f"Missing {len(missing)} of 96 required captures: {', '.join(sorted(missing))}")
     for name in sorted(expected_names()):
         data = (args.directory / name).read_bytes()
         if len(data) <= 100 or data[:8] != bytes.fromhex("89504e470d0a1a0a"):
@@ -36,7 +39,7 @@ def main() -> None:
         # expanded logical layout into a 640px physical framebuffer.
         if width <= 0 or height <= 0:
             raise SystemExit(f"Invalid capture dimensions {width}x{height}: {name}")
-    print("Validated all 192 UI/UX V2 screen/locale/theme/font/window captures.")
+    print("Validated all 96 UI/UX V2 screen/locale/font/window captures in the default Dark reference mode.")
 
 
 if __name__ == "__main__":

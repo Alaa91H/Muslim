@@ -99,8 +99,6 @@
     <string name="settings_about">Diwar-benn ar vuzulmaned</string>
     <string name="settings_about_desc">Stumm, aotre ha pennaennoù</string>
     <string name="settings_back">En-dro</string>
-    <string name="settings_dynamic_color">Liv dinamek</string>
-    <string name="settings_dynamic_color_desc">Implijit livioù ho paper-moger (Material You) war Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">saozneg</string>
     <string name="settings_language_system">Dre ziouer ar reizhiad</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Digreskiñ an tresadennoù-bev</string>
     <string name="settings_reduce_animations_desc">Diweredekaat al lusk nann-bouezus evit an aesaat</string>
     <string name="settings_section_about">Diwar-benn</string>
-    <string name="settings_section_appearance">Gwel</string>
     <string name="settings_section_data">Roadennoù ha prevezded</string>
     <string name="settings_section_language">Yezh</string>
     <string name="settings_section_prayer">Pedenn &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Muioc\'h</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Koran</string>
-    <string name="settings_theme_dark">Teñval</string>
-    <string name="settings_theme_light">Gouloù</string>
-    <string name="settings_theme_mode">Tem</string>
-    <string name="settings_theme_system">Reizhiad</string>
     <string name="settings_title">Arventennoù</string>
     <string name="settings_section_time_format">Furmad eur</string>
     <string name="settings_time_12">12 eurvezh (beure/noz)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Digeriñ ar bajenn embannadurioù er merdeer</string>
     <string name="settings_section_managers">Merourien &amp; Aotreoù</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Diweredekaet</string>
     <string name="settings_search_clear">Diverkañ ar c\'hlask</string>
     <string name="settings_updates_last_successful">Gwiriañ diwezhañ : %1$s</string>
 </resources>

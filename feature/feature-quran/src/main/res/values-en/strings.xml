@@ -5,6 +5,7 @@
     <string name="quran_surah_meccan">Meccan</string>
     <string name="quran_surah_medinan">Medinan</string>
     <string name="quran_back">Back</string>
+    <string name="quran_page_progress">Page %1$d of %2$d</string>
     <string name="quran_page_header">Page %1$s · Juz %2$s</string>
     <string name="quran_font_smaller">Smaller font</string>
     <string name="quran_font_larger">Larger font</string>
@@ -35,7 +36,6 @@
     <string name="quran_resume">Resume reading — Surah %1$s, ayah %2$s</string>
 
     <!-- Reader comfort & khatma -->
-    <string name="quran_reader_theme">Reading theme</string>
     <string name="quran_khatma_progress">Khatma progress</string>
     <string name="quran_khatma_percent">%1$d%%</string>
     <string name="quran_khatma_detail">Read up to verse %1$s of %2$s</string>
@@ -45,8 +45,12 @@
     <!-- Recitation -->
     <string name="quran_reciter">Reciter</string>
     <string name="quran_reciter_picker_title">Choose a reciter</string>
+    <string name="quran_reciter_selected">Selected</string>
     <string name="quran_reciter_search_hint">Search reciters by name, style, or quality…</string>
     <string name="quran_reciter_no_results">No reciters match this search</string>
+    <string name="quran_reciter_search_clear">Clear reciter search</string>
+    <string name="quran_reciter_preview">Preview reciter %1$s</string>
+    <string name="quran_change_reciter">Change reciter</string>
     <string name="quran_play_ayah">Play ayah</string>
     <string name="quran_play_from_selected_ayah">Play from selected ayah (%1$d) to the end of this surah</string>
     <string name="quran_repeat">Repeat</string>
@@ -110,17 +114,37 @@
     <!-- Meanings/tafsir controls -->
     <string name="quran_supplement_controls">Meanings &amp; Tafsir</string>
     <string name="quran_supplement_show">Show meanings &amp; tafsir</string>
+    <string name="quran_supplement_installed_count">%1$d sources installed</string>
+    <string name="quran_supplement_manage_action">Manage sources and language</string>
+    <string name="quran_supplement_download_source">Download tafsir</string>
+    <string name="quran_supplement_enable_after_download">Turns on automatically after a verified source downloads</string>
     <string name="quran_tajweed_show">Show tajweed colours</string>
     <string name="quran_tajweed_show_desc">Colour Hafs tajweed rules in the Quran text</string>
     <string name="quran_tafsir_sources_title">Tafsir source</string>
     <string name="quran_tafsir_sources_empty">Download a tafsir, then select it to show it with meanings.</string>
     <string name="quran_tafsir_muyassar">At-Tafsir Al-Muyassar</string>
     <string name="quran_tafsir_download">Download</string>
+    <string name="quran_tafsir_download_title">Download tafsir</string>
+    <string name="quran_tafsir_download_description">Open the verified sources catalogue to choose and download an edition</string>
+    <string name="quran_tafsir_download_section_hint">Verified editions available for download; they may be in a language other than the app language.</string>
     <string name="quran_tafsir_downloading">Downloading…</string>
     <string name="quran_tafsir_download_progress">%1$d / %2$d</string>
     <string name="quran_tafsir_installed">Installed</string>
     <string name="quran_tafsir_download_failed">Could not download tafsir: %1$s</string>
     <string name="quran_tafsir_attribution">QuranEnc.com · At-Tafsir Al-Muyassar · https://quranenc.com/en/browse/arabic_moyassar</string>
+    <string name="quran_tafsir_sheet_description">One verified source from QuranEnc, shown in its original language.</string>
+    <string name="quran_tafsir_source_verified">Source verified</string>
+    <string name="quran_tafsir_source_language">Language: %1$s</string>
+    <string name="quran_tafsir_retry">Retry</string>
+    <string name="quran_tafsir_reveal">Show tafsir</string>
+    <string name="quran_tafsir_single_source_note">One source only: no language or source picker, and no file import.</string>
+    <string name="quran_tafsir_not_installed_action">Not installed — tap to download</string>
+    <string name="quran_tafsir_shown_with_ayah">Shown with the ayah</string>
+    <string name="quran_tafsir_hidden">Hidden</string>
+    <string name="quran_tafsir_switch_after_install">The show switch appears after installation completes.</string>
+    <string name="quran_reader_settings_reading">Reading</string>
+    <string name="quran_reader_settings_content">Content</string>
+    <string name="quran_tafsir_ayah_unavailable">No tafsir is available for this ayah.</string>
     <string name="quran_supplement_language">Translation language</string>
     <string name="quran_supplement_language_auto">App language (%1$s)</string>
 

@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">མཇུག་བསྡུ་ནི་ལུ།</string>
     <string name="quran_range_whole_surah">སུ་རཱ་ཧྲིལ་པོ།</string>
     <string name="quran_range_whole_surah_short">སུ་ར།</string>
-    <string name="quran_reader_theme">བརྗོད་དོན་ལྷག་ནི།</string>
     <string name="quran_recitation_notif_pause">བར་མཚམས་འཇོག་པ།</string>
     <string name="quran_recitation_notif_paused">བར་མཚམས་བཞག་ཡོདཔ།</string>
     <string name="quran_recitation_notif_play">རྩེད།</string>

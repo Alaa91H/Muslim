@@ -99,8 +99,6 @@
     <string name="settings_about">Na ndo ti Musulman .</string>
     <string name="settings_about_desc">Version, licence na akpengba-ndia .</string>
     <string name="settings_back">Back .</string>
-    <string name="settings_dynamic_color">Couleur ti dynamique</string>
-    <string name="settings_dynamic_color_desc">Lo yeke na couleur ti fond d’écran (Matériel ti mo) na ndö ti Android 12+ .</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Anglais</string>
     <string name="settings_language_system">Système ti defaut</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Sara si a-animation adë .</string>
     <string name="settings_reduce_animations_desc">Desactivé mouvement so ayeke kota ye pëpe ti tene zo alingbi ti wara ni .</string>
     <string name="settings_section_about">Na ndo ti .</string>
-    <string name="settings_section_appearance">Lege ti bango ndo</string>
     <string name="settings_section_data">Asango &amp; tënë ti zo wani</string>
     <string name="settings_section_language">yanga ti kodoro</string>
     <string name="settings_section_prayer">Sambela na Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Azo mingi</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Coran</string>
-    <string name="settings_theme_dark">Bingo</string>
-    <string name="settings_theme_light">Lumière</string>
-    <string name="settings_theme_mode">Tënë ti li ti tënë</string>
-    <string name="settings_theme_system">Système</string>
     <string name="settings_title">Paramètres</string>
     <string name="settings_section_time_format">Format ti ngoi</string>
     <string name="settings_time_12">ngbonga 12 (AM/PM)</string>
@@ -184,20 +177,6 @@
     <string name="update_open_releases">Zia lembeti ti sigingo na ni na yâ ti navigateur ni .</string>
     <string name="settings_section_managers">Azo so ayeke bâ lege ti kua ni nga na apermission</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
     <string name="settings_search_clear">Zia gingo ye</string>
     <string name="settings_updates_last_successful">Lani vérification: %1$s.</string>
 </resources>

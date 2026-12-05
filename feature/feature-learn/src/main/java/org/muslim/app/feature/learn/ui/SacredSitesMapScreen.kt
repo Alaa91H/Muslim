@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -31,7 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.muslim.app.core.ui.theme.IslamicDecorationBand
+import org.muslim.app.core.ui.theme.IslamicCard
 import org.muslim.app.core.ui.theme.MuslimAppScaffold
 import org.muslim.app.feature.learn.R
 import org.muslim.app.feature.learn.domain.HajjLocationGuide
@@ -85,10 +84,6 @@ private fun SacredSitesContent(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item(key = "sacred-sites-decoration") {
-            IslamicDecorationBand(
-                tint = MaterialTheme.colorScheme.tertiary,
-                compact = true,
-            )
         }
         item {
             Text(
@@ -100,10 +95,11 @@ private fun SacredSitesContent(
         }
         items(sites, key = { it.site.name }) { location ->
             val info = HajjLocationGuide.guidanceFor(location.site)
-            Card(
+            IslamicCard(
                 modifier = Modifier.fillMaxWidth().clickable {
                     onSelect(if (selected == location.site) null else location.site)
                 },
+                contentPadding = PaddingValues(0.dp),
             ) {
                 Column(Modifier.padding(16.dp)) {
                     androidx.compose.foundation.layout.Row(

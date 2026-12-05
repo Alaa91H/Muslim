@@ -1,3 +1,5 @@
+> **Historical / superseded.** The app now ships one Liquid Glass language with three brightness modes (Dark, Light, AMOLED) and curated glass/accent palettes. Any obsolete theme, ornament, aurora or reader-theme behaviour described below is retired. See [liquid_glass_rollout.md](liquid_glass_rollout.md) and [glass-migration.md](../glass-migration.md).
+
 # Muslim UI/UX 2.0 — execution plan
 
 Status: integration review in progress
@@ -196,12 +198,12 @@ All must preserve existing capability and use the shared patterns.
   baselines exist yet. UX28 remains open until the full matrix is captured,
   visually reviewed, and intentional differences are accepted.
 - Do not call UX28 complete until screenshots are captured on a fixed emulator
-  image for Arabic RTL and English LTR, light and dark themes, normal and large
-  fonts, and compact and expanded widths; intentional changes need reviewed
-  baseline updates.
-- The configured CI capture covers Prayer Home in Arabic and English with light and dark themes
-  on emulator APIs 26 and 36; all other screen/variant pairs and visual
-  comparison remain open. The four language/theme combinations passed both emulator APIs in run
+  image for Arabic RTL and English LTR in the default dark Liquid Glass mode,
+  normal and large fonts, and compact and expanded widths; intentional changes
+  need reviewed baseline updates.
+- The configured CI capture covers Prayer Home in Arabic and English in the default dark
+  Liquid Glass mode on emulator APIs 26 and 36; all other appearance modes, screen/variant pairs and visual
+  comparison remain open. The two language combinations passed both emulator APIs in run
   36730684425 with onboarding disabled and an active-window/content readiness gate.
   Arabic/light and English/light at 200% font passed capture in run 36734323997;
   all twelve images were visually inspected. Localized Hijri dates and app-theme

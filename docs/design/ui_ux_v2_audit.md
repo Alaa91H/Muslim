@@ -1,3 +1,5 @@
+> **Historical / superseded.** The app now ships one Liquid Glass language with three brightness modes (Dark, Light, AMOLED) and curated glass/accent palettes. Any obsolete theme, ornament, aurora or reader-theme behaviour described below is retired. See [liquid_glass_rollout.md](liquid_glass_rollout.md) and [glass-migration.md](../glass-migration.md).
+
 # Muslim UI/UX 2.0 — UX01 full interface audit
 
 Date: 2026-09-29  
@@ -33,10 +35,10 @@ The largest visual debt is concentrated in older or feature-rich screens that st
 - `IslamicSpacing` already provides a usable central scale.
 - `IslamicIconSize`, `IslamicRadius`, `IslamicElevation`, `IslamicMotion` and `MuslimTouchTarget` already centralize important primitives.
 - `IslamicCard`, `IslamicSelectableCard`, `IslamicListItem`, `MuslimSectionHeader` and shared state surfaces already exist.
-- `MuslimAppScaffold` owns the app background/ornament layer and scaffold slots.
+- `MuslimAppScaffold` owns the app background layer and scaffold slots.
 - `MuslimContentFrame` already caps ordinary task content at 760dp.
 - Reduced-motion preferences are already bound through the app theme.
-- Light/dark/high-contrast/dynamic/AMOLED appearance paths already exist.
+- The current appearance model has three brightness modes plus a high-contrast accessibility layer; dynamic colour and alternating theme systems are retired.
 - Existing CI already prevents regressions on selected strict surfaces.
 
 ## Foundation gaps

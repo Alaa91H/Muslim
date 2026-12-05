@@ -99,8 +99,6 @@
     <string name="settings_about">Kin Muslim</string>
     <string name="settings_about_desc">Version, license im principles</string>
     <string name="settings_back">Jeblak</string>
-    <string name="settings_dynamic_color">Kōļar eo ej oktak</string>
-    <string name="settings_dynamic_color_desc">Kōjerbal color in wallpaper ko am (Material You) ilo Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Kajin Iñlij</string>
     <string name="settings_language_system">System default</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Kōmman bwe en diiklok pija ko</string>
     <string name="settings_reduce_animations_desc">Kōjepel m̧akūtkūt ko rejjab aorōk bwe en maroñ in deloñ</string>
     <string name="settings_section_about">Kin</string>
-    <string name="settings_section_appearance">Wāween an walok</string>
     <string name="settings_section_data">Data &amp; menin mour ko</string>
     <string name="settings_section_language">Kajin</string>
     <string name="settings_section_prayer">Jar im Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Elaplok</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Quran</string>
-    <string name="settings_theme_dark">Marok</string>
-    <string name="settings_theme_light">Meram</string>
-    <string name="settings_theme_mode">Unin tel</string>
-    <string name="settings_theme_system">System</string>
     <string name="settings_title">Jekjek ko</string>
     <string name="settings_section_time_format">Wāween iien</string>
     <string name="settings_time_12">12-awa (jibboñ/jota)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Kōpellok peij in kōtlok ko ilo browser eo</string>
     <string name="settings_section_managers">Ri tel ro im maroñ ko</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Jako</string>
     <string name="settings_search_clear">Kōjepel pukōt</string>
     <string name="settings_updates_last_successful">Lale eo eliktata: %1$s</string>
 </resources>

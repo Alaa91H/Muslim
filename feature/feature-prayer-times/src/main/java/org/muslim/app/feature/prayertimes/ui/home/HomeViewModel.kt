@@ -77,6 +77,11 @@ class HomeViewModel @Inject constructor(
         val nextPrayer: Prayer? = null,
         val nextPrayerAt: LocalTime? = null,
         val countdownSeconds: Long = 0,
+        /** The prayer immediately before [nextPrayer], used for the progress bar. */
+        val previousPrayer: Prayer? = null,
+        val previousPrayerAt: LocalTime? = null,
+        /** 0..1 progress from the previous prayer to the next one. */
+        val nextPrayerProgress: Float = 0f,
         /** Times of the day currently selected (today by default). */
         val times: Map<Prayer, LocalTime> = emptyMap(),
         val isValid: Boolean = false,
@@ -129,6 +134,7 @@ class HomeViewModel @Inject constructor(
             compute(settingsAndDays.first, now, date, isMonthly, completedPrayers, settingsAndDays.second)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState())
 
+    @Suppress("CyclomaticComplexMethod")
     private fun compute(
         settings: PrayerSettings,
         now: Long,
@@ -175,6 +181,25 @@ class HomeViewModel @Inject constructor(
                 ).let { findNextPrayer(it.epochMillis) }
         }
 
+        val nextDate = next?.let { Instant.ofEpochMilli(it.atEpochMillis).atZone(zone).toLocalDate() }
+        val previousPrayer = next?.prayer?.previousPrayer()
+        val previousDate = when {
+            nextDate == null -> null
+            next?.prayer == Prayer.Fajr -> nextDate.minusDays(1)
+            else -> nextDate
+        }
+        val previousResult = when {
+            previousDate == null -> null
+            previousDate == date -> result
+            else -> calculator.compute(previousDate, coordinates, profile, zone)
+        }
+        val previousTime = previousPrayer?.let { previousResult?.times?.get(it) }
+        val previousAtMillis = if (previousDate != null && previousTime != null) {
+            previousDate.atTime(previousTime).atZone(zone).toInstant().toEpochMilli()
+        } else {
+            null
+        }
+
         return UiState(
             hasLocation = true,
             locationName = location.name,
@@ -182,6 +207,11 @@ class HomeViewModel @Inject constructor(
             nextPrayer = next?.prayer,
             nextPrayerAt = next?.atEpochMillis?.let { Instant.ofEpochMilli(it).atZone(zone).toLocalTime() },
             countdownSeconds = next?.let { NextPrayer.countdownSeconds(it.atEpochMillis, now) } ?: 0,
+            previousPrayer = previousPrayer,
+            previousPrayerAt = previousTime,
+            nextPrayerProgress = next?.let {
+                prayerProgress(now, previousAtMillis, it.atEpochMillis)
+            } ?: 0f,
             times = result.times,
             isValid = result.isValid,
             selectedDate = date,
@@ -251,4 +281,20 @@ class HomeViewModel @Inject constructor(
             )
         }
     }
+}
+
+/** The prayer that immediately precedes [prayer] in the daily cycle. */
+internal fun Prayer.previousPrayer(): Prayer = when (this) {
+    Prayer.Fajr -> Prayer.Isha
+    Prayer.Sunrise -> Prayer.Fajr
+    Prayer.Dhuhr -> Prayer.Fajr
+    Prayer.Asr -> Prayer.Dhuhr
+    Prayer.Maghrib -> Prayer.Asr
+    Prayer.Isha -> Prayer.Maghrib
+}
+
+/** 0..1 progress between two prayer boundaries; safe for missing/incorrect bounds. */
+internal fun prayerProgress(now: Long, previousAt: Long?, nextAt: Long): Float {
+    if (previousAt == null || nextAt <= previousAt) return 0f
+    return ((now - previousAt).toFloat() / (nextAt - previousAt).toFloat()).coerceIn(0f, 1f)
 }

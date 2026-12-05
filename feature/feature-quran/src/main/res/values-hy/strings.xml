@@ -81,7 +81,6 @@
     <string name="quran_range_to_end_short">Ավարտելու համար</string>
     <string name="quran_range_whole_surah">Ամբողջ սուրա</string>
     <string name="quran_range_whole_surah_short">Սուրա</string>
-    <string name="quran_reader_theme">Ընթերցանության թեմա</string>
     <string name="quran_recitation_notif_pause">Դադար</string>
     <string name="quran_recitation_notif_paused">Դադարեցված է</string>
     <string name="quran_recitation_notif_play">Խաղալ</string>

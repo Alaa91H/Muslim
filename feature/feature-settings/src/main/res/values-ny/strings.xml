@@ -99,8 +99,6 @@
     <string name="settings_about">Za Muslim</string>
     <string name="settings_about_desc">Version, layisensi ndi mfundo</string>
     <string name="settings_back">Kubwerera</string>
-    <string name="settings_dynamic_color">Mtundu wamphamvu</string>
-    <string name="settings_dynamic_color_desc">Gwiritsani ntchito mitundu yanu yamapepala (Material You) pa Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Chingerezi</string>
     <string name="settings_language_system">Kusakhazikika kwadongosolo</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Chepetsani makanema ojambula</string>
     <string name="settings_reduce_animations_desc">Letsani kusuntha kosafunikira kuti muzitha kupezeka</string>
     <string name="settings_section_about">Za</string>
-    <string name="settings_section_appearance">Maonekedwe</string>
     <string name="settings_section_data">Zambiri &amp; zachinsinsi</string>
     <string name="settings_section_language">Chiyankhulo</string>
     <string name="settings_section_prayer">Pemphero &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Zambiri</string>
     <string name="settings_start_qibla">Chibela</string>
     <string name="settings_start_quran">Korani</string>
-    <string name="settings_theme_dark">Chakuda</string>
-    <string name="settings_theme_light">Kuwala</string>
-    <string name="settings_theme_mode">Mutu</string>
-    <string name="settings_theme_system">Dongosolo</string>
     <string name="settings_title">Zokonda</string>
     <string name="settings_section_time_format">Mtundu wa nthawi</string>
     <string name="settings_time_12">Maola 12 (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Tsegulani tsamba lotulutsidwa mu msakatuli</string>
     <string name="settings_section_managers">Otsogolera &amp; Zilolezo</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Kuzimitsa</string>
     <string name="settings_search_clear">Chotsani kufufuza</string>
     <string name="settings_updates_last_successful">Kuwona komaliza: %1$s</string>
 </resources>

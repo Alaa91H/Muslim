@@ -13,7 +13,6 @@ import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,10 +23,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import org.muslim.app.core.designsystem.IslamicSpacing
+import org.muslim.app.core.ui.theme.GlassExposedDropdownMenu
 import org.muslim.app.core.ui.theme.IslamicPrimaryButton
 import org.muslim.app.core.ui.theme.MuslimExpandableSection
 import org.muslim.app.core.ui.theme.MuslimSegmentedControl
-import org.muslim.app.core.ui.theme.MuslimSettingsItem
+import org.muslim.app.core.ui.theme.MuslimToggleSplitButton
 import org.muslim.app.core.ui.theme.MuslimSection
 import org.muslim.app.feature.quran.R
 import org.muslim.app.feature.quran.data.DownloadScope
@@ -206,15 +206,10 @@ private fun NightDownloadSettings(
         expanded = expanded,
         onExpandedChange = { expanded = it },
     ) {
-        MuslimSettingsItem(
+        MuslimToggleSplitButton(
             title = stringResource(R.string.quran_download_night_only),
-            onClick = { actions.onNightOnlyChanged(!state.nightOnly) },
-            trailing = {
-                Switch(
-                    checked = state.nightOnly,
-                    onCheckedChange = actions.onNightOnlyChanged,
-                )
-            },
+            checked = state.nightOnly,
+            onCheckedChange = actions.onNightOnlyChanged,
         )
 
         if (state.nightOnly) {
@@ -264,7 +259,7 @@ private fun TimeDropdown(
                 .fillMaxWidth()
                 .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
         )
-        ExposedDropdownMenu(
+        GlassExposedDropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
         ) {

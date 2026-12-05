@@ -99,8 +99,6 @@
     <string name="settings_about">ཁ་ཆེའི་སྐོར།</string>
     <string name="settings_about_desc">ཐོན་རིམ་དང་ཆོག་མཆན་དང་རྩ་དོན།</string>
     <string name="settings_back">ཕྱིར་ལོག</string>
-    <string name="settings_dynamic_color">སྒུལ་ཤུགས་ལྡན་པའི་ཚོན་མདོག</string>
-    <string name="settings_dynamic_color_desc">ཁྱེད་རང་གི་རྒྱབ་ཤའི་ཚོས་གཞི་(དངོས་པོ་ཁྱེད་རང་)ཨེན་ཀྲོཌ་12+ཐོག་བེད་སྤྱོད་བྱོས།</string>
     <string name="settings_language_arabic">العربབ།</string>
     <string name="settings_language_english">དབྱིན་ཇི།</string>
     <string name="settings_language_system">མ་ལག་སྔོན་སྒྲིག</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">འགུལ་རིས་ཉུང་དུ་གཏོང་བ།</string>
     <string name="settings_reduce_animations_desc">འགྲོ་འོང་གི་ཆེད་དུ་དགོས་གལ་མིན་པའི་འགུལ་སྐྱོད་མེད་པར་བཟོས།</string>
     <string name="settings_section_about">སྐོར།</string>
-    <string name="settings_section_appearance">སྣང་བརྙན།</string>
     <string name="settings_section_data">གཞི་གྲངས་དང་གསང་བ།</string>
     <string name="settings_section_language">སྐད་ཡིག།</string>
     <string name="settings_section_prayer">སྨོན་ལམ་དང་བཀའ་སློབ།</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">དེ་ལས་མང༌།</string>
     <string name="settings_start_qibla">ཁིབ་ལ།</string>
     <string name="settings_start_quran">ཁ་ཆེའི་ཀུ་རན།</string>
-    <string name="settings_theme_dark">མུན་ནག་པོ།</string>
-    <string name="settings_theme_light">འོད།</string>
-    <string name="settings_theme_mode">བརྗོད་གཞི།</string>
-    <string name="settings_theme_system">ལམ་ལུགས།</string>
     <string name="settings_title">སྒྲིག་སྟངས།</string>
     <string name="settings_section_time_format">དུས་ཚོད་ཀྱི་རྣམ་པ།</string>
     <string name="settings_time_12">ཆུ་ཚོད་12(སྔ་དྲོ།)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">བཤེར་ཆས་ནང་འགྲེམ་སྤེལ་ཤོག་ངོས་ཁ་ཕྱེ།</string>
     <string name="settings_section_managers">འགན་འཛིན་དང་ཆོག་མཆན།</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">ཁ་བསྡམས།</string>
     <string name="settings_search_clear">འཚོལ་བཤེར་གསལ་བ།</string>
     <string name="settings_updates_last_successful">མཐའ་མའི་ཞིབ་བཤེར། %1$s.</string>
 </resources>

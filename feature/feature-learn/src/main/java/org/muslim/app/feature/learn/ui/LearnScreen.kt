@@ -60,7 +60,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.muslim.app.core.ui.theme.IslamicCard
-import org.muslim.app.core.ui.theme.IslamicDecorationBand
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimSectionHeader
@@ -430,10 +431,6 @@ private fun TopicList(
         verticalArrangement = Arrangement.spacedBy(IslamicSpacing.Small),
     ) {
         item(key = "islamic-decoration") {
-            IslamicDecorationBand(
-                tint = MaterialTheme.colorScheme.tertiary,
-                compact = true,
-            )
         }
         item(key = "learning-hub-controls") {
             LearningHubControls(
@@ -508,7 +505,7 @@ private fun LazyListScope.specialDestinationItem(
     item(key = key) {
         IslamicCard(
             modifier = Modifier.fillMaxWidth().clickable { onOpenSpecial(destination) },
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            containerColor = glassSelectedSurface(),
         ) {
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 SpecialDestinationIcon(icon)
@@ -522,7 +519,7 @@ private fun LazyListScope.specialDestinationItem(
                     Text(
                         text = stringResource(subtitleRes),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.82f),
+                        color = glassSelectedContent().copy(alpha = 0.82f),
                     )
                 }
             }
@@ -532,11 +529,11 @@ private fun LazyListScope.specialDestinationItem(
 
 @Composable
 private fun SpecialDestinationIcon(icon: ImageVector) {
-    Surface(shape = CircleShape, color = MaterialTheme.colorScheme.tertiaryContainer) {
+    Surface(shape = CircleShape, color = glassSelectedSurface()) {
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.onTertiaryContainer,
+            tint = glassSelectedContent(),
             modifier = Modifier.padding(8.dp).size(20.dp),
         )
     }
@@ -625,17 +622,17 @@ private fun TopicListItem(
 ) {
     IslamicCard(
         modifier = Modifier.fillMaxWidth().clickable { onOpen(topic) },
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = org.muslim.app.core.ui.theme.liquidGlassSurfaceFill(),
     ) {
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Surface(
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.secondaryContainer,
+                color = glassSelectedSurface(),
             ) {
                 Icon(
                     imageVector = topicIcons[topic.id] ?: Icons.AutoMirrored.Filled.MenuBook,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                    tint = glassSelectedContent(),
                     modifier = Modifier.padding(8.dp).size(20.dp),
                 )
             }

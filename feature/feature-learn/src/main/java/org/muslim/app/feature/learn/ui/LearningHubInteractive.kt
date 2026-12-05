@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -22,6 +21,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.muslim.app.core.designsystem.IslamicSpacing
 import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.IslamicPrimaryButton
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
 import org.muslim.app.core.ui.theme.MuslimProgressHeader
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimSearchBar
@@ -88,7 +90,7 @@ private fun ContinueLearningCard(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onContinue),
-        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+        containerColor = glassSelectedSurface(),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
@@ -104,7 +106,7 @@ private fun ContinueLearningCard(
             Text(
                 text = stringResource(R.string.learn_continue_subtitle),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                color = glassSelectedContent(),
             )
         }
     }
@@ -194,7 +196,7 @@ internal fun LearningMistakesScreen(
                 item {
                     IslamicCard(
                         modifier = Modifier.fillMaxWidth(),
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        containerColor = glassSelectedSurface(),
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(IslamicSpacing.Small)) {
                             Icon(
@@ -275,7 +277,7 @@ private fun MistakeReviewCard(
                     color = MaterialTheme.colorScheme.onErrorContainer,
                 )
             }
-            Button(onClick = { onOpenLesson(topic) }) {
+            IslamicPrimaryButton(onClick = { onOpenLesson(topic) }) {
                 Text(stringResource(R.string.learn_open_lesson))
             }
         }

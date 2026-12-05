@@ -114,7 +114,11 @@ fun PermissionsScreen(
                     applicable = summary.applicableCount,
                 )
             }
-            items(AppPermission.entries) { permission ->
+            items(
+                items = AppPermission.entries,
+                key = { it.name },
+                contentType = { "permission" },
+            ) { permission ->
                 PermissionRow(
                     permission = permission,
                     status = statuses[permission] ?: PermissionStatus.NotApplicable,

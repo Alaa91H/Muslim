@@ -99,8 +99,6 @@
     <string name="settings_about">Муслун йылысь .</string>
     <string name="settings_about_desc">Версия, лицензия да принципъяс .</string>
     <string name="settings_back">Бӧр</string>
-    <string name="settings_dynamic_color">Динамика рӧма .</string>
-    <string name="settings_dynamic_color_desc">Обой рӧмъясӧн (Материал Ті) вӧдитчӧй Android 12+ вылын .</string>
     <string name="settings_language_arabic">العраб</string>
     <string name="settings_language_english">Англия кыв</string>
     <string name="settings_language_system">Система умолчание</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Анимацияяс чинтӧм .</string>
     <string name="settings_reduce_animations_desc">Отключитны несущественнӧй движение доступность вылӧ .</string>
     <string name="settings_section_about">йылысь .</string>
-    <string name="settings_section_appearance">Видзӧдлас</string>
     <string name="settings_section_data">Даннӧйяс да личнӧй олӧм .</string>
     <string name="settings_section_language">Кыв</string>
     <string name="settings_section_prayer">Молитва да Азан .</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Ещӧ</string>
     <string name="settings_start_qibla">Кибла</string>
     <string name="settings_start_quran">Коран</string>
-    <string name="settings_theme_dark">Пемыд</string>
-    <string name="settings_theme_light">Югыд</string>
-    <string name="settings_theme_mode">Тема .</string>
-    <string name="settings_theme_system">Система</string>
     <string name="settings_title">Настройкаяс</string>
     <string name="settings_section_time_format">Время формат</string>
     <string name="settings_time_12">12-час (асыв/лун)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Восьтӧй браузерын релизъяс лист бок .</string>
     <string name="settings_section_managers">Менеджеръяс да позянлунъяс .</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Выключен</string>
     <string name="settings_search_clear">Яснӧй корсьӧм .</string>
     <string name="settings_updates_last_successful">Бӧръя проверка: %1$s.</string>
 </resources>

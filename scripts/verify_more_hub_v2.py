@@ -21,15 +21,17 @@ def main() -> None:
 
     for component in (
         "MuslimScreen(",
-        "MuslimTopBar(",
+        "MuslimGlassTopBar(",
         "MuslimSearchBar(",
-        "MuslimExpandableSection(",
-        "MuslimSettingsItem(",
+        "LazyVerticalGrid(",
+        "MoreEntryCard(",
+        "IslamicCard(",
     ):
         require(component in more, f"More hub must use shared V2 component: {component}")
 
     require(
         "TopAppBar(" not in more
+        and "MuslimTopBar(" not in more
         and "MuslimAppScaffold(" not in more
         and "IslamicListItem(" not in more,
         "More hub must not regress to its legacy local shell/list pattern",
@@ -76,8 +78,8 @@ def main() -> None:
         "seasonal Ramadan shortcut behavior must remain explicit",
     )
     require(
-        "searchQuery.isNotBlank()" in more,
-        "active search must expand matching sections instead of hiding matches",
+        "filterMoreSections(" in more and "entryMatches(" in more,
+        "active search must filter the grid while preserving section grouping",
     )
 
     for component in (

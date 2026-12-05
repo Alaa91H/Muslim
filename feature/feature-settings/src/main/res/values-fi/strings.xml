@@ -99,8 +99,6 @@
     <string name="settings_about">Tietoja muslimeista</string>
     <string name="settings_about_desc">Versio, lisenssi ja periaatteet</string>
     <string name="settings_back">Takaisin</string>
-    <string name="settings_dynamic_color">Dynaaminen väri</string>
-    <string name="settings_dynamic_color_desc">Käytä taustakuvasi värejä (Material You) Android 12+ -käyttöjärjestelmässä</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">englanti</string>
     <string name="settings_language_system">Järjestelmän oletus</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Vähennä animaatioita</string>
     <string name="settings_reduce_animations_desc">Poista tarpeettomat liikkeet käytöstä esteettömyystilanteen vuoksi</string>
     <string name="settings_section_about">Tietoja</string>
-    <string name="settings_section_appearance">Ulkonäkö</string>
     <string name="settings_section_data">Data ja yksityisyys</string>
     <string name="settings_section_language">Kieli</string>
     <string name="settings_section_prayer">Rukous &amp; Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Lisää</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Koraani</string>
-    <string name="settings_theme_dark">Tumma</string>
-    <string name="settings_theme_light">Kevyt</string>
-    <string name="settings_theme_mode">Teema</string>
-    <string name="settings_theme_system">Järjestelmä</string>
     <string name="settings_title">Asetukset</string>
     <string name="settings_section_time_format">Aikamuoto</string>
     <string name="settings_time_12">12 tuntia (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Avaa julkaisusivu selaimessa</string>
     <string name="settings_section_managers">Esimiehet ja käyttöoikeudet</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Pois päältä</string>
     <string name="settings_search_clear">Tyhjennä haku</string>
     <string name="settings_updates_last_successful">Viimeisin tarkistus: %1$s</string>
 </resources>

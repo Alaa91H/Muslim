@@ -99,8 +99,6 @@
     <string name="settings_about">Momba ny Silamo</string>
     <string name="settings_about_desc">Version, lisansa ary fitsipika</string>
     <string name="settings_back">Miverina</string>
-    <string name="settings_dynamic_color">loko mavitrika</string>
-    <string name="settings_dynamic_color_desc">Ampiasao ny lokon-drindrinao (Material Anao) amin\'ny Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">anglisy</string>
     <string name="settings_language_system">System default</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Ahena ny sary mihetsika</string>
     <string name="settings_reduce_animations_desc">Atsaharo ny hetsika tsy ilaina mba hidirana</string>
     <string name="settings_section_about">Momba ny</string>
-    <string name="settings_section_appearance">Fisehoana</string>
     <string name="settings_section_data">Data &amp; fiainana manokana</string>
     <string name="settings_section_language">Fiteny</string>
     <string name="settings_section_prayer">Vavaka &amp; Adhana</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">More</string>
     <string name="settings_start_qibla">Kibla</string>
     <string name="settings_start_quran">CORAN</string>
-    <string name="settings_theme_dark">Maizina</string>
-    <string name="settings_theme_light">Fahazavana</string>
-    <string name="settings_theme_mode">Lohahevitra</string>
-    <string name="settings_theme_system">System</string>
     <string name="settings_title">Settings</string>
     <string name="settings_section_time_format">Fomban\'ny fotoana</string>
     <string name="settings_time_12">12 ora (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Sokafy ny pejy famoahana ao amin\'ny navigateur</string>
     <string name="settings_section_managers">Mpitantana &amp; Fanomezana alalana</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Miala</string>
     <string name="settings_search_clear">Fafao ny fikarohana</string>
     <string name="settings_updates_last_successful">Fanamarinana farany: %1$s</string>
 </resources>

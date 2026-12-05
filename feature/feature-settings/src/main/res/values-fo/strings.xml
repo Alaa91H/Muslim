@@ -99,8 +99,6 @@
     <string name="settings_about">Um Muslim</string>
     <string name="settings_about_desc">Útgáva, loyvi og meginreglur</string>
     <string name="settings_back">Aftur</string>
-    <string name="settings_dynamic_color">Dynamiskur litur</string>
-    <string name="settings_dynamic_color_desc">Brúka tínar veggfóðurslitir (Tilfar Tú) á Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Enskt</string>
     <string name="settings_language_system">Forsett skipan</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Minka um animatiónir</string>
     <string name="settings_reduce_animations_desc">Sløkk ikki-neyðuga rørslu fyri atkomu</string>
     <string name="settings_section_about">Um</string>
-    <string name="settings_section_appearance">Útsjónd</string>
     <string name="settings_section_data">Dátur og privatlív</string>
     <string name="settings_section_language">Mál</string>
     <string name="settings_section_prayer">Bøn og adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Meira</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Koranin</string>
-    <string name="settings_theme_dark">Myrkt</string>
-    <string name="settings_theme_light">Ljós</string>
-    <string name="settings_theme_mode">Tema</string>
-    <string name="settings_theme_system">Skipan</string>
     <string name="settings_title">Innstillingar</string>
     <string name="settings_section_time_format">Tíðarsnið</string>
     <string name="settings_time_12">12-tímar (morgun/kvøld)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Opna útgávusíðuna í kaganum</string>
     <string name="settings_section_managers">Stjórar og loyvi</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Sløkt</string>
     <string name="settings_search_clear">Rudda leitingina</string>
     <string name="settings_updates_last_successful">Seinasta ávísing: %1$s.</string>
 </resources>

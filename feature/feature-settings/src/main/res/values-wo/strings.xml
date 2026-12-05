@@ -99,8 +99,6 @@
     <string name="settings_about">Lu jëm ci Jullit</string>
     <string name="settings_about_desc">Weersioŋ, lisence ak sàrt yi</string>
     <string name="settings_back">Dellu</string>
-    <string name="settings_dynamic_color">Kulòor buy soppiku</string>
-    <string name="settings_dynamic_color_desc">Jëfandikool sa melo fond d\'écran (Yaw) ci Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Angale</string>
     <string name="settings_language_system">Sistem biñ jagleel</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Wàññil animaasioŋ yi</string>
     <string name="settings_reduce_animations_desc">Def yëngu bu amul njariñ ngir mëna dem</string>
     <string name="settings_section_about">Lu jëm ci</string>
-    <string name="settings_section_appearance">Melokaan</string>
     <string name="settings_section_data">Done ak nëbbëtu</string>
     <string name="settings_section_language">Làkk</string>
     <string name="settings_section_prayer">Ñaan ak Adhan</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">Leneen</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Al Quran</string>
-    <string name="settings_theme_dark">Lëndëm</string>
-    <string name="settings_theme_light">Leer</string>
-    <string name="settings_theme_mode">Tema</string>
-    <string name="settings_theme_system">Sistem</string>
     <string name="settings_title">Jekkal</string>
     <string name="settings_section_time_format">Format waxtu</string>
     <string name="settings_time_12">12-waxtu (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Ubbi xëtu génne yi ci nawigatër bi</string>
     <string name="settings_section_managers">njiit yi ak sañ-sañ yi</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Def</string>
     <string name="settings_search_clear">Futti seetug</string>
     <string name="settings_updates_last_successful">Xool bu mujj: %1$s</string>
 </resources>

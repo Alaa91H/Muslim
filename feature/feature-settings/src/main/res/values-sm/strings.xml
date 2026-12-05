@@ -99,8 +99,6 @@
     <string name="settings_about">E uiga i Mosalemi</string>
     <string name="settings_about_desc">Version, laisene ma mataupu faavae</string>
     <string name="settings_back">Tua</string>
-    <string name="settings_dynamic_color">Lanu malosi</string>
-    <string name="settings_dynamic_color_desc">Fa\'aoga lau lanu pepa (Material You) ile Android 12+</string>
     <string name="settings_language_arabic">العربية</string>
     <string name="settings_language_english">Igilisi</string>
     <string name="settings_language_system">Faiga faaletonu</string>
@@ -115,7 +113,6 @@
     <string name="settings_reduce_animations">Fa\'aitiitia mea fa\'afiafia</string>
     <string name="settings_reduce_animations_desc">Fa\'ato\'a fa\'agaoioiga e le taua mo le avanoa</string>
     <string name="settings_section_about">E uiga i</string>
-    <string name="settings_section_appearance">Fa\'aaliga</string>
     <string name="settings_section_data">Fa\'amatalaga &amp; fa\'alilolilo</string>
     <string name="settings_section_language">Gagana</string>
     <string name="settings_section_prayer">Tatalo &amp; Atana</string>
@@ -124,10 +121,6 @@
     <string name="settings_start_more">E sili atu</string>
     <string name="settings_start_qibla">Qibla</string>
     <string name="settings_start_quran">Quran</string>
-    <string name="settings_theme_dark">Pogisa</string>
-    <string name="settings_theme_light">Malamalama</string>
-    <string name="settings_theme_mode">Autu</string>
-    <string name="settings_theme_system">Faiga</string>
     <string name="settings_title">Fa\'atonu</string>
     <string name="settings_section_time_format">Fa\'asologa o taimi</string>
     <string name="settings_time_12">12-itula (AM/PM)</string>
@@ -184,21 +177,6 @@
     <string name="update_open_releases">Tatala le itulau o fa\'asalalauga i le su\'ega</string>
     <string name="settings_section_managers">Pule &amp; Fa\'atagaga</string>
 
-    <string name="settings_color_palette">Color palette</string>
-    <string name="settings_palette_classic">Classic Islamic</string>
-    <string name="settings_palette_emerald">Emerald</string>
-    <string name="settings_palette_midnight">Midnight</string>
-    <string name="settings_palette_sand">Sand</string>
-    <string name="settings_card_corners">Card corner softness</string>
-    <string name="settings_corners_compact">Compact</string>
-    <string name="settings_corners_soft">Soft</string>
-    <string name="settings_corners_rounded">Rounded</string>
-    <string name="settings_ornament">Islamic ornament</string>
-    <string name="settings_ornament_geometry">Geometric</string>
-    <string name="settings_ornament_arabesque">Arabesque</string>
-    <string name="settings_ornament_stars">Stars</string>
-    <string name="settings_ornament_minimal">Minimal</string>
-    <string name="settings_ornament_intensity_off">Tape</string>
     <string name="settings_search_clear">Fa\'amama su\'esu\'ega</string>
     <string name="settings_updates_last_successful">Siaki mulimuli: %1$s</string>
 </resources>

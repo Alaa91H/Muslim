@@ -26,9 +26,6 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -48,7 +45,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -57,10 +53,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.muslim.app.core.designsystem.IslamicSpacing
-import org.muslim.app.core.ui.theme.IslamicDecorationDivider
+import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.IslamicPrimaryButton
 import org.muslim.app.core.ui.theme.MuslimScreen
 import org.muslim.app.core.ui.theme.MuslimSegmentedControl
 import org.muslim.app.core.ui.theme.MuslimTopBar
+import org.muslim.app.core.ui.theme.glassSelectedContent
+import org.muslim.app.core.ui.theme.glassSelectedSurface
+import org.muslim.app.core.ui.theme.liquidGlassSurfaceFill
 import org.muslim.app.feature.learn.R
 import org.muslim.app.feature.learn.domain.ArabicLetter
 import org.muslim.app.feature.learn.domain.BeginnerLanguage
@@ -103,10 +103,6 @@ fun NooraniNewMuslimScreen(
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             NooraniTabs(selectedTab = selectedTab, onSelect = { selectedTab = it })
-            IslamicDecorationDivider(
-                tint = MaterialTheme.colorScheme.tertiary,
-                modifier = Modifier.padding(horizontal = IslamicSpacing.PageHorizontal),
-            )
             when (selectedTab) {
                 0 -> LetterLesson(speaker = speaker)
                 1 -> ReadingBasics(speaker = speaker)
@@ -171,14 +167,10 @@ private fun LearningNotice(speakerReady: Boolean) {
     NoticeCard(
         text = stringResource(R.string.noorani_intro),
         icon = Icons.Filled.Info,
-        color = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
     )
     NoticeCard(
         text = message,
         icon = Icons.AutoMirrored.Filled.VolumeUp,
-        color = MaterialTheme.colorScheme.tertiaryContainer,
-        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
     )
 }
 
@@ -188,33 +180,35 @@ private fun SelectedLetterPanel(
     isArabic: Boolean,
     speaker: ArabicSpeechController,
 ) {
-    Card(
+    IslamicCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        containerColor = glassSelectedSurface(),
+        contentPadding = PaddingValues(0.dp),
     ) {
         Column(modifier = Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 text = letter.display,
                 style = MaterialTheme.typography.displayLarge,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = glassSelectedContent(),
             )
             Text(
                 text = letter.name.resolve(isArabic),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = glassSelectedContent(),
             )
             Spacer(Modifier.height(8.dp))
             MakhrajVisual(group = letter.group, isArabic = isArabic)
             Text(
                 text = letter.example.resolve(isArabic),
                 style = MaterialTheme.typography.bodyLarge,
+                color = glassSelectedContent(),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 8.dp),
             )
-            Button(
+            IslamicPrimaryButton(
                 enabled = speaker.isReady,
                 onClick = { speaker.speak(letter.spokenArabic) },
                 modifier = Modifier.padding(top = 12.dp),
@@ -230,7 +224,7 @@ private fun SelectedLetterPanel(
 @Composable
 private fun MakhrajVisual(group: MakhrajGroup, isArabic: Boolean) {
     val primary = MaterialTheme.colorScheme.primary
-    val outline = MaterialTheme.colorScheme.onPrimaryContainer
+    val outline = glassSelectedContent()
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
@@ -248,11 +242,12 @@ private fun MakhrajVisual(group: MakhrajGroup, isArabic: Boolean) {
                 text = group.title.resolve(isArabic),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
+                color = glassSelectedContent(),
             )
             Text(
                 text = group.cue.resolve(isArabic),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = glassSelectedContent().copy(alpha = 0.85f),
             )
         }
     }
@@ -275,7 +270,7 @@ private fun LetterRow(
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = modifier.fillMaxWidth()) {
         letters.forEach { letter ->
             val isSelected = letter.id == selected.id
-            val color = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant
+            val color = if (isSelected) glassSelectedSurface() else liquidGlassSurfaceFill()
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
@@ -288,7 +283,7 @@ private fun LetterRow(
                 Text(
                     text = letter.display,
                     style = MaterialTheme.typography.headlineMedium,
-                    color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (isSelected) glassSelectedContent() else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
@@ -308,8 +303,6 @@ private fun ReadingBasics(speaker: ArabicSpeechController) {
             NoticeCard(
                 text = stringResource(R.string.noorani_reading_intro),
                 icon = Icons.Filled.CheckCircle,
-                color = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
             )
         }
         items(NooraniContent.stages, key = { it.id }) { stage ->
@@ -324,7 +317,7 @@ private fun ReadingStageCard(
     isArabic: Boolean,
     speaker: ArabicSpeechController,
 ) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+    IslamicCard(contentPadding = PaddingValues(0.dp)) {
         Column(modifier = Modifier.padding(18.dp)) {
             Text(stage.title.resolve(isArabic), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text(
@@ -340,7 +333,7 @@ private fun ReadingStageCard(
                         onClick = { speaker.speak(sample) },
                         label = { Text(sample, style = MaterialTheme.typography.titleMedium) },
                         leadingIcon = { Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null) },
-                        colors = AssistChipDefaults.assistChipColors(containerColor = MaterialTheme.colorScheme.surface),
+                        colors = AssistChipDefaults.assistChipColors(containerColor = liquidGlassSurfaceFill()),
                     )
                 }
             }
@@ -405,7 +398,7 @@ private fun LanguageChoices(selected: BeginnerLanguage, onSelect: (BeginnerLangu
                     null
                 },
                 colors = AssistChipDefaults.assistChipColors(
-                    containerColor = if (language == selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+                    containerColor = if (language == selected) glassSelectedSurface() else liquidGlassSurfaceFill(),
                 ),
             )
         }
@@ -414,11 +407,14 @@ private fun LanguageChoices(selected: BeginnerLanguage, onSelect: (BeginnerLangu
 
 @Composable
 private fun WelcomeCard(welcome: String) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+    IslamicCard(
+        containerColor = glassSelectedSurface(),
+        contentPadding = PaddingValues(0.dp),
+    ) {
         Text(
             text = welcome,
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            color = glassSelectedContent(),
             modifier = Modifier.padding(18.dp),
         )
     }
@@ -426,7 +422,7 @@ private fun WelcomeCard(welcome: String) {
 
 @Composable
 private fun GuideStepCard(index: Int, step: NewMuslimStep) {
-    Card {
+    IslamicCard(contentPadding = PaddingValues(0.dp)) {
         Row(modifier = Modifier.padding(18.dp)) {
             Text(
                 text = index.toString(),
@@ -460,11 +456,7 @@ private fun NewMuslimRoadmapCard(
     language: BeginnerLanguage,
     completedLessonIds: Set<String>,
 ) {
-    Card(
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-        ),
-    ) {
+    IslamicCard(contentPadding = PaddingValues(0.dp)) {
         Column(modifier = Modifier.padding(18.dp)) {
             Text(
                 text = stage.title.resolve(language),
@@ -531,8 +523,6 @@ private fun ReviewNotice(text: String) {
     NoticeCard(
         text = text,
         icon = Icons.Filled.Info,
-        color = MaterialTheme.colorScheme.errorContainer,
-        contentColor = MaterialTheme.colorScheme.onErrorContainer,
     )
 }
 
@@ -540,21 +530,20 @@ private fun ReviewNotice(text: String) {
 private fun NoticeCard(
     text: String,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
-    color: Color,
-    contentColor: Color,
 ) {
-    Card(
+    IslamicCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp),
-        colors = CardDefaults.cardColors(containerColor = color),
+        containerColor = glassSelectedSurface(),
+        contentPadding = PaddingValues(0.dp),
     ) {
         Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.Top) {
-            Icon(icon, contentDescription = null, tint = contentColor)
+            Icon(icon, contentDescription = null, tint = glassSelectedContent())
             Text(
                 text = text,
                 style = MaterialTheme.typography.bodyMedium,
-                color = contentColor,
+                color = glassSelectedContent(),
                 modifier = Modifier.padding(start = 12.dp),
             )
         }

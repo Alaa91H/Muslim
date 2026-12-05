@@ -1,0 +1,5 @@
+<resources>
+    <string name="muslim_option_on">On</string>
+    <string name="muslim_option_off">Off</string>
+    <string name="muslim_option_choose">Choose value</string>
+</resources>

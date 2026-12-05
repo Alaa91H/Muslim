@@ -5,6 +5,10 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
@@ -37,7 +41,6 @@ import androidx.compose.material.icons.filled.LocationCity
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -45,10 +48,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import org.muslim.app.core.designsystem.IslamicSpacing
+import org.muslim.app.core.ui.theme.glassAccent
+import org.muslim.app.core.ui.theme.GlassAlertDialog
 import org.muslim.app.core.ui.theme.IslamicCard
+import org.muslim.app.core.ui.theme.LocalMuslimMotionPreferences
 import org.muslim.app.core.ui.theme.IslamicPrimaryButton
 import org.muslim.app.core.ui.theme.IslamicSecondaryButton
 import org.muslim.app.core.ui.theme.MuslimScreen
+import org.muslim.app.core.ui.theme.MuslimToggleSplitButton
 import org.muslim.app.core.ui.theme.MuslimTopBar
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -175,7 +182,11 @@ fun NotificationSettingsScreen(
                     onEndClick = { showEndPicker = true },
                 )
             }
-            items(NotificationCategory.entries) { category ->
+            items(
+                items = NotificationCategory.entries,
+                key = { it.name },
+                contentType = { "notification_category" },
+            ) { category ->
                 NotificationCategoryCard(
                     use24h = use24h,
                     category = category,
@@ -289,15 +300,19 @@ private fun QuietHoursCard(
         contentPadding = PaddingValues(0.dp),
     ) {
         Column {
-            ListItem(
-                headlineContent = { Text(stringResource(R.string.notif_quiet_title)) },
-                supportingContent = { Text(stringResource(R.string.notif_quiet_desc)) },
-                leadingContent = { Icon(Icons.Filled.Nightlight, contentDescription = null) },
-                trailingContent = {
-                    Switch(checked = quietHours.enabled, onCheckedChange = onToggle)
-                },
+            MuslimToggleSplitButton(
+                title = stringResource(R.string.notif_quiet_title),
+                supportingText = stringResource(R.string.notif_quiet_desc),
+                icon = Icons.Filled.Nightlight,
+                checked = quietHours.enabled,
+                onCheckedChange = onToggle,
+                modifier = Modifier.padding(horizontal = IslamicSpacing.Small),
             )
-            AnimatedVisibility(visible = quietHours.enabled) {
+            AnimatedVisibility(
+                visible = quietHours.enabled,
+                enter = if (LocalMuslimMotionPreferences.current.reduceMotion) EnterTransition.None else expandVertically(),
+                exit = if (LocalMuslimMotionPreferences.current.reduceMotion) ExitTransition.None else shrinkVertically(),
+            ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -444,7 +459,7 @@ private fun CountdownPreviewDetails(
         Text(
             text = buildAnnotatedString {
                 append(nextTitle.substring(0, timeStart))
-                withStyle(SpanStyle(color = Color(0xFF1B5E20))) { append(nextTime) }
+                withStyle(SpanStyle(color = glassAccent())) { append(nextTime) }
                 append(nextTitle.substring((timeStart + nextTime.length).coerceAtMost(nextTitle.length)))
             },
             style = MaterialTheme.typography.labelLarge,
@@ -454,7 +469,7 @@ private fun CountdownPreviewDetails(
         Text(
             text = countdownPreviewStatusLine(preview, showMissed, use24h),
             style = MaterialTheme.typography.bodyMedium,
-            color = Color(0xFFE53935),
+            color = MaterialTheme.colorScheme.error,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -523,7 +538,11 @@ private fun NotificationCategoryCard(
                 onExpandedChange = { expanded = !expanded },
                 onEnabledChange = actions.onToggleEnabled,
             )
-            AnimatedVisibility(visible = expanded) {
+            AnimatedVisibility(
+                visible = expanded,
+                enter = if (LocalMuslimMotionPreferences.current.reduceMotion) EnterTransition.None else expandVertically(),
+                exit = if (LocalMuslimMotionPreferences.current.reduceMotion) ExitTransition.None else shrinkVertically(),
+            ) {
                 NotificationCategoryExpandedDetails(
                     use24h = use24h,
                     category = category,
@@ -764,7 +783,7 @@ private fun SystemChannelStatusRow(
 
 @Composable
 private fun systemChannelStatusColor(status: SystemChannelStatus): Color = when (status) {
-    SystemChannelStatus.Allowed -> Color(0xFF2E7D32)
+    SystemChannelStatus.Allowed -> glassAccent()
     SystemChannelStatus.Blocked -> MaterialTheme.colorScheme.error
     SystemChannelStatus.NotCreated -> MaterialTheme.colorScheme.onSurfaceVariant
 }
@@ -781,17 +800,12 @@ private fun SettingRow(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.weight(1f),
-        )
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
-    }
+    MuslimToggleSplitButton(
+        title = label,
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        modifier = Modifier.padding(vertical = IslamicSpacing.XSmall),
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -807,7 +821,7 @@ private fun TimePickerDialog(
         initialMinute = initialMinutes % 60,
         is24Hour = true,
     )
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = { TimePicker(state = state) },
