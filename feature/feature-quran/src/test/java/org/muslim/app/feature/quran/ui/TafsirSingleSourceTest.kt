@@ -121,6 +121,23 @@ class TafsirSingleSourceTest {
     }
 
     @Test
+    fun `completed install exposes the reveal action for this session`() {
+        assertThat(
+            revealTafsirActionAvailable(
+                QuranTafsirUiState(installed = true, completedSurahs = QURAN_SURAH_COUNT),
+            ),
+        ).isTrue()
+        assertThat(
+            revealTafsirActionAvailable(QuranTafsirUiState(installed = true, completedSurahs = 0)),
+        ).isFalse()
+        assertThat(
+            revealTafsirActionAvailable(
+                QuranTafsirUiState(installed = false, completedSurahs = QURAN_SURAH_COUNT),
+            ),
+        ).isFalse()
+    }
+
+    @Test
     fun `installed source follows the one visibility switch`() {
         val state = resolveTafsirUiState(
             appLanguage = "ar",

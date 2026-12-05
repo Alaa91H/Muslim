@@ -45,6 +45,8 @@ internal fun visibleTafsirSource(appLanguage: String, installed: List<String>): 
 internal fun effectiveSupplementEnabled(persisted: Boolean, pending: Boolean?): Boolean =
     pending ?: persisted
 
+internal const val QURAN_SURAH_COUNT = 114
+
 /** Single-source state consumed by the one-button install sheet and reader. */
 data class QuranTafsirUiState(
     val sourceTitle: String = "",
@@ -78,7 +80,7 @@ internal fun resolveTafsirUiState(
         downloading = activeDownload != null,
         completedSurahs = when {
             activeDownload != null -> download.completedSurahs
-            completed != null -> 114
+            completed != null -> QURAN_SURAH_COUNT
             else -> 0
         },
         error = download.error
@@ -237,7 +239,7 @@ internal class QuranSupplementController(
                 setSupplementEnabled(true)
                 _tafsirDownloadState.value = QuranReaderTafsirDownloadState(
                     completedSource = source,
-                    completedSurahs = 114,
+                    completedSurahs = QURAN_SURAH_COUNT,
                 )
             }.onFailure { error ->
                 _tafsirDownloadState.value = QuranReaderTafsirDownloadState(

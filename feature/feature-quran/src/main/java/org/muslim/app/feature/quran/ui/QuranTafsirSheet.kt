@@ -27,6 +27,10 @@ import org.muslim.app.core.ui.theme.MuslimBottomSheet
 import org.muslim.app.core.ui.theme.glassMutedContent
 import org.muslim.app.feature.quran.R
 
+/** True once this session completed the one supported tafsir download. */
+internal fun revealTafsirActionAvailable(state: QuranTafsirUiState): Boolean =
+    state.installed && state.completedSurahs >= QURAN_SURAH_COUNT
+
 /**
  * The only tafsir surface in the reader: one attributed source, one install
  * action with 0/114 progress, then one visibility switch. No language picker,
@@ -48,7 +52,7 @@ internal fun QuranTafsirSheet(
         if (state.installed) {
             TafsirInstalledSection(
                 state = state,
-                showReveal = state.completedSurahs >= 114,
+                showReveal = revealTafsirActionAvailable(state),
                 onEnabledChanged = onEnabledChanged,
                 onDismiss = onDismiss,
             )
@@ -175,7 +179,7 @@ private fun TafsirInstallSection(
             text = stringResource(
                 R.string.quran_tafsir_download_progress,
                 state.completedSurahs,
-                114,
+                QURAN_SURAH_COUNT,
             ),
             style = MaterialTheme.typography.labelMedium,
             color = glassMutedContent(),

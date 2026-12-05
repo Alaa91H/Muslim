@@ -1122,7 +1122,7 @@ private fun SupplementEmptyState(tafsir: QuranTafsirUiState, onDownload: () -> U
                 text = stringResource(
                     R.string.quran_tafsir_download_progress,
                     tafsir.completedSurahs,
-                    114,
+                    QURAN_SURAH_COUNT,
                 ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

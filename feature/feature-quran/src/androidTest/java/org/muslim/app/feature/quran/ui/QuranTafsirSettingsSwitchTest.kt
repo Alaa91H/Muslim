@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -16,7 +14,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import org.muslim.app.core.ui.theme.LiquidGlassSwitch
 import org.muslim.app.core.ui.theme.MuslimGlassTheme
 import org.muslim.app.feature.quran.domain.Ayah
 
@@ -82,15 +79,18 @@ class QuranTafsirSettingsSwitchTest {
     }
 
     @Test
-    fun installedTafsirPanelHidesWhenSwitchTurnsOff() {
+    fun installedTafsirSettingsSwitchHidesReaderPanel() {
         var enabled by mutableStateOf(true)
+        var opened = false
         composeRule.setContent {
             MuslimGlassTheme {
                 Column {
-                    LiquidGlassSwitch(
-                        checked = enabled,
-                        onCheckedChange = { enabled = it },
-                        modifier = Modifier.testTag("tafsir-panel-test-switch"),
+                    ReaderSettingsSheet(
+                        state = settingsState(enabled = enabled),
+                        actions = settingsActions(
+                            onSupplementEnabledChanged = { enabled = it },
+                            onOpenTafsir = { opened = true },
+                        ),
                     )
                     SupplementPanel(
                         supplements = QuranReaderSupplementUi(),
@@ -111,8 +111,9 @@ class QuranTafsirSettingsSwitchTest {
         }
 
         composeRule.onNodeWithTag("quran-supplement-panel").assertExists()
-        composeRule.onNodeWithTag("tafsir-panel-test-switch").performClick()
+        composeRule.onNodeWithTag("quran-tafsir-visibility-switch").performClick()
 
+        assertFalse(opened)
         assertFalse(enabled)
         composeRule.onNodeWithTag("quran-supplement-panel").assertDoesNotExist()
     }
